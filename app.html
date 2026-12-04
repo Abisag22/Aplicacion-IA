@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="es" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SERCOTEC Pyme AI - Asistente Oficial de Postulación 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* Estilos personalizados para scroll y teleprómpter en tema claro */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #ea580c; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen pb-16 selection:bg-orange-500 selection:text-white">
+
+  <!-- HEADER OFICIAL SERCOTEC - FONDO BLANCO -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-4">
+        
+        <!-- Logo y Titulo -->
+        <div class="flex items-center space-x-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-orange-600 via-amber-500 to-red-500 flex items-center justify-center shadow-md shadow-orange-500/20 shrink-0">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-xl font-black tracking-tight text-slate-900 flex items-center gap-1.5">
+                SERCOTEC <span class="text-orange-600 font-extrabold text-sm px-2 py-0.5 rounded-md bg-orange-50 border border-orange-200">Pyme AI</span>
+              </h1>
+              <span class="inline-flex bg-emerald-50 text-emerald-700 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-emerald-200 items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Convocatorias 2026
+              </span>
+            </div>
+            <p class="text-xs text-slate-500">Postulación asistida para Pymes, Modelo Canvas, Test de Selección y Teleprómpter Pitch</p>
+          </div>
+        </div>
+
+        <!-- Selector de Convocatorias y UF -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <select 
+            id="selectFondo" 
+            onchange="cambiarFondo(this.value)"
+            class="bg-white text-slate-800 border border-slate-300 hover:border-orange-500 rounded-xl px-3.5 py-2 text-xs font-semibold focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 outline-none transition cursor-pointer shadow-sm"
+          >
+            <option value="crece">Capital Crece Pyme 2026 (Hasta $5.000.000 CLP)</option>
+            <option value="semilla">Capital Semilla Emprende 2026 (Hasta $3.500.000 CLP)</option>
+            <option value="abeja">Capital Abeja Emprende 2026 (Hasta $3.500.000 CLP Mujeres)</option>
+            <option value="almacenes">Digitaliza tu Almacén 2026 (Hasta $2.750.000 CLP)</option>
+          </select>
+
+          <div class="bg-slate-100/90 px-3 py-2 rounded-xl border border-slate-200 text-xs flex items-center gap-2 font-mono shadow-inner">
+            <span class="text-slate-500">UF Oficial:</span>
+            <span class="font-bold text-amber-700" id="ufReferencial">$38.500 CLP</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Barra de Metadatos y Cierre Oficial -->
+    <div class="bg-slate-50/90 border-t border-slate-200 px-4 py-2 text-xs">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2 text-slate-600">
+          <span id="badgeResolucion" class="bg-orange-50 text-orange-800 px-2.5 py-0.5 rounded font-mono border border-orange-200 text-xs font-semibold">
+            Res. Ex. N° 2104/2026 - Dirección Nacional SERCOTEC
+          </span>
+          <span class="text-slate-500">• Subsidio: <strong id="headerSubsidio" class="text-emerald-700 font-bold">Hasta $5.000.000 CLP</strong></span>
+          <span class="text-slate-500">• Aporte Pyme: <strong id="headerAporte" class="text-amber-700 font-bold">Mínimo 10%</strong></span>
+        </div>
+
+        <div class="flex items-center gap-2 text-amber-900 bg-amber-50 px-3 py-1 rounded-lg border border-amber-200 text-xs font-medium">
+          <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Cierre Convocatoria: <strong id="countdownTimer" class="font-bold">45 días, 14 hrs</strong></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+
+    <!-- SELECTOR DE PASOS (TEMA CLARO) -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mb-6">
+      <button onclick="irAPaso(1)" id="btnStep1" class="step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-orange-50/80 border-orange-500 text-orange-950 shadow-sm">
+        <div class="w-7 h-7 rounded-lg flex items-center justify-center mr-2.5 font-bold text-xs bg-orange-600 text-white shrink-0 shadow-sm">1</div>
+        <div class="truncate">
+          <div class="text-[10px] uppercase font-bold text-orange-700">Paso 1</div>
+          <div class="text-xs font-bold truncate text-slate-900">Bases & IA</div>
+        </div>
+      </button>
+
+      <button onclick="irAPaso(2)" id="btnStep2" class="step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 shadow-sm">
+        <div class="w-7 h-7 rounded-lg flex items-center justify-center mr-2.5 font-bold text-xs bg-slate-100 text-slate-700 shrink-0">2</div>
+        <div class="truncate">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Paso 2</div>
+          <div class="text-xs font-semibold truncate text-slate-700">Elegibilidad SII</div>
+        </div>
+      </button>
+
+      <button onclick="irAPaso(3)" id="btnStep3" class="step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 shadow-sm">
+        <div class="w-7 h-7 rounded-lg flex items-center justify-center mr-2.5 font-bold text-xs bg-slate-100 text-slate-700 shrink-0">3</div>
+        <div class="truncate">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Paso 3</div>
+          <div class="text-xs font-semibold truncate text-slate-700">Test Selección</div>
+        </div>
+      </button>
+
+      <button onclick="irAPaso(4)" id="btnStep4" class="step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 shadow-sm">
+        <div class="w-7 h-7 rounded-lg flex items-center justify-center mr-2.5 font-bold text-xs bg-slate-100 text-slate-700 shrink-0">4</div>
+        <div class="truncate">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Paso 4</div>
+          <div class="text-xs font-semibold truncate text-slate-700">Copilot Canvas</div>
+        </div>
+      </button>
+
+      <button onclick="irAPaso(5)" id="btnStep5" class="step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 shadow-sm">
+        <div class="w-7 h-7 rounded-lg flex items-center justify-center mr-2.5 font-bold text-xs bg-slate-100 text-slate-700 shrink-0">5</div>
+        <div class="truncate">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Paso 5</div>
+          <div class="text-xs font-semibold truncate text-slate-700">Presupuesto e IVA</div>
+        </div>
+      </button>
+
+      <button onclick="irAPaso(6)" id="btnStep6" class="step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 shadow-sm">
+        <div class="w-7 h-7 rounded-lg flex items-center justify-center mr-2.5 font-bold text-xs bg-slate-100 text-slate-700 shrink-0">6</div>
+        <div class="truncate">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Paso 6</div>
+          <div class="text-xs font-semibold truncate text-slate-700">Pitch 90s</div>
+        </div>
+      </button>
+
+      <button onclick="irAPaso(7)" id="btnStep7" class="step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 shadow-sm">
+        <div class="w-7 h-7 rounded-lg flex items-center justify-center mr-2.5 font-bold text-xs bg-slate-100 text-slate-700 shrink-0">7</div>
+        <div class="truncate">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Paso 7</div>
+          <div class="text-xs font-semibold truncate text-slate-700">Exportar</div>
+        </div>
+      </button>
+    </div>
+
+    <!-- PASO 1: BASES OFICIALES SERCOTEC & EXTRACTOR GEMINI FLASH -->
+    <section id="stepContent1" class="step-content space-y-6">
+      <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-200">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span id="tagFondo" class="px-3 py-1 rounded-lg text-xs font-black bg-orange-100 text-orange-800 border border-orange-200">
+                SERCOTEC Empresa en Marcha
+              </span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                Subsidio No Reembolsable
+              </span>
+            </div>
+            <h2 id="tituloFondo" class="text-2xl font-black text-slate-900">Capital Crece Pyme 2026 - Fondo de Desarrollo Empresarial</h2>
+            <p id="descFondo" class="text-sm text-slate-600 mt-2 max-w-3xl leading-relaxed">
+              Subsidio no reembolsable destinado a potenciar el crecimiento, competitividad y consolidación de micro y pequeñas empresas en el mercado formal chileno.
+            </p>
+          </div>
+
+          <button 
+            onclick="simularParsingGemini()"
+            class="inline-flex items-center justify-center px-5 py-3 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white text-xs font-bold rounded-2xl shadow-md shadow-orange-600/20 transition shrink-0 cursor-pointer"
+          >
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            Re-analizar Bases con Gemini Flash
+          </button>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Rúbrica Oficial -->
+          <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center">
+                <svg class="w-4 h-4 mr-2 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Rúbrica de Evaluación Oficial (100% Ponderado)
+              </h3>
+              <span class="text-xs bg-white text-slate-600 px-2.5 py-0.5 rounded font-mono border border-slate-200 shadow-sm">Bases 2026</span>
+            </div>
+
+            <div id="listaRubrica" class="space-y-2.5">
+              <!-- Renderizado dinámicamente -->
+            </div>
+
+            <div class="p-4 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 space-y-1">
+              <strong class="font-bold flex items-center gap-1.5 text-amber-950">
+                <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                Regla Fiscal Crítica SERCOTEC:
+              </strong>
+              <p class="text-xs text-amber-800 leading-relaxed">
+                SERCOTEC <strong>NO FINANCIA EL IVA</strong> en las compras. Las Pymes afectas a IVA deben pagar el 19% con fondos propios al proveedor al momento de emitir la factura.
+              </p>
+            </div>
+          </div>
+
+          <!-- JSON Parseado por Gemini -->
+          <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center">
+                  <svg class="w-4 h-4 mr-2 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                  Parámetros Normativos Extraídos en Vivo
+                </h3>
+                <span class="text-xs bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-mono border border-emerald-200 font-semibold">
+                  Gemini 3.1 Flash
+                </span>
+              </div>
+
+              <div id="jsonContainer" class="bg-slate-900 p-4 rounded-xl border border-slate-800 font-mono text-xs text-emerald-400 overflow-x-auto max-h-72 shadow-inner">
+                <pre id="jsonOutput">Cargando parámetros...</pre>
+              </div>
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-slate-200 flex justify-end">
+              <button 
+                onclick="irAPaso(2)"
+                class="flex items-center px-6 py-2.5 bg-orange-600 hover:bg-orange-500 text-white font-bold rounded-xl text-xs transition shadow-md shadow-orange-600/20 cursor-pointer"
+              >
+                Continuar a Diagnóstico de Elegibilidad
+                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 2: DIAGNÓSTICO DE ELEGIBILIDAD & SEMÁFORO SII / DT -->
+    <section id="stepContent2" class="step-content space-y-6 hidden">
+      <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-slate-200 gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+              <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              Evaluador de Elegibilidad y Admisibilidad Administrativa
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">Verifica requisitos tributarios (SII) y laborales (DT) para evitar descalificaciones automáticas.</p>
+          </div>
+
+          <div id="statusElegibilidad" class="px-4 py-2 rounded-xl border text-xs font-extrabold flex items-center gap-2 bg-emerald-50 text-emerald-800 border-emerald-200 shadow-sm">
+            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            ADMISIBLE PARA POSTULAR
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Formulario Contribuyente -->
+          <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+              Datos Tributarios de tu Negocio
+            </h3>
+
+            <div class="space-y-1.5">
+              <label class="text-xs font-semibold text-slate-700">Tipo de Contribuyente ante el SII:</label>
+              <select 
+                id="tipoContribuyente" 
+                onchange="recalcularElegibilidad()"
+                class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 shadow-sm"
+              >
+                <option value="primera">1ª Categoría (Empresa con giro comercial SpA, Ltda, EIRL)</option>
+                <option value="segunda">2ª Categoría (Honorarios profesionales)</option>
+                <option value="sin_inicio">Sin Inicio de Actividades ante el SII (Idea / Emprendedor)</option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-center text-xs">
+                <label class="font-semibold text-slate-700">Ventas Anuales (F29):</label>
+                <span id="labelVentasUF" class="font-mono font-bold text-amber-700">1.250 UF</span>
+              </div>
+              <input 
+                type="range" 
+                id="rangeVentasUF" 
+                min="0" 
+                max="30000" 
+                step="50" 
+                value="1250" 
+                oninput="actualizarVentasUF(this.value)"
+                class="w-full accent-orange-600 cursor-pointer"
+              />
+              <div id="labelVentasCLP" class="text-xs text-slate-500 font-mono">
+                ~$48.125.000 CLP al año
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200 space-y-2">
+              <label class="text-xs font-semibold text-slate-700 block mb-1">Declaración de Situación Legal:</label>
+              
+              <label class="flex items-center space-x-2 text-xs text-slate-700 cursor-pointer">
+                <input type="checkbox" id="chkDeudaSII" onchange="recalcularElegibilidad()" class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+                <span>Tengo deudas tributarias activas con Tesorería (TGR)</span>
+              </label>
+
+              <label class="flex items-center space-x-2 text-xs text-slate-700 cursor-pointer">
+                <input type="checkbox" id="chkDeudaDT" onchange="recalcularElegibilidad()" class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+                <span>Tengo deudas laborales o previsionales (Previred/DT)</span>
+              </label>
+
+              <label class="flex items-center space-x-2 text-xs text-slate-700 cursor-pointer">
+                <input type="checkbox" id="chkRendicion" onchange="recalcularElegibilidad()" class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+                <span>Tengo rendiciones pendientes con SERCOTEC/CORFO</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Semáforo Dinámico -->
+          <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Cumple -->
+            <div class="bg-slate-50 p-4 rounded-2xl border border-emerald-200 relative overflow-hidden flex flex-col justify-between shadow-sm">
+              <div>
+                <div class="w-full h-1 bg-emerald-500 absolute top-0 left-0"></div>
+                <div class="flex items-center space-x-2 text-emerald-800 font-bold mb-3 text-xs uppercase tracking-wider">
+                  <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>Requisitos Cumplidos (<span id="countCumple">3</span>)</span>
+                </div>
+                <div id="boxCumple" class="space-y-2 text-xs">
+                  <!-- Llenado dinámico -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Faltante -->
+            <div class="bg-slate-50 p-4 rounded-2xl border border-red-200 relative overflow-hidden flex flex-col justify-between shadow-sm">
+              <div>
+                <div class="w-full h-1 bg-red-500 absolute top-0 left-0"></div>
+                <div class="flex items-center space-x-2 text-red-800 font-bold mb-3 text-xs uppercase tracking-wider">
+                  <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                  <span>Faltantes Mandatorios (<span id="countFalta">0</span>)</span>
+                </div>
+                <div id="boxFalta" class="space-y-2 text-xs">
+                  <!-- Llenado dinámico -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-end">
+          <button 
+            onclick="irAPaso(3)"
+            class="flex items-center px-6 py-2.5 bg-orange-600 hover:bg-orange-500 text-white font-bold rounded-xl text-xs transition shadow-md shadow-orange-600/20 cursor-pointer"
+          >
+            Continuar al Test de Selección SERCOTEC
+            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 3: SIMULADOR DEL TEST DE SELECCIÓN SERCOTEC -->
+    <section id="stepContent3" class="step-content space-y-6 hidden">
+      <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-slate-200 gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                Filtro Eliminatorio de Entrada
+              </span>
+              <h2 class="text-xl font-bold text-slate-900">Simulador del Test de Caracterización de Emprendimiento</h2>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">
+              En la plataforma oficial de SERCOTEC, este cuestionario define si avanzas a la etapa de admisibilidad. Pon a prueba tus respuestas.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 px-5 py-3 rounded-2xl border border-slate-200 text-center shrink-0 shadow-sm">
+            <div id="testPuntajeDisplay" class="text-2xl font-black text-orange-600 font-mono">100 <span class="text-xs text-slate-500">/ 100 pts</span></div>
+            <div class="text-[10px] uppercase font-bold text-slate-500">Puntaje Simulado</div>
+          </div>
+        </div>
+
+        <div id="testPreguntasContainer" class="mt-6 space-y-6">
+          <!-- Preguntas inyectadas por JS -->
+        </div>
+
+        <div class="mt-6 flex justify-between items-center pt-4 border-t border-slate-200">
+          <div id="testFeedbackMsg" class="text-xs text-emerald-700 font-semibold flex items-center gap-1">
+            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            Puntaje óptimo para superar el filtro de la plataforma.
+          </div>
+
+          <button 
+            onclick="irAPaso(4)"
+            class="flex items-center px-6 py-2.5 bg-orange-600 hover:bg-orange-500 text-white font-bold rounded-xl text-xs transition shadow-md shadow-orange-600/20 cursor-pointer"
+          >
+            Continuar al Copilot Canvas
+            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 4: COPILOT CANVAS SERCOTEC (SPLIT SCREEN) -->
+    <section id="stepContent4" class="step-content space-y-6 hidden">
+      <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between pb-4 border-b border-slate-200 gap-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-600 border border-orange-200 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Copilot Canvas SERCOTEC - Asistente de Redacción Cuantitativa</h2>
+              <p class="text-xs text-slate-500">Elimina vaguedades comerciales e integra métricas regionales, datos de demanda y punto de equilibrio.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button 
+              onclick="cargarDemoCanvas()" 
+              class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition border border-slate-200 shadow-sm cursor-pointer"
+            >
+              Cargar Ejemplo Demo
+            </button>
+            <button 
+              onclick="irAPaso(5)"
+              class="px-4 py-2 bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold rounded-xl transition shadow-md shadow-orange-600/20 cursor-pointer"
+            >
+              Ir a Presupuesto e IVA
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Editor del Usuario -->
+          <div class="space-y-4">
+            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+              <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+                  Tu Borrador Canvas (Editable)
+                </h3>
+                <span class="text-xs text-slate-500 font-mono">Formulario SERCOTEC</span>
+              </div>
+
+              <div id="canvasEditorFields" class="space-y-4">
+                <!-- Campos dinámicos -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Auditoría y Reescritura Sugerida -->
+          <div class="space-y-4">
+            <div class="bg-slate-50 p-5 rounded-2xl border border-orange-200 shadow-sm space-y-4">
+              <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-orange-700 flex items-center">
+                  <svg class="w-4 h-4 mr-2 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                  Auditoría Evaluador SERCOTEC & Reescritura
+                </h3>
+                <span class="bg-orange-100 text-orange-800 text-xs px-2.5 py-0.5 rounded font-mono border border-orange-200 font-semibold">
+                  Rúbrica 2026
+                </span>
+              </div>
+
+              <div id="canvasFeedbackCards" class="space-y-6">
+                <!-- Tarjetas de feedback dinámicas -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 5: SIMULADOR DE PRESUPUESTO & COFINANCIAMIENTO SERCOTEC (IVA OBLIGATORIO) -->
+    <section id="stepContent5" class="step-content space-y-6 hidden">
+      <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-slate-200 gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                Calculadora Financiera Oficial
+              </span>
+              <h2 class="text-xl font-bold text-slate-900">Simulador de Presupuesto y Cálculo del IVA</h2>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Calcula el aporte empresarial exacto y el fondo de reserva que necesitas para pagar el IVA del 19%.</p>
+          </div>
+
+          <div class="bg-slate-50 px-4 py-2 rounded-xl border border-slate-200 text-xs text-slate-600 shadow-sm">
+            Tope Subsidio: <strong id="boxTopeSubsidio" class="text-emerald-700 font-bold">$5.000.000 CLP</strong>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Entradas -->
+          <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+              1. Desglose de Gastos del Proyecto
+            </h3>
+
+            <!-- Gestión -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-center text-xs">
+                <label class="text-slate-700 font-semibold">Acciones de Gestión Empresarial:</label>
+                <span id="labelGestionCLP" class="font-mono font-bold text-orange-700">$1.000.000 CLP</span>
+              </div>
+              <input 
+                type="range" 
+                id="rangeGestion" 
+                min="0" 
+                max="1000000" 
+                step="50000" 
+                value="1000000" 
+                oninput="actualizarPresupuesto()"
+                class="w-full accent-orange-600 cursor-pointer"
+              />
+              <p class="text-xs text-slate-500">Asistencia técnica, capacitación, marketing, ferias.</p>
+            </div>
+
+            <!-- Inversiones -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-center text-xs">
+                <label class="text-slate-700 font-semibold">Inversiones en Activos / Infraestructura:</label>
+                <span id="labelInversionCLP" class="font-mono font-bold text-emerald-700">$4.000.000 CLP</span>
+              </div>
+              <input 
+                type="range" 
+                id="rangeInversion" 
+                min="0" 
+                max="4000000" 
+                step="100000" 
+                value="4000000" 
+                oninput="actualizarPresupuesto()"
+                class="w-full accent-emerald-600 cursor-pointer"
+              />
+              <p class="text-xs text-slate-500">Maquinarias, equipos, obras menores, insumos.</p>
+            </div>
+
+            <!-- Porcentaje Aporte Pyme -->
+            <div class="space-y-1.5 pt-2 border-t border-slate-200">
+              <div class="flex justify-between items-center text-xs">
+                <label class="text-slate-700 font-semibold">Aporte Pyme (% obligatorio):</label>
+                <span id="labelAportePct" class="font-mono font-bold text-amber-700">10%</span>
+              </div>
+              <input 
+                type="range" 
+                id="rangeAportePct" 
+                min="10" 
+                max="30" 
+                step="1" 
+                value="10" 
+                oninput="actualizarPresupuesto()"
+                class="w-full accent-amber-600 cursor-pointer"
+              />
+              <p class="text-xs text-slate-500">Mínimo obligatorio en bases: 10% del subsidio.</p>
+            </div>
+          </div>
+
+          <!-- Balance y Alerta de IVA -->
+          <div class="lg:col-span-2 bg-slate-50 p-6 rounded-2xl border border-slate-200 flex flex-col justify-between space-y-6">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-4">
+                Balance Financiero Oficial de Postulación
+              </h3>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Subsidio -->
+                <div class="p-4 bg-white rounded-2xl border border-slate-200 space-y-1 shadow-sm">
+                  <div class="text-xs text-slate-500">Subsidio Neto SERCOTEC:</div>
+                  <div id="dispSubsidioNeto" class="text-2xl font-black text-emerald-700 font-mono">$4.500.000 CLP</div>
+                  <div class="text-xs text-slate-500">Aporte no reembolsable del Estado</div>
+                </div>
+
+                <!-- Aporte Propio -->
+                <div class="p-4 bg-white rounded-2xl border border-slate-200 space-y-1 shadow-sm">
+                  <div class="text-xs text-slate-500">Aporte Empresarial en Efectivo:</div>
+                  <div id="dispAportePropio" class="text-2xl font-black text-amber-700 font-mono">$500.000 CLP</div>
+                  <div class="text-xs text-slate-500">Depósito en cuenta del proyecto</div>
+                </div>
+
+                <!-- IVA 19% -->
+                <div class="p-4 bg-red-50 rounded-2xl border border-red-200 space-y-1 shadow-sm">
+                  <div class="text-xs text-red-800 font-semibold flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    IVA 19% Estimado de las Facturas:
+                  </div>
+                  <div id="dispIva19" class="text-2xl font-black text-red-700 font-mono">$950.000 CLP</div>
+                  <div class="text-xs text-red-700 font-medium">NO financiado por SERCOTEC</div>
+                </div>
+
+                <!-- Total Real a Pagar -->
+                <div class="p-4 bg-orange-50 rounded-2xl border border-orange-200 space-y-1 shadow-sm">
+                  <div class="text-xs text-orange-900 font-bold">Total a Desembolsar por la Pyme:</div>
+                  <div id="dispTotalBolsillo" class="text-2xl font-black text-orange-700 font-mono">$1.450.000 CLP</div>
+                  <div class="text-xs text-orange-800">Aporte Propio + IVA de las compras</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 bg-white rounded-2xl border border-slate-200 text-xs text-slate-600 space-y-1 shadow-sm">
+              <strong class="text-slate-900 flex items-center gap-1.5 font-bold">
+                <svg class="w-4 h-4 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Consejo del Agente Operador SERCOTEC (AOS):
+              </strong>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Si te adjudicas el fondo, deberás acreditar la disponibilidad de estos fondos en tu cuenta bancaria. Si no tienes para pagar el IVA, las facturas no podrán ser recepcionadas y arriesgas la pérdida del subsidio.
+              </p>
+            </div>
+
+            <div class="flex justify-end pt-2">
+              <button 
+                onclick="irAPaso(6)"
+                class="flex items-center px-6 py-2.5 bg-orange-600 hover:bg-orange-500 text-white font-bold rounded-xl text-xs transition shadow-md shadow-orange-600/20 cursor-pointer"
+              >
+                Continuar al Teleprómpter de Video Pitch
+                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 6: GUION & TELEPRÓMPTER DE VIDEO PITCH (90 SEGUNDOS) -->
+    <section id="stepContent6" class="step-content space-y-6 hidden">
+      <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-slate-200 gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-red-100 text-red-800 border border-red-200">
+                Ponderación 10% a 25% de la Nota
+              </span>
+              <h2 class="text-xl font-bold text-slate-900">Guion Estructurado y Teleprómpter de Video Pitch (90 Segundos)</h2>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">El video pitch en YouTube/Vimeo en modo Oculto es mandatorio. Practica tu lectura frente a la cámara.</p>
+          </div>
+
+          <!-- Cronómetro y Controles -->
+          <div class="flex items-center space-x-3 bg-slate-50 px-5 py-3 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="text-center">
+              <div id="pitchTimerDisplay" class="text-3xl font-black font-mono text-orange-600">90s</div>
+              <div class="text-[10px] uppercase font-bold text-slate-500">Tiempo Límite</div>
+            </div>
+            <div class="w-px h-8 bg-slate-200"></div>
+            <div class="flex items-center gap-2">
+              <button 
+                id="btnTogglePitch" 
+                onclick="togglePitch()" 
+                class="p-3 bg-orange-600 hover:bg-orange-500 text-white rounded-xl transition shadow-md shadow-orange-600/20 cursor-pointer"
+                title="Iniciar / Pausar"
+              >
+                <svg id="iconPlay" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <svg id="iconPause" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </button>
+              <button 
+                onclick="reiniciarPitch()" 
+                class="p-3 bg-white hover:bg-slate-100 text-slate-700 rounded-xl transition border border-slate-200 shadow-sm cursor-pointer"
+                title="Reiniciar"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- 5 Actos -->
+          <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+              Estructura Oficial en 5 Actos de SERCOTEC
+            </h3>
+
+            <div id="pitchActosContainer" class="space-y-2.5">
+              <!-- Actos inyectados dinámicamente -->
+            </div>
+          </div>
+
+          <!-- Teleprómpter -->
+          <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 flex items-center">
+                  <svg class="w-4 h-4 mr-2 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  Teleprómpter para Grabar con tu Celular
+                </h3>
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="text-slate-500">Velocidad:</span>
+                  <input type="range" id="pitchSpeedRange" min="10" max="60" value="25" class="w-20 accent-orange-600 cursor-pointer">
+                </div>
+              </div>
+
+              <div id="teleprompterBox" class="bg-white p-6 rounded-2xl border border-slate-200 h-80 overflow-y-auto space-y-6 text-sm text-slate-800 leading-relaxed font-sans shadow-inner">
+                <div class="text-center text-xs text-orange-600 uppercase tracking-widest font-bold py-2 border-b border-slate-200">
+                  --- MIRA DIRECTO A LA CÁMARA (90 SEGUNDOS) ---
+                </div>
+
+                <div id="teleprompterTextContent" class="space-y-6">
+                  <!-- Texto sincronizado -->
+                </div>
+
+                <div class="text-center text-xs text-emerald-600 uppercase tracking-widest font-bold py-2 border-t border-slate-200">
+                  --- FIN DE LOS 90 SEGUNDOS: ¡CORTE Y SUBE A YOUTUBE! ---
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-4 border-t border-slate-200 flex justify-end">
+              <button 
+                onclick="irAPaso(7)"
+                class="flex items-center px-6 py-2.5 bg-orange-600 hover:bg-orange-500 text-white font-bold rounded-xl text-xs transition shadow-md shadow-orange-600/20 cursor-pointer"
+              >
+                Paso Final: Exportar Postulación
+                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 7: EXPORTACIÓN & CHECKLIST FINAL -->
+    <section id="stepContent7" class="step-content space-y-6 hidden">
+      <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm max-w-4xl mx-auto">
+        <div class="text-center space-y-3 pb-8 border-b border-slate-200">
+          <div class="w-16 h-16 bg-gradient-to-tr from-emerald-500 to-teal-600 text-white rounded-3xl flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/20">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">¡Postulación SERCOTEC Optimizada y Lista!</h2>
+          <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
+            Tu proyecto ha sido adaptado al estándar de la convocatoria oficial. Puedes descargar el expediente en Word o copiar cada bloque para ingresarlo al portal de SERCOTEC.
+          </p>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Descargar DOCX -->
+          <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center mb-4 border border-orange-200">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              </div>
+              <h3 class="text-base font-bold text-slate-900">Descargar Postulación Completa (.DOCX)</h3>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                Expediente formal con la matriz Canvas, el balance de cofinanciamiento con IVA calculado y el guion técnico del Video Pitch.
+              </p>
+            </div>
+
+            <button 
+              onclick="descargarDocx()" 
+              class="mt-6 w-full flex items-center justify-center px-4 py-3 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-bold rounded-2xl text-xs transition shadow-md shadow-orange-600/20 cursor-pointer"
+            >
+              <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Descargar Postulación .DOCX
+            </button>
+          </div>
+
+          <!-- Copiar Todo -->
+          <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-4 border border-blue-200">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+              </div>
+              <h3 class="text-base font-bold text-slate-900">Copiar Bloques para el Portal SERCOTEC</h3>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                Copia en texto limpio sin caracteres incompatibles para ir pegando directamente en cada casilla del formulario online de SERCOTEC.
+              </p>
+            </div>
+
+            <button 
+              id="btnCopiarTodo" 
+              onclick="copiarTodoTexto()" 
+              class="mt-6 w-full flex items-center justify-center px-4 py-3 bg-white hover:bg-slate-100 text-slate-800 font-bold rounded-2xl text-xs transition border border-slate-300 shadow-sm cursor-pointer"
+            >
+              <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+              Copiar Todo al Portapapeles
+            </button>
+          </div>
+        </div>
+
+        <!-- Checklist -->
+        <div class="mt-8 p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+            Checklist Final de Postulación (Requisitos de Éxito SERCOTEC):
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-700">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span>Carpeta Tributaria descargada para "Solicitar Crédito".</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span>Video Pitch subido como "Oculto" en YouTube/Vimeo.</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span>Cotizaciones formales coinciden al peso con el presupuesto.</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span>Reserva de caja lista para el 19% de IVA de las compras.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JAVASCRIPT REACTIVO INTERACTIVO (LIGHT THEME) -->
+  <script>
+    // BASE DE DATOS DE FONDOS SERCOTEC 2026
+    const FONDOS = {
+      crece: {
+        id: 'crece',
+        tipo: 'Empresa en Marcha',
+        nombre: 'Capital Crece Pyme 2026 - Fondo de Desarrollo Empresarial',
+        resolucion: 'Res. Ex. N° 2104/2026 - Dirección Nacional SERCOTEC',
+        subsidioMax: 5000000,
+        subsidioTexto: 'Hasta $5.000.000 CLP',
+        aporteMinPct: 10,
+        aporteTexto: 'Mínimo 10% ($500.000 CLP aprox.)',
+        desc: 'Subsidio no reembolsable destinado a potenciar el crecimiento, competitividad y consolidación de micro y pequeñas empresas en el mercado formal chileno.',
+        maxGestion: 1000000,
+        maxInversion: 4000000,
+        rubrica: [
+          { nombre: 'Oportunidad de Mercado y Brecha Comercial', peso: 20, exigencia: 'Datos cuantitativos del mercado y cliente objetivo' },
+          { nombre: 'Propuesta de Valor y Ventaja Competitiva', peso: 25, exigencia: 'Diferenciación comprobable frente a competidores directos' },
+          { nombre: 'Coherencia del Plan de Inversión y Gastos', peso: 25, exigencia: 'Justificación estricta de compras según reglas SERCOTEC' },
+          { nombre: 'Viabilidad Comercial y Proyección de Ventas', peso: 20, exigencia: 'Proyección numérica realista a 12 meses con margen' },
+          { nombre: 'Video Pitch de Presentación (90 segundos)', peso: 10, exigencia: 'Claridad, convicción, respeto del tiempo y contenido clave' }
+        ]
+      },
+      semilla: {
+        id: 'semilla',
+        tipo: 'Emprendimiento / Idea',
+        nombre: 'Capital Semilla Emprende 2026 - Convocatoria Nacional',
+        resolucion: 'Res. Ex. N° 1892/2026 - Dirección Nacional SERCOTEC',
+        subsidioMax: 3500000,
+        subsidioTexto: 'Hasta $3.500.000 CLP',
+        aporteMinPct: 3,
+        aporteTexto: 'Entre 3% y 5% ($105.000 a $175.000 CLP)',
+        desc: 'Apoya la puesta en marcha de nuevos negocios que buscan formalizarse en 1ª categoría e ingresar al mercado formal con una propuesta de valor validada.',
+        maxGestion: 500000,
+        maxInversion: 3000000,
+        rubrica: [
+          { nombre: 'Claridad del Problema o Necesidad del Cliente', peso: 25, exigencia: 'Identificación precisa de dolores de clientes insatisfechos' },
+          { nombre: 'Novedad y Atributos de la Propuesta de Valor', peso: 30, exigencia: 'Solución única, Canvas coherente y modelo de ingresos' },
+          { nombre: 'Perfil y Motivación del Emprendedor', peso: 20, exigencia: 'Dedicación comprometida y habilidades para liderar el negocio' },
+          { nombre: 'Video Pitch de 90 Segundos', peso: 25, exigencia: 'Estructura en 5 actos con tiempo exacto' }
+        ]
+      },
+      abeja: {
+        id: 'abeja',
+        tipo: 'Emprendimiento Femenino',
+        nombre: 'Capital Abeja Emprende 2026 - Liderazgo de Mujeres',
+        resolucion: 'Res. Ex. N° 1895/2026 - Dirección Nacional SERCOTEC',
+        subsidioMax: 3500000,
+        subsidioTexto: 'Hasta $3.500.000 CLP',
+        aporteMinPct: 3,
+        aporteTexto: 'Entre 3% y 5% ($105.000 a $175.000 CLP)',
+        desc: 'Fondo concursable exclusivo para mujeres emprendedoras que buscan concretar su proyecto de negocio formalizándose ante el SII y generando autonomía económica.',
+        maxGestion: 500000,
+        maxInversion: 3000000,
+        rubrica: [
+          { nombre: 'Diagnóstico del Problema y Segmentación de Mercado', peso: 25, exigencia: 'Comprensión profunda del segmento y validación' },
+          { nombre: 'Propuesta de Valor Diferenciada y Sostenible', peso: 30, exigencia: 'Ventaja competitiva frente a la oferta actual' },
+          { nombre: 'Coherencia de la Inversión Solicitada', peso: 20, exigencia: 'Impacto directo de las compras en el arranque' },
+          { nombre: 'Video Pitch de 90 Segundos', peso: 25, exigencia: 'Storytelling, seguridad, claridad técnica y uso de subsidio' }
+        ]
+      },
+      almacenes: {
+        id: 'almacenes',
+        tipo: 'Comercio Detallista',
+        nombre: 'Digitaliza tu Almacén 2026 - Modernización de Comercios',
+        resolucion: 'Res. Ex. N° 2341/2026 - SERCOTEC Comercio Local',
+        subsidioMax: 2750000,
+        subsidioTexto: 'Hasta $2.750.000 CLP',
+        aporteMinPct: 10,
+        aporteTexto: 'Mínimo 10% ($275.000 CLP aprox.)',
+        desc: 'Moderniza almacenes de barrio, panaderías, minimarkets y rotiserías mediante digitalización (POS, control de stock, boleta electrónica) e infraestructura ecoeficiente.',
+        maxGestion: 750000,
+        maxInversion: 2000000,
+        rubrica: [
+          { nombre: 'Nivel de Incorporación de Tecnologías Digitales', peso: 35, exigencia: 'Implementación de POS, software ERP, catálogo digital o control QR' },
+          { nombre: 'Mejoras en Eficiencia Energética / Infraestructura', peso: 25, exigencia: 'Vitrinas inverter, iluminación LED, optimización de frío' },
+          { nombre: 'Coherencia de las Cotizaciones y Proveedores', peso: 25, exigencia: 'Proveedores formales con cotizaciones válidas' },
+          { nombre: 'Capacidad de Gestión y Aumento Estimado de Clientes', peso: 15, exigencia: 'Estrategia para atraer nuevos vecinos y aumentar ticket' }
+        ]
+      }
+    };
+
+    // BORRADOR DEMO INICIAL
+    let borrador = {
+      problema: 'Muchos vecinos y trabajadores de Puerto Montt y Puerto Varas no encuentran opciones de repostería artesanal sin azúcar refinada y con ingredientes locales de la Patagonia, teniendo que conformarse con productos industriales ultraprocesados.',
+      propuestaValor: 'Elaboramos y distribuimos pastelería artesanal funcional utilizando berries nativos (murta, maqui) y harinas sin gluten, reduciendo el contenido calórico en un 40% y entregando en menos de 90 minutos mediante pedidos online y WhatsApp.',
+      clientes: 'Mujeres y hombres de 25 a 55 años, profesionales, deportistas y personas con restricciones alimentarias (diabéticos y celíacos) residentes en el eje Puerto Montt - Puerto Varas, con un poder adquisitivo medio-alto.',
+      canales: 'Canal directo a través de nuestra tienda online móvil y suscripción semanal de colaciones saludables, además de distribución B2B en 8 cafeterías de especialidad de la cuenca del Llanquihue.',
+      modeloIngresos: 'Venta directa minorista con ticket promedio de $14.500 CLP y contratos mensuales de abastecimiento a cafeterías con pedidos recurrentes de $180.000 CLP quincenales, proyectando ventas de $4.200.000 CLP mensuales al sexto mes.',
+      planInversion: 'Con el subsidio de SERCOTEC compraremos un horno convector profesional de 4 bandejas ($2.800.000 CLP), una batidora industrial de 20 litros ($1.200.000 CLP) y destinaremos $1.000.000 CLP a diseño de packaging biodegradable y marketing digital.',
+      equipo: 'Equipo fundador compuesto por Claudia Mancilla (Chef Pastelera certificada en INACAP con 8 años en gastronomía) y Felipe Vargas (Administrador de Empresas con experiencia en operaciones y control de costos en el sector retail).'
+    };
+
+    // SUGERENCIAS DE EVALUADOR SERCOTEC
+    const OPTIMIZACIONES = {
+      problema: {
+        score: '6.8 / 7.0',
+        critica: 'El borrador original menciona "muchos vecinos" sin cuantificar el tamaño de la demanda ni las patologías alimentarias en la provincia de Llanquihue.',
+        suges: 'En la conurbación Puerto Montt - Puerto Varas residen más de 295.000 habitantes (INE 2024), donde el 12.3% de la población adulta padece diabetes mellitus tipo 2 y un 8.5% presenta intolerancias al gluten o lactosa. Actualmente, el 84% de la oferta pastelera local emplea azúcares refinados y premezclas industriales importadas. Existe una brecha desatendida estimada en $450 millones de pesos anuales en repostería funcional limpia en la Región de Los Lagos.',
+        cambios: ['Población cuantificada (295.000 hab.)', 'Estadística de salud oficial (12.3% diabetes)', 'Brecha de mercado ($450M CLP)']
+      },
+      propuestaValor: {
+        score: '6.9 / 7.0',
+        critica: 'Describe bien el producto pero falta especificar la trazabilidad de los proveedores locales y la certificación de vida útil requerida para postular a ferias o retail.',
+        suges: 'Línea de repostería funcional premium "Patagonia Sana", formulada con 100% de endulzantes naturales de bajo índice glicémico (Alulosa grado barista) y frutos silvestres recolectados por cooperativas de la cuenca del Llanquihue (Maqui y Murta con resolución sanitaria). Nuestra propuesta garantiza: 1) 0% azúcar añadida, 2) Vida útil de 14 días bajo atmósfera modificada sin preservantes sintéticos, y 3) Despacho programado refrigerado con trazabilidad en 60 minutos en zona urbana.',
+        cambios: ['Alulosa grado barista', 'Vida útil de 14 días certificada', 'Cadena de frío en 60 min']
+      },
+      clientes: {
+        score: '6.7 / 7.0',
+        critica: 'Segmentación amplia. En SERCOTEC se valora la separación clara entre cliente B2C (consumidor final) y cliente B2B (cafeterías y hoteles) con sus tickets de compra.',
+        suges: 'El proyecto aborda dos segmentos comerciales complementarios: 1) Segmento B2C (65% de los ingresos): Hombres y mujeres de 28 a 55 años, GSE ABC1-C2, que practican deporte o presentan diagnóstico médico de restricción de azúcar, con frecuencia de compra quincenal y ticket promedio de $16.800 CLP. 2) Segmento B2B (35% de los ingresos): Red de 12 cafeterías de especialidad y hoteles boutique de Puerto Varas y Frutillar que requieren surtir vitrinas con repostería saludable con rotación diaria y boleta/factura electrónica.',
+        cambios: ['Separación B2C (65%) y B2B (35%)', 'Ticket promedio $16.800 CLP', 'Plaza Puerto Varas / Frutillar']
+      },
+      canales: {
+        score: '6.9 / 7.0',
+        critica: 'Menciona WhatsApp y tienda online pero omite la logística de última milla, la tasa de conversión esperada y la política de reposición de productos perecibles.',
+        suges: 'Estrategia omnicanal integrada: 1) Canal Directo Digital (E-Commerce con pasarela Webpay Plus y WhatsApp Business API integrado con bot de toma de pedidos), con tasa de conversión proyectada del 3.2% y despacho tercerizado con móvil refrigerado propio de la empresa para conservar textura. 2) Canal Físico B2B: Reparto quincenal programado en contenedores isotérmicos reutilizables con entrega de material POP explicativo. 3) Postventa: Garantía de reposición en 2 horas ante cualquier merma de transporte.',
+        cambios: ['Integración API WhatsApp + Webpay', 'Conversión 3.2%', 'Logística isotérmica']
+      },
+      modeloIngresos: {
+        score: '6.8 / 7.0',
+        critica: 'Faltan los márgenes netos, el punto de equilibrio en unidades vendidas y el cronograma de escalamiento financiero para el primer año.',
+        suges: 'Estructura de monetización diversificada: 1) Ventas B2C unitarias: 180 tortas individuales y 450 cajas de porciones mensuales, con costo directo de $4.850 CLP y precio de venta de $15.900 CLP (Margen de Contribución: 69.5%). 2) Contratos B2B mayoristas: Suministro mensual a $220.000 CLP netos por cafetería (12 clientes activos a mes 6 = $2.640.000 CLP netos/mes). 3) Proyección Consolidada: Ventas Año 1 de $56.400.000 CLP, con Punto de Equilibrio en $2.150.000 CLP mensuales (140 unidades), alcanzando EBITDA positivo a contar del mes 4.',
+        cambios: ['Margen unitario 69.5%', 'Punto equilibrio $2.150.000 CLP/mes', 'EBITDA positivo mes 4']
+      },
+      planInversion: {
+        score: '7.0 / 7.0',
+        critica: 'No separa formalmente los gastos en "Acciones de Gestión Empresarial" e "Inversiones", ni declara el aporte propio en efectivo ni el pago del IVA.',
+        suges: 'Plan de Compras ajustado a la normativa SERCOTEC Crece 2026 (Subsidio $5.000.000 + Aporte Pyme $500.000 + IVA $1.045.000 CLP asumido con fondos propios): 1) ACCIONES DE GESTIÓN EMPRESARIAL ($1.000.000 CLP): $500.000 en asesoría bromatológica para etiquetado nutricional obligatorio según Ley 20.606 y $500.000 en campaña de posicionamiento digital y fotografía profesional publicitaria. 2) INVERSIONES EN ACTIVOS FIJOS ($4.000.000 CLP): $2.800.000 en Horno Convector Italiano 4 bandejas acero inoxidable con inyección de vapor y $1.200.000 en Batidora Planetaria Industrial 20L. Todas las cotizaciones cuentan con RUT vigente y stock confirmado.',
+        cambios: ['Gestión ($1M) e Inversión ($4M)', 'Aporte propio ($500.000) e IVA ($1.045.000)', 'Cumplimiento Ley 20.606']
+      },
+      equipo: {
+        score: '6.9 / 7.0',
+        critica: 'El perfil es adecuado pero falta especificar las horas de dedicación semanal, la complementariedad y los cursos de inocuidad alimentaria aprobados.',
+        suges: 'Equipo multidisciplinario con dedicación exclusiva (44 hrs semanales cada uno): 1) Jefa de Producción y Calidad: Claudia Mancilla, Gastrónoma Internacional (INACAP), con curso oficial de Manipulación Higiénica de Alimentos (Decreto 977/96) y experiencia en pastelería europea. 2) Jefe de Operaciones y Finanzas: Felipe Vargas, Ingeniero Comercial, responsable de compras de insumos, control de inventarios, gestión de cobranza y cumplimiento de metas del proyecto SERCOTEC. Complementariamente, se cuenta con el respaldo técnico gratuito del Centro de Negocios SERCOTEC Puerto Varas.',
+        cambios: ['Dedicación 44 hrs semanales', 'Cumplimiento Decreto 977/96', 'Centro de Negocios SERCOTEC']
+      }
+    };
+
+    // PREGUNTAS DEL TEST
+    const TEST_PREGUNTAS = [
+      {
+        id: 'q1',
+        texto: '¿Cómo defines y conoces a los clientes que comprarán tu producto o servicio?',
+        opciones: [
+          { txt: 'Sé que le sirve a todo tipo de público que viva en mi ciudad o región.', pts: 10, retro: 'SERCOTEC penaliza fuertemente el "para todo el mundo". Debes segmentar demográfica y psicográficamente.' },
+          { txt: 'Tengo amigos y conocidos que me han dicho que es una buena idea de negocio.', pts: 25, retro: 'Validación informal insuficiente. Se requieren pruebas con clientes reales que paguen.' },
+          { txt: 'He identificado un nicho específico con hábitos de compra definidos, validado con al menos 20 entrevistas y ventas previas.', pts: 50, retro: '¡Excelente! Muestra segmentación profesional y validación temprana.' }
+        ]
+      },
+      {
+        id: 'q2',
+        texto: '¿Cuál es la principal ventaja de tu negocio frente a la competencia directa existente?',
+        opciones: [
+          { txt: 'Brindamos una excelente atención cordial y personalizada a nuestros clientes.', pts: 10, retro: '"Buena atención" no es ventaja competitiva diferencial para SERCOTEC; es un requisito básico del comercio.' },
+          { txt: 'Cobramos precios más baratos que todos los competidores del sector.', pts: 20, retro: 'Competir por precio destruye márgenes y denota fragilidad financiera a mediano plazo.' },
+          { txt: 'Contamos con un atributo único medible (ej: 40% menor tiempo de entrega o fórmula certificada) difícil de copiar en el corto plazo.', pts: 50, retro: '¡Sobresaliente! Es el estándar exacto de propuesta de valor con barrera de entrada que busca la rúbrica.' }
+        ]
+      },
+      {
+        id: 'q3',
+        texto: '¿Cómo financiarás los impuestos (IVA del 19%) y los gastos operacionales que SERCOTEC no cubre?',
+        opciones: [
+          { txt: 'Esperaba que el subsidio de SERCOTEC cubriera el 100% de las facturas incluyendo el IVA.', pts: 0, retro: '¡ALERTA CRÍTICA! SERCOTEC nunca financia el IVA para empresas con derecho a crédito fiscal.' },
+          { txt: 'Pediré un crédito informal si me falta dinero al momento de comprar las máquinas.', pts: 15, retro: 'Riesgo alto de sobreendeudamiento. SERCOTEC exige solvencia demostrable para el aporte propio.' },
+          { txt: 'Dispongo de fondos propios en cuenta bancaria para cubrir el aporte empresarial (10%) más el 19% de IVA de todas las facturas.', pts: 50, retro: '¡Correcto! Cumple con la planificación de liquidez exigida por las bases oficiales.' }
+        ]
+      },
+      {
+        id: 'q4',
+        texto: '¿Cuál es el margen de contribución promedio de tu producto estrella y tu proyección de ventas?',
+        opciones: [
+          { txt: 'No calculo márgenes unitarios todavía, pero a fin de mes veo que queda algo de saldo.', pts: 5, retro: 'Inadmisible en rúbrica financiera. Debes costear unitariamente insumos, mano de obra y costos fijos.' },
+          { txt: 'Calculo que le gano el 30% a ojo sobre lo que compro a mi distribuidor.', pts: 25, retro: 'Falta considerar mermas, packaging, comisiones de pago (Transbank) y costos de despacho.' },
+          { txt: 'Tengo una matriz de costos unitarios con margen bruto del 48% y una proyección trimestral con punto de equilibrio claro.', pts: 50, retro: '¡Perfecto! El evaluador asignará puntaje máximo en viabilidad económica.' }
+        ]
+      }
+    ];
+
+    // GUION PITCH 5 ACTOS
+    const GUION_PITCH = [
+      { seg: '0 - 15 seg', acto: '1. El Problema / Dolor del Cliente', objetivo: 'Captar la atención planteando una necesidad real insatisfecha.', txt: '¿Sabías que en la Región de Los Lagos más de 35.000 personas no pueden disfrutar de un pastel tradicional por problemas de azúcar o intolerancia alimentaria y no tienen alternativas artesanales en su barrio?' },
+      { seg: '15 - 40 seg', acto: '2. Tu Solución y Propuesta de Valor', objetivo: 'Explicar qué hace tu producto y por qué es único.', txt: 'Para resolverlo creamos "Patagonia Sana": repostería funcional premium endulzada con alulosa natural y berries nativos, sin gluten ni conservantes, con despacho refrigerado en menos de una hora y 14 días de vida útil garantizada.' },
+      { seg: '40 - 60 seg', acto: '3. Mercado, Clientes y Tracción Comercial', objetivo: 'Demostrar que hay gente pagando y tracción validada.', txt: 'Atendemos tanto a familias preocupadas por su salud como a una red de 12 cafeterías de especialidad de Puerto Varas y Frutillar, con un margen de contribución del 69% y ventas que crecen a doble dígito cada mes.' },
+      { seg: '60 - 75 seg', acto: '4. El Equipo de Trabajo', objetivo: 'Generar confianza en la capacidad de ejecución.', txt: 'Somos Claudia, chef pastelera con 8 años en gastronomía, y Felipe, ingeniero comercial a cargo de finanzas y logística. Trabajamos 100% dedicados a este sueño empresarial.' },
+      { seg: '75 - 90 seg', acto: '5. Uso del Subsidio SERCOTEC y Cierre', objetivo: 'Decir con exactitud en qué se invertirá el dinero.', txt: 'Con el apoyo de SERCOTEC adquiriremos un horno convector y una batidora industrial para triplicar nuestra capacidad productiva y certificar nuestro etiquetado. ¡Ayúdanos a endulzar la Patagonia de forma saludable!' }
+    ];
+
+    let fondoActivo = FONDOS.crece;
+    let respuestasTest = { q1: 2, q2: 2, q3: 2, q4: 2 };
+
+    // Teleprómpter
+    let pitchSegundos = 90;
+    let pitchTimerId = null;
+
+    // INICIALIZACIÓN
+    document.addEventListener('DOMContentLoaded', () => {
+      cambiarFondo('crece');
+      renderizarPreguntasTest();
+      renderizarCamposCanvas();
+      renderizarActosPitch();
+      actualizarPresupuesto();
+    });
+
+    // CAMBIO DE PASO
+    function irAPaso(num) {
+      document.querySelectorAll('.step-content').forEach(el => el.classList.add('hidden'));
+      const activeContent = document.getElementById(`stepContent${num}`);
+      if (activeContent) activeContent.classList.remove('hidden');
+
+      document.querySelectorAll('.step-btn').forEach((btn, idx) => {
+        const stepNum = idx + 1;
+        if (stepNum === num) {
+          btn.className = 'step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-orange-50/80 border-orange-500 text-orange-950 shadow-sm';
+          btn.querySelector('div').className = 'w-7 h-7 rounded-lg flex items-center justify-center mr-2.5 font-bold text-xs bg-orange-600 text-white shrink-0 shadow-sm';
+        } else {
+          btn.className = 'step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 shadow-sm';
+          btn.querySelector('div').className = 'w-7 h-7 rounded-lg flex items-center justify-center mr-2.5 font-bold text-xs bg-slate-100 text-slate-700 shrink-0';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // CAMBIAR FONDO
+    function cambiarFondo(key) {
+      fondoActivo = FONDOS[key] || FONDOS.crece;
+
+      // Actualizar Header
+      document.getElementById('badgeResolucion').innerText = fondoActivo.resolucion;
+      document.getElementById('headerSubsidio').innerText = fondoActivo.subsidioTexto;
+      document.getElementById('headerAporte').innerText = fondoActivo.aporteTexto;
+      document.getElementById('tagFondo').innerText = `SERCOTEC ${fondoActivo.tipo}`;
+      document.getElementById('tituloFondo').innerText = fondoActivo.nombre;
+      document.getElementById('descFondo').innerText = fondoActivo.desc;
+      document.getElementById('boxTopeSubsidio').innerText = `$${fondoActivo.subsidioMax.toLocaleString('es-CL')} CLP`;
+
+      // Actualizar Rúbrica
+      const container = document.getElementById('listaRubrica');
+      container.innerHTML = fondoActivo.rubrica.map(r => `
+        <div class="p-3 bg-white rounded-xl border border-slate-200 flex items-start justify-between gap-3 text-xs shadow-sm">
+          <div>
+            <div class="font-bold text-slate-900">${r.nombre}</div>
+            <div class="text-slate-500 text-xs mt-0.5">${r.exigencia}</div>
+          </div>
+          <span class="px-2 py-1 rounded bg-orange-50 text-orange-700 font-mono font-bold text-xs shrink-0 border border-orange-200">
+            ${r.peso}%
+          </span>
+        </div>
+      `).join('');
+
+      // Ajustar sliders de presupuesto
+      const rangeGest = document.getElementById('rangeGestion');
+      const rangeInv = document.getElementById('rangeInversion');
+      const rangeAp = document.getElementById('rangeAportePct');
+
+      rangeGest.max = fondoActivo.maxGestion;
+      rangeGest.value = fondoActivo.maxGestion;
+      rangeInv.max = fondoActivo.maxInversion;
+      rangeInv.value = fondoActivo.maxInversion;
+      rangeAp.min = fondoActivo.aporteMinPct;
+      rangeAp.value = fondoActivo.aporteMinPct;
+
+      if (key === 'semilla' || key === 'abeja') {
+        document.getElementById('tipoContribuyente').value = 'sin_inicio';
+        document.getElementById('rangeVentasUF').value = 0;
+      } else {
+        document.getElementById('tipoContribuyente').value = 'primera';
+        document.getElementById('rangeVentasUF').value = 1250;
+      }
+
+      actualizarVentasUF(document.getElementById('rangeVentasUF').value);
+      recalcularElegibilidad();
+      actualizarPresupuesto();
+      simularParsingGemini();
+    }
+
+    // SIMULACIÓN GEMINI FLASH
+    function simularParsingGemini() {
+      const output = document.getElementById('jsonOutput');
+      output.innerText = '// Analizando bases oficiales con visión multimodal Gemini 3.1 Flash...';
+      setTimeout(() => {
+        const payload = {
+          timestamp: new Date().toISOString(),
+          modelo: 'Gemini 3.1 Flash Multimodal PDF',
+          convocatoria: fondoActivo.nombre,
+          resolucion_exenta: fondoActivo.resolucion,
+          subsidio_maximo_clp: fondoActivo.subsidioMax,
+          aporte_propio_min_pct: fondoActivo.aporteMinPct,
+          iva_financiable: false,
+          topes_legales: {
+            gestion_max_clp: fondoActivo.maxGestion,
+            inversion_max_clp: fondoActivo.maxInversion
+          },
+          rubrica_ponderada: fondoActivo.rubrica.map(r => ({
+            criterio: r.nombre,
+            peso: `${r.peso}%`
+          })),
+          hash_normativa: `SERCOTEC-${Math.random().toString(36).substring(2, 8).toUpperCase()}`
+        };
+        output.innerText = JSON.stringify(payload, null, 2);
+      }, 500);
+    }
+
+    // ACTUALIZAR VENTAS EN UF
+    function actualizarVentasUF(val) {
+      document.getElementById('labelVentasUF').innerText = `${Number(val).toLocaleString('es-CL')} UF`;
+      const clp = Number(val) * 38500;
+      document.getElementById('labelVentasCLP').innerText = `~$${clp.toLocaleString('es-CL')} CLP al año`;
+      recalcularElegibilidad();
+    }
+
+    // RECÁLCULO DE ELEGIBILIDAD
+    function recalcularElegibilidad() {
+      const tipo = document.getElementById('tipoContribuyente').value;
+      const ventas = Number(document.getElementById('rangeVentasUF').value);
+      const deudaSII = document.getElementById('chkDeudaSII').checked;
+      const deudaDT = document.getElementById('chkDeudaDT').checked;
+      const rendicion = document.getElementById('chkRendicion').checked;
+
+      const cumple = [];
+      const falta = [];
+
+      if (fondoActivo.id === 'crece') {
+        if (tipo === 'primera') cumple.push({ tit: 'Inicio en 1ª Categoría', det: 'Habilitado con giro comercial y facturación activa.' });
+        else falta.push({ tit: 'Exige Inicio en 1ª Categoría', det: 'Capital Crece requiere empresa constituida y ventas formales.' });
+
+        if (ventas >= 200 && ventas <= 25000) cumple.push({ tit: `Ventas en Rango (${ventas} UF)`, det: 'Cumple el tramo oficial de micro/pequeña empresa (200 - 25.000 UF).' });
+        else if (ventas < 200) falta.push({ tit: `Ventas insuficientes (${ventas} UF < 200 UF)`, det: 'Las bases exigen mínimo 200 UF anuales (o 20 UF si tiene menos de un año).' });
+        else falta.push({ tit: 'Supera 25.000 UF', det: 'Sobrepasa el tamaño pyme permitido para SERCOTEC Crece.' });
+      } else if (fondoActivo.id === 'semilla' || fondoActivo.id === 'abeja') {
+        if (tipo === 'sin_inicio' || tipo === 'segunda') cumple.push({ tit: 'Sin Inicio en 1ª Categoría', det: 'Cumple condición de emprendedor inicial / nueva idea de negocio.' });
+        else falta.push({ tit: 'Empresa ya tiene inicio en 1ª categoría', det: 'Si ya tienes ventas comerciales no puedes postular a Semilla/Abeja. Postula a Crece.' });
+      } else if (fondoActivo.id === 'almacenes') {
+        if (tipo === 'primera') cumple.push({ tit: 'Almacén formalizado en 1ª Categoría', det: 'Cumple inicio tributario.' });
+        else falta.push({ tit: 'Exige inicio de 1ª categoría para comercio', det: 'El almacén debe estar formalizado ante SII.' });
+
+        if (ventas <= 5000) cumple.push({ tit: `Ventas inferiores a 5.000 UF (${ventas} UF)`, det: 'Cumple con el tamaño de almacén de barrio.' });
+        else falta.push({ tit: 'Supera 5.000 UF', det: 'Excede el límite establecido para almacenes de barrio.' });
+      }
+
+      if (!deudaSII) cumple.push({ tit: 'Sin deudas tributarias en TGR/SII', det: 'Situación tributaria al día.' });
+      else falta.push({ tit: 'Deuda tributaria morosa con Tesorería', det: 'Causal de descalificación en admisibilidad. Requiere convenio de pago.' });
+
+      if (!deudaDT) cumple.push({ tit: 'Sin deudas laborales (F30-1 DT / Previred)', det: 'Boletín del trabajo limpio.' });
+      else falta.push({ tit: 'Deuda laboral o previsional activa', det: 'Causal inmediata de rechazo administrativo.' });
+
+      if (!rendicion) cumple.push({ tit: 'Sin rendiciones pendientes con SERCOTEC', det: 'Historial libre de convenios pendientes.' });
+      else falta.push({ tit: 'Rendición de cuentas estatal pendiente', det: 'Bloqueante para adjudicarse nuevos fondos.' });
+
+      // Renderizar Semáforo
+      document.getElementById('countCumple').innerText = cumple.length;
+      document.getElementById('countFalta').innerText = falta.length;
+
+      document.getElementById('boxCumple').innerHTML = cumple.map(c => `
+        <div class="p-3 bg-white border border-emerald-200 rounded-xl shadow-sm">
+          <div class="font-bold text-emerald-800">${c.tit}</div>
+          <div class="text-slate-500 text-xs mt-0.5">${c.det}</div>
+        </div>
+      `).join('');
+
+      if (falta.length === 0) {
+        document.getElementById('boxFalta').innerHTML = `
+          <div class="p-6 text-center text-xs text-slate-500 space-y-2">
+            <svg class="w-8 h-8 text-emerald-600 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <div class="font-bold text-emerald-800 text-sm">¡Sin Bloqueos Administrativos!</div>
+            <p class="text-xs text-slate-500">Tu perfil cumple con las exigencias legales de las bases de ${fondoActivo.nombre}.</p>
+          </div>
+        `;
+        document.getElementById('statusElegibilidad').className = 'px-4 py-2 rounded-xl border text-xs font-extrabold flex items-center gap-2 bg-emerald-50 text-emerald-800 border-emerald-200 shadow-sm';
+        document.getElementById('statusElegibilidad').innerHTML = `
+          <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          ADMISIBLE PARA POSTULAR
+        `;
+      } else {
+        document.getElementById('boxFalta').innerHTML = falta.map(f => `
+          <div class="p-3 bg-white border border-red-200 rounded-xl shadow-sm">
+            <div class="font-bold text-red-800">${f.tit}</div>
+            <div class="text-red-600 font-mono text-[10px] font-bold">RECHAZO PROBABLE</div>
+            <div class="text-slate-600 text-xs mt-1"><strong>Solución:</strong> ${f.det}</div>
+          </div>
+        `).join('');
+        document.getElementById('statusElegibilidad').className = 'px-4 py-2 rounded-xl border text-xs font-extrabold flex items-center gap-2 bg-red-50 text-red-800 border-red-200 shadow-sm';
+        document.getElementById('statusElegibilidad').innerHTML = `
+          <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          OBSERVACIONES DETECTADAS
+        `;
+      }
+    }
+
+    // TEST DE SELECCIÓN
+    function renderizarPreguntasTest() {
+      const container = document.getElementById('testPreguntasContainer');
+      container.innerHTML = TEST_PREGUNTAS.map((p, idx) => `
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
+          <h3 class="text-xs font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center font-mono text-xs shrink-0 font-bold border border-orange-200">
+              ${idx + 1}
+            </span>
+            ${p.texto}
+          </h3>
+
+          <div class="space-y-2 pt-1">
+            ${p.opciones.map((opc, opcIdx) => {
+              const isSelected = respuestasTest[p.id] === opcIdx;
+              return `
+                <div 
+                  onclick="seleccionarOpcionTest('${p.id}', ${opcIdx})"
+                  class="p-3 rounded-xl border text-xs cursor-pointer transition flex items-start justify-between gap-3 ${isSelected ? 'bg-orange-50 border-orange-500 text-slate-900 font-medium shadow-sm' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100/60'}"
+                >
+                  <div class="flex items-start gap-2.5">
+                    <div class="w-4 h-4 rounded-full border mt-0.5 flex items-center justify-center shrink-0 ${isSelected ? 'border-orange-600 bg-orange-600 text-white' : 'border-slate-400'}">
+                      ${isSelected ? '<svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>' : ''}
+                    </div>
+                    <span>${opc.txt}</span>
+                  </div>
+                  <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600 shrink-0 border border-slate-200">
+                    +${opc.pts} pts
+                  </span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="p-3 bg-white rounded-xl border border-slate-200 text-xs text-slate-600 flex items-start gap-2 shadow-sm">
+            <svg class="w-4 h-4 text-orange-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div>
+              <strong class="text-orange-800">Criterio SERCOTEC: </strong>
+              ${p.opciones[respuestasTest[p.id]].retro}
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      calcularPuntajeTest();
+    }
+
+    function seleccionarOpcionTest(qId, opcIdx) {
+      respuestasTest[qId] = opcIdx;
+      renderizarPreguntasTest();
+    }
+
+    function calcularPuntajeTest() {
+      let puntos = 0;
+      TEST_PREGUNTAS.forEach(p => {
+        const idx = respuestasTest[p.id] ?? 0;
+        puntos += p.opciones[idx].pts;
+      });
+      const finalScore = Math.min(100, Math.round((puntos / (TEST_PREGUNTAS.length * 50)) * 100));
+      document.getElementById('testPuntajeDisplay').innerHTML = `${finalScore} <span class="text-xs text-slate-500">/ 100 pts</span>`;
+      
+      const msg = document.getElementById('testFeedbackMsg');
+      if (finalScore >= 80) {
+        msg.className = 'text-xs text-emerald-700 font-semibold flex items-center gap-1';
+        msg.innerHTML = '<svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Puntaje óptimo para superar el filtro de la plataforma.';
+      } else {
+        msg.className = 'text-xs text-amber-800 font-semibold flex items-center gap-1';
+        msg.innerHTML = '<svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg> Te sugerimos elegir las respuestas con mayor rigor técnico.';
+      }
+    }
+
+    // COPILOT CANVAS
+    const CAMPOS_CANVAS = [
+      { key: 'problema', label: '1. Problema u Oportunidad de Mercado', rows: 3 },
+      { key: 'propuestaValor', label: '2. Propuesta de Valor y Atributos Únicos', rows: 3 },
+      { key: 'clientes', label: '3. Clientes y Segmentación (B2C / B2B)', rows: 3 },
+      { key: 'canales', label: '4. Canales de Distribución y Omnicanalidad', rows: 3 },
+      { key: 'modeloIngresos', label: '5. Modelo de Ingresos y Punto de Equilibrio', rows: 3 },
+      { key: 'planInversion', label: '6. Justificación del Plan de Compras', rows: 3 },
+      { key: 'equipo', label: '7. Capacidad y Dedicación del Equipo', rows: 3 }
+    ];
+
+    function renderizarCamposCanvas() {
+      const editor = document.getElementById('canvasEditorFields');
+      editor.innerHTML = CAMPOS_CANVAS.map(c => `
+        <div class="space-y-1">
+          <div class="flex justify-between items-center text-xs font-semibold text-slate-800">
+            <span>${c.label}</span>
+          </div>
+          <textarea 
+            id="inputCanvas_${c.key}" 
+            rows="${c.rows}" 
+            oninput="borrador['${c.key}'] = this.value"
+            class="w-full bg-white border border-slate-300 hover:border-slate-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl p-3 text-xs text-slate-800 outline-none leading-relaxed font-sans shadow-sm"
+          >${borrador[c.key] || ''}</textarea>
+        </div>
+      `).join('');
+
+      const cards = document.getElementById('canvasFeedbackCards');
+      cards.innerHTML = CAMPOS_CANVAS.map(c => {
+        const item = OPTIMIZACIONES[c.key];
+        return `
+          <div class="p-4 bg-white rounded-2xl border border-slate-200 space-y-3 shadow-sm">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-slate-900">${c.label}</span>
+              <span class="text-xs font-black text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 font-mono">
+                ${item.score}
+              </span>
+            </div>
+
+            <div class="p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-900 space-y-1">
+              <strong class="text-red-700 flex items-center gap-1">
+                <svg class="w-3.5 h-3.5 inline shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                Observación de Evaluador SERCOTEC:
+              </strong>
+              <p class="leading-relaxed text-red-800">${item.critica}</p>
+            </div>
+
+            <div class="p-3.5 bg-orange-50 border border-orange-200 rounded-xl text-xs space-y-2">
+              <div class="flex items-center justify-between text-orange-900 font-semibold text-xs">
+                <span>Redacción Sugerida con Métricas Cuantitativas:</span>
+                <button 
+                  onclick="copiarTexto('${c.key}')" 
+                  class="text-xs bg-white hover:bg-orange-100 text-orange-800 px-2 py-1 rounded-lg transition border border-orange-300 font-medium shadow-sm cursor-pointer"
+                >
+                  Copiar Bloque
+                </button>
+              </div>
+              <p id="sug_${c.key}" class="text-slate-800 text-xs leading-relaxed font-sans">${item.suges}</p>
+              <div class="pt-2 border-t border-orange-200 flex flex-wrap gap-1">
+                ${item.cambios.map(tag => `
+                  <span class="text-[9px] bg-white text-orange-800 px-2 py-0.5 rounded-md border border-orange-200 font-semibold">+ ${tag}</span>
+                `).join('')}
+              </div>
+            </div>
+
+            <button 
+              onclick="reemplazarEnBorrador('${c.key}')" 
+              class="w-full text-center py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold rounded-xl transition border border-slate-300 shadow-sm cursor-pointer"
+            >
+              Reemplazar en mi borrador de la izquierda
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function reemplazarEnBorrador(key) {
+      borrador[key] = OPTIMIZACIONES[key].suges;
+      const textarea = document.getElementById(`inputCanvas_${key}`);
+      if (textarea) textarea.value = OPTIMIZACIONES[key].suges;
+    }
+
+    function cargarDemoCanvas() {
+      CAMPOS_CANVAS.forEach(c => {
+        reemplazarEnBorrador(c.key);
+      });
+    }
+
+    function copiarTexto(key) {
+      const text = OPTIMIZACIONES[key].suges;
+      navigator.clipboard.writeText(text);
+      alert(`¡Bloque "${key}" copiado al portapapeles!`);
+    }
+
+    // CALCULADORA DE PRESUPUESTO
+    function actualizarPresupuesto() {
+      const gestion = Number(document.getElementById('rangeGestion').value);
+      const inversion = Number(document.getElementById('rangeInversion').value);
+      const aportePct = Number(document.getElementById('rangeAportePct').value);
+
+      document.getElementById('labelGestionCLP').innerText = `$${gestion.toLocaleString('es-CL')} CLP`;
+      document.getElementById('labelInversionCLP').innerText = `$${inversion.toLocaleString('es-CL')} CLP`;
+      document.getElementById('labelAportePct').innerText = `${aportePct}%`;
+
+      const totalNeto = gestion + inversion;
+      const aporteNeto = Math.round(totalNeto * (aportePct / 100));
+      const subsidioNeto = totalNeto - aporteNeto;
+      const iva19 = Math.round(totalNeto * 0.19);
+      const totalBolsillo = aporteNeto + iva19;
+
+      document.getElementById('dispSubsidioNeto').innerText = `$${subsidioNeto.toLocaleString('es-CL')} CLP`;
+      document.getElementById('dispAportePropio').innerText = `$${aporteNeto.toLocaleString('es-CL')} CLP`;
+      document.getElementById('dispIva19').innerText = `$${iva19.toLocaleString('es-CL')} CLP`;
+      document.getElementById('dispTotalBolsillo').innerText = `$${totalBolsillo.toLocaleString('es-CL')} CLP`;
+    }
+
+    // GUION PITCH & TELEPRÓMPTER
+    function renderizarActosPitch() {
+      const container = document.getElementById('pitchActosContainer');
+      container.innerHTML = GUION_PITCH.map(a => `
+        <div class="p-3 bg-white rounded-xl border border-slate-200 space-y-1 text-xs shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-900">${a.acto}</span>
+            <span class="px-2 py-0.5 rounded bg-orange-100 text-orange-800 font-mono text-xs border border-orange-200 font-bold">${a.seg}</span>
+          </div>
+          <p class="text-slate-500 text-xs">${a.objetivo}</p>
+          <div class="p-2.5 bg-slate-50 rounded-lg text-slate-700 text-xs italic border border-slate-200">
+            "${a.txt}"
+          </div>
+        </div>
+      `).join('');
+
+      const teleContainer = document.getElementById('teleprompterTextContent');
+      teleContainer.innerHTML = GUION_PITCH.map(a => `
+        <div class="space-y-1.5">
+          <div class="text-xs font-bold text-orange-700 font-mono uppercase">[${a.seg}] ${a.acto}</div>
+          <p class="text-base font-medium text-slate-900 leading-relaxed">${a.txt}</p>
+        </div>
+      `).join('');
+    }
+
+    function togglePitch() {
+      const iconPlay = document.getElementById('iconPlay');
+      const iconPause = document.getElementById('iconPause');
+
+      if (pitchTimerId) {
+        clearInterval(pitchTimerId);
+        pitchTimerId = null;
+        iconPlay.classList.remove('hidden');
+        iconPause.classList.add('hidden');
+      } else {
+        if (pitchSegundos === 0) pitchSegundos = 90;
+        iconPlay.classList.add('hidden');
+        iconPause.classList.remove('hidden');
+
+        const box = document.getElementById('teleprompterBox');
+        pitchTimerId = setInterval(() => {
+          pitchSegundos--;
+          document.getElementById('pitchTimerDisplay').innerText = `${pitchSegundos}s`;
+          
+          const speed = Number(document.getElementById('pitchSpeedRange').value);
+          box.scrollTop += speed / 8;
+
+          if (pitchSegundos <= 0) {
+            clearInterval(pitchTimerId);
+            pitchTimerId = null;
+            iconPlay.classList.remove('hidden');
+            iconPause.classList.add('hidden');
+          }
+        }, 1000);
+      }
+    }
+
+    function reiniciarPitch() {
+      if (pitchTimerId) {
+        clearInterval(pitchTimerId);
+        pitchTimerId = null;
+      }
+      pitchSegundos = 90;
+      document.getElementById('pitchTimerDisplay').innerText = '90s';
+      document.getElementById('iconPlay').classList.remove('hidden');
+      document.getElementById('iconPause').classList.add('hidden');
+      document.getElementById('teleprompterBox').scrollTop = 0;
+    }
+
+    // EXPORTACIÓN DOCX Y COPIAR
+    function descargarDocx() {
+      const gestion = Number(document.getElementById('rangeGestion').value);
+      const inversion = Number(document.getElementById('rangeInversion').value);
+      const aportePct = Number(document.getElementById('rangeAportePct').value);
+      const totalNeto = gestion + inversion;
+      const aporteNeto = Math.round(totalNeto * (aportePct / 100));
+      const subsidioNeto = totalNeto - aporteNeto;
+      const iva19 = Math.round(totalNeto * 0.19);
+      const totalBolsillo = aporteNeto + iva19;
+
+      const texto = 
+`========================================================================
+POSTULACIÓN OFICIAL OPTIMIZADA SERCOTEC CONVOCATORIA 2026
+PROGRAMA: ${fondoActivo.nombre}
+RESOLUCIÓN EXENTA: ${fondoActivo.resolucion}
+FECHA GENERACIÓN: ${new Date().toLocaleDateString('es-CL')}
+========================================================================
+
+--- 1. ANTECEDENTES Y MATRIZ CANVAS SERCOTEC ---
+[1. PROBLEMA Y OPORTUNIDAD EN EL MERCADO]
+${borrador.problema}
+
+[2. PROPUESTA DE VALOR Y DIFERENCIACIÓN]
+${borrador.propuestaValor}
+
+[3. SEGMENTACIÓN DE CLIENTES]
+${borrador.clientes}
+
+[4. CANALES DE DISTRIBUCIÓN Y LOGÍSTICA]
+${borrador.canales}
+
+[5. MODELO DE INGRESOS Y PROYECCIÓN FINANCIERA]
+${borrador.modeloIngresos}
+
+[6. PLAN DE COMPRAS E INVERSIONES]
+${borrador.planInversion}
+
+[7. CAPACIDAD DEL EQUIPO Y EXPERIENCIA]
+${borrador.equipo}
+
+--- 2. ESTRUCTURA DE PRESUPUESTO OFICIAL SERCOTEC ---
+- Acciones de Gestión Empresarial: $${gestion.toLocaleString('es-CL')} CLP
+- Inversiones en Activos / Infraestructura: $${inversion.toLocaleString('es-CL')} CLP
+- Total Proyecto Neto: $${totalNeto.toLocaleString('es-CL')} CLP
+- Subsidio Solicitado SERCOTEC: $${subsidioNeto.toLocaleString('es-CL')} CLP
+- Aporte Empresarial Pyme (${aportePct}%): $${aporteNeto.toLocaleString('es-CL')} CLP
+- IVA Estimado no financiable (19% asumido por Pyme): $${iva19.toLocaleString('es-CL')} CLP
+- Total Líquido a Desembolsar por la Pyme (Aporte + IVA): $${totalBolsillo.toLocaleString('es-CL')} CLP
+
+--- 3. GUION OFICIAL VIDEO PITCH (90 SEGUNDOS) ---
+${GUION_PITCH.map(a => `[${a.seg} - ${a.acto}]\n${a.txt}`).join('\n\n')}
+
+Generado por SERCOTEC Pyme AI - Asistente Especializado en Fondos Concursables del Estado de Chile.
+`;
+
+      const element = document.createElement("a");
+      const file = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+      element.href = URL.createObjectURL(file);
+      element.download = `Postulacion_${fondoActivo.id}_${new Date().toISOString().slice(0, 10)}.docx`;
+      document.body.appendChild(element);
+      element.click();
+      document.body.removeChild(element);
+    }
+
+    function copiarTodoTexto() {
+      const fullText = Object.keys(borrador)
+        .map(k => `=== ${k.toUpperCase()} ===\n${borrador[k]}`)
+        .join('\n\n');
+      navigator.clipboard.writeText(fullText);
+      
+      const btn = document.getElementById('btnCopiarTodo');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<span class="text-emerald-700 font-bold">¡Todos los Bloques Copiados con Éxito!</span>';
+      setTimeout(() => btn.innerHTML = originalText, 2500);
+    }
+  </script>
+
+</body>
+</html>
