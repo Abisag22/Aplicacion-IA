@@ -7,7 +7,6 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
-    /* Estilos personalizados para scroll y teleprómpter en tema claro */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
@@ -29,20 +28,20 @@
             </svg>
           </div>
           <div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <h1 class="text-xl font-black tracking-tight text-slate-900 flex items-center gap-1.5">
                 SERCOTEC <span class="text-orange-600 font-extrabold text-sm px-2 py-0.5 rounded-md bg-orange-50 border border-orange-200">Pyme AI</span>
               </h1>
               <span class="inline-flex bg-emerald-50 text-emerald-700 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-emerald-200 items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Convocatorias 2026
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Guardado Local Activo
               </span>
             </div>
-            <p class="text-xs text-slate-500">Postulación asistida para Pymes, Modelo Canvas, Test de Selección y Teleprómpter Pitch</p>
+            <p class="text-xs text-slate-500">Postulación asistida para Pymes, Semáforo SII/TGR/DT, Presupuesto con IVA y Copilot Canvas</p>
           </div>
         </div>
 
-        <!-- Selector de Convocatorias y UF -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <!-- Selector de Convocatorias, UF y Reinicio -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
           <select 
             id="selectFondo" 
             onchange="cambiarFondo(this.value)"
@@ -54,10 +53,18 @@
             <option value="almacenes">Digitaliza tu Almacén 2026 (Hasta $2.750.000 CLP)</option>
           </select>
 
-          <div class="bg-slate-100/90 px-3 py-2 rounded-xl border border-slate-200 text-xs flex items-center gap-2 font-mono shadow-inner">
-            <span class="text-slate-500">UF Oficial:</span>
+          <div class="bg-slate-100/90 px-3 py-2 rounded-xl border border-slate-200 text-xs flex items-center justify-between gap-2 font-mono shadow-inner">
+            <span class="text-slate-500">UF:</span>
             <span class="font-bold text-amber-700" id="ufReferencial">$38.500 CLP</span>
           </div>
+
+          <button
+            onclick="confirmarResetEstado()"
+            title="Restaurar datos iniciales y borrar cambios guardados"
+            class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 text-xs font-semibold transition cursor-pointer shadow-sm"
+          >
+            Reiniciar
+          </button>
         </div>
 
       </div>
@@ -70,13 +77,13 @@
           <span id="badgeResolucion" class="bg-orange-50 text-orange-800 px-2.5 py-0.5 rounded font-mono border border-orange-200 text-xs font-semibold">
             Res. Ex. N° 2104/2026 - Dirección Nacional SERCOTEC
           </span>
-          <span class="text-slate-500">• Subsidio: <strong id="headerSubsidio" class="text-emerald-700 font-bold">Hasta $5.000.000 CLP</strong></span>
+          <span class="text-slate-500">• Subsidio máx.: <strong id="headerSubsidio" class="text-emerald-700 font-bold">Hasta $5.000.000 CLP</strong></span>
           <span class="text-slate-500">• Aporte Pyme: <strong id="headerAporte" class="text-amber-700 font-bold">Mínimo 10%</strong></span>
         </div>
 
-        <div class="flex items-center gap-2 text-amber-900 bg-amber-50 px-3 py-1 rounded-lg border border-amber-200 text-xs font-medium">
-          <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <span>Cierre Convocatoria: <strong id="countdownTimer" class="font-bold">45 días, 14 hrs</strong></span>
+        <div id="countdownBadge" class="flex items-center gap-2 text-amber-900 bg-amber-50 px-3 py-1 rounded-lg border border-amber-200 text-xs font-medium">
+          <svg class="w-3.5 h-3.5 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Cierre: <strong id="countdownTimer" class="font-bold">Calculando...</strong></span>
         </div>
       </div>
     </div>
@@ -87,23 +94,23 @@
 
     <!-- SELECTOR DE PASOS (TEMA CLARO) -->
     <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mb-6">
-      <button onclick="irAPaso(1)" id="btnStep1" class="step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-orange-50/80 border-orange-500 text-orange-950 shadow-sm">
+      <button onclick="irAPaso(1)" id="btnStep1" class="step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-orange-50/80 border-orange-500 text-orange-950 shadow-sm cursor-pointer">
         <div class="w-7 h-7 rounded-lg flex items-center justify-center mr-2.5 font-bold text-xs bg-orange-600 text-white shrink-0 shadow-sm">1</div>
         <div class="truncate">
           <div class="text-[10px] uppercase font-bold text-orange-700">Paso 1</div>
-          <div class="text-xs font-bold truncate text-slate-900">Bases & IA</div>
+          <div class="text-xs font-bold truncate text-slate-900">Bases 2026</div>
         </div>
       </button>
 
-      <button onclick="irAPaso(2)" id="btnStep2" class="step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 shadow-sm">
+      <button onclick="irAPaso(2)" id="btnStep2" class="step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 shadow-sm cursor-pointer">
         <div class="w-7 h-7 rounded-lg flex items-center justify-center mr-2.5 font-bold text-xs bg-slate-100 text-slate-700 shrink-0">2</div>
         <div class="truncate">
           <div class="text-[10px] uppercase font-bold text-slate-400">Paso 2</div>
-          <div class="text-xs font-semibold truncate text-slate-700">Elegibilidad SII</div>
+          <div class="text-xs font-semibold truncate text-slate-700">Semáforo SII/DT</div>
         </div>
       </button>
 
-      <button onclick="irAPaso(3)" id="btnStep3" class="step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 shadow-sm">
+      <button onclick="irAPaso(3)" id="btnStep3" class="step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 shadow-sm cursor-pointer">
         <div class="w-7 h-7 rounded-lg flex items-center justify-center mr-2.5 font-bold text-xs bg-slate-100 text-slate-700 shrink-0">3</div>
         <div class="truncate">
           <div class="text-[10px] uppercase font-bold text-slate-400">Paso 3</div>
@@ -111,7 +118,7 @@
         </div>
       </button>
 
-      <button onclick="irAPaso(4)" id="btnStep4" class="step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 shadow-sm">
+      <button onclick="irAPaso(4)" id="btnStep4" class="step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 shadow-sm cursor-pointer">
         <div class="w-7 h-7 rounded-lg flex items-center justify-center mr-2.5 font-bold text-xs bg-slate-100 text-slate-700 shrink-0">4</div>
         <div class="truncate">
           <div class="text-[10px] uppercase font-bold text-slate-400">Paso 4</div>
@@ -119,15 +126,15 @@
         </div>
       </button>
 
-      <button onclick="irAPaso(5)" id="btnStep5" class="step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 shadow-sm">
+      <button onclick="irAPaso(5)" id="btnStep5" class="step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 shadow-sm cursor-pointer">
         <div class="w-7 h-7 rounded-lg flex items-center justify-center mr-2.5 font-bold text-xs bg-slate-100 text-slate-700 shrink-0">5</div>
         <div class="truncate">
           <div class="text-[10px] uppercase font-bold text-slate-400">Paso 5</div>
-          <div class="text-xs font-semibold truncate text-slate-700">Presupuesto e IVA</div>
+          <div class="text-xs font-semibold truncate text-slate-700">Presupuesto IVA</div>
         </div>
       </button>
 
-      <button onclick="irAPaso(6)" id="btnStep6" class="step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 shadow-sm">
+      <button onclick="irAPaso(6)" id="btnStep6" class="step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 shadow-sm cursor-pointer">
         <div class="w-7 h-7 rounded-lg flex items-center justify-center mr-2.5 font-bold text-xs bg-slate-100 text-slate-700 shrink-0">6</div>
         <div class="truncate">
           <div class="text-[10px] uppercase font-bold text-slate-400">Paso 6</div>
@@ -135,7 +142,7 @@
         </div>
       </button>
 
-      <button onclick="irAPaso(7)" id="btnStep7" class="step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 shadow-sm">
+      <button onclick="irAPaso(7)" id="btnStep7" class="step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 shadow-sm cursor-pointer">
         <div class="w-7 h-7 rounded-lg flex items-center justify-center mr-2.5 font-bold text-xs bg-slate-100 text-slate-700 shrink-0">7</div>
         <div class="truncate">
           <div class="text-[10px] uppercase font-bold text-slate-400">Paso 7</div>
@@ -144,12 +151,12 @@
       </button>
     </div>
 
-    <!-- PASO 1: BASES OFICIALES SERCOTEC & EXTRACTOR GEMINI FLASH -->
+    <!-- PASO 1: BASES OFICIALES SERCOTEC -->
     <section id="stepContent1" class="step-content space-y-6">
       <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-200">
           <div>
-            <div class="flex items-center gap-2 mb-2">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
               <span id="tagFondo" class="px-3 py-1 rounded-lg text-xs font-black bg-orange-100 text-orange-800 border border-orange-200">
                 SERCOTEC Empresa en Marcha
               </span>
@@ -163,13 +170,25 @@
             </p>
           </div>
 
-          <button 
-            onclick="simularParsingGemini()"
-            class="inline-flex items-center justify-center px-5 py-3 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white text-xs font-bold rounded-2xl shadow-md shadow-orange-600/20 transition shrink-0 cursor-pointer"
-          >
-            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-            Re-analizar Bases con Gemini Flash
-          </button>
+          <!-- Fecha de cierre regional configurable -->
+          <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-1.5 shrink-0">
+            <label for="inputFechaCierre" class="block text-xs font-bold text-slate-700">Fecha cierre convocatoria regional:</label>
+            <div class="flex items-center gap-2">
+              <input 
+                type="datetime-local" 
+                id="inputFechaCierre" 
+                onchange="actualizarFechaCierre(this.value)"
+                class="bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 outline-none focus:border-orange-500"
+              />
+              <button 
+                onclick="restaurarFechaCierreBase()"
+                class="px-2.5 py-1.5 text-xs bg-white hover:bg-slate-100 border border-slate-300 rounded-xl text-slate-600 font-medium cursor-pointer"
+                title="Volver a fecha base"
+              >
+                Base
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -183,9 +202,7 @@
               <span class="text-xs bg-white text-slate-600 px-2.5 py-0.5 rounded font-mono border border-slate-200 shadow-sm">Bases 2026</span>
             </div>
 
-            <div id="listaRubrica" class="space-y-2.5">
-              <!-- Renderizado dinámicamente -->
-            </div>
+            <div id="listaRubrica" class="space-y-2.5"></div>
 
             <div class="p-4 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 space-y-1">
               <strong class="font-bold flex items-center gap-1.5 text-amber-950">
@@ -193,35 +210,53 @@
                 Regla Fiscal Crítica SERCOTEC:
               </strong>
               <p class="text-xs text-amber-800 leading-relaxed">
-                SERCOTEC <strong>NO FINANCIA EL IVA</strong> en las compras. Las Pymes afectas a IVA deben pagar el 19% con fondos propios al proveedor al momento de emitir la factura.
+                SERCOTEC <strong>NO FINANCIA EL IVA</strong> en las compras. Las Pymes afectas a IVA deben pagar el 19% con fondos propios al proveedor al momento de emitir la factura (los ítems exentos como honorarios sin IVA no generan este desembolso).
               </p>
             </div>
           </div>
 
-          <!-- JSON Parseado por Gemini -->
-          <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center">
-                  <svg class="w-4 h-4 mr-2 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-                  Parámetros Normativos Extraídos en Vivo
+          <!-- Requisitos, Documentos y Ficha JSON -->
+          <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col justify-between space-y-4">
+            <div class="space-y-4">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  Requisitos Legales de las Bases
                 </h3>
-                <span class="text-xs bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-mono border border-emerald-200 font-semibold">
-                  Gemini 3.1 Flash
-                </span>
+                <ul id="listaRequisitosBases" class="space-y-1.5 text-xs text-slate-700 bg-white p-3.5 rounded-xl border border-slate-200"></ul>
               </div>
 
-              <div id="jsonContainer" class="bg-slate-900 p-4 rounded-xl border border-slate-800 font-mono text-xs text-emerald-400 overflow-x-auto max-h-72 shadow-inner">
-                <pre id="jsonOutput">Cargando parámetros...</pre>
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  Documentos Obligatorios Exigidos
+                </h3>
+                <ul id="listaDocsBases" class="space-y-1.5 text-xs text-slate-700 bg-white p-3.5 rounded-xl border border-slate-200"></ul>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800">
+                    Ficha Normativa Estructurada (JSON)
+                  </h3>
+                  <button
+                    onclick="copiarFichaJson()"
+                    id="btnCopiarJson"
+                    class="text-xs bg-white hover:bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg border border-slate-300 font-medium cursor-pointer"
+                  >
+                    Copiar JSON
+                  </button>
+                </div>
+                <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-800 font-mono text-xs text-emerald-400 overflow-x-auto max-h-44 shadow-inner">
+                  <pre id="jsonOutput"></pre>
+                </div>
               </div>
             </div>
 
-            <div class="pt-4 mt-4 border-t border-slate-200 flex justify-end">
+            <div class="pt-3 border-t border-slate-200 flex justify-end">
               <button 
                 onclick="irAPaso(2)"
                 class="flex items-center px-6 py-2.5 bg-orange-600 hover:bg-orange-500 text-white font-bold rounded-xl text-xs transition shadow-md shadow-orange-600/20 cursor-pointer"
               >
-                Continuar a Diagnóstico de Elegibilidad
+                Paso 2: Verificar Semáforo SII / TGR / Previred
                 <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
               </button>
             </div>
@@ -230,20 +265,19 @@
       </div>
     </section>
 
-    <!-- PASO 2: DIAGNÓSTICO DE ELEGIBILIDAD & SEMÁFORO SII / DT -->
+    <!-- PASO 2: DIAGNÓSTICO DE ELEGIBILIDAD & SEMÁFORO SII / TGR / PREVIRED -->
     <section id="stepContent2" class="step-content space-y-6 hidden">
       <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
         <div class="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-slate-200 gap-4">
           <div>
             <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
               <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-              Evaluador de Elegibilidad y Admisibilidad Administrativa
+              Semáforo de Admisibilidad: SII / TGR / Previred-DT
             </h2>
-            <p class="text-xs text-slate-500 mt-1">Verifica requisitos tributarios (SII) y laborales (DT) para evitar descalificaciones automáticas.</p>
+            <p class="text-xs text-slate-500 mt-1">Verifica requisitos tributarios, laborales y documentos obligatorios según las bases del fondo elegido (autoevaluación local persistida).</p>
           </div>
 
           <div id="statusElegibilidad" class="px-4 py-2 rounded-xl border text-xs font-extrabold flex items-center gap-2 bg-emerald-50 text-emerald-800 border-emerald-200 shadow-sm">
-            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
             ADMISIBLE PARA POSTULAR
           </div>
         </div>
@@ -252,26 +286,70 @@
           <!-- Formulario Contribuyente -->
           <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
-              Datos Tributarios de tu Negocio
+              1. Parámetros SII / TGR / Previred
             </h3>
 
+            <!-- UF del día -->
+            <div class="space-y-1">
+              <label for="inputValorUF" class="text-xs font-semibold text-slate-700">Valor UF de referencia (CLP):</label>
+              <input
+                type="number"
+                id="inputValorUF"
+                min="30000"
+                max="60000"
+                step="10"
+                value="38500"
+                oninput="actualizarValorUF(this.value)"
+                class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 font-mono outline-none focus:border-orange-500 shadow-sm"
+              />
+            </div>
+
+            <!-- Tipo contribuyente -->
             <div class="space-y-1.5">
-              <label class="text-xs font-semibold text-slate-700">Tipo de Contribuyente ante el SII:</label>
+              <label for="tipoContribuyente" class="text-xs font-semibold text-slate-700">Tipo de Contribuyente ante el SII:</label>
               <select 
                 id="tipoContribuyente" 
                 onchange="recalcularElegibilidad()"
                 class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 shadow-sm"
               >
-                <option value="primera">1ª Categoría (Empresa con giro comercial SpA, Ltda, EIRL)</option>
-                <option value="segunda">2ª Categoría (Honorarios profesionales)</option>
+                <option value="primera">1ª Categoría (Empresa con giro comercial SpA, Ltda, EIRL o PN 1ª)</option>
+                <option value="segunda">2ª Categoría (Sólo Boletas de Honorarios)</option>
                 <option value="sin_inicio">Sin Inicio de Actividades ante el SII (Idea / Emprendedor)</option>
               </select>
             </div>
 
-            <div class="space-y-1.5">
+            <!-- Ventas Netas exactas -->
+            <div class="space-y-2">
               <div class="flex justify-between items-center text-xs">
-                <label class="font-semibold text-slate-700">Ventas Anuales (F29):</label>
+                <label class="font-semibold text-slate-700">Ventas Netas 12 meses (F29):</label>
                 <span id="labelVentasUF" class="font-mono font-bold text-amber-700">1.250 UF</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label for="inputVentasUF" class="block text-[10px] text-slate-500 mb-0.5">En UF:</label>
+                  <input
+                    type="number"
+                    id="inputVentasUF"
+                    min="0"
+                    max="100000"
+                    step="1"
+                    value="1250"
+                    oninput="actualizarVentasDesdeUF(this.value)"
+                    class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-mono text-slate-800 outline-none focus:border-orange-500"
+                  />
+                </div>
+                <div>
+                  <label for="inputVentasCLP" class="block text-[10px] text-slate-500 mb-0.5">En CLP:</label>
+                  <input
+                    type="number"
+                    id="inputVentasCLP"
+                    min="0"
+                    step="100000"
+                    value="48125000"
+                    oninput="actualizarVentasDesdeCLP(this.value)"
+                    class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-mono text-slate-800 outline-none focus:border-orange-500"
+                  />
+                </div>
               </div>
               <input 
                 type="range" 
@@ -280,7 +358,7 @@
                 max="30000" 
                 step="50" 
                 value="1250" 
-                oninput="actualizarVentasUF(this.value)"
+                oninput="actualizarVentasDesdeUF(this.value)"
                 class="w-full accent-orange-600 cursor-pointer"
               />
               <div id="labelVentasCLP" class="text-xs text-slate-500 font-mono">
@@ -288,54 +366,65 @@
               </div>
             </div>
 
+            <!-- Condiciones específicas del fondo -->
+            <div id="condicionesEspecificasFondo" class="pt-2 border-t border-slate-200 space-y-2"></div>
+
+            <!-- Deudas SII / TGR / Previred -->
             <div class="pt-2 border-t border-slate-200 space-y-2">
-              <label class="text-xs font-semibold text-slate-700 block mb-1">Declaración de Situación Legal:</label>
+              <label class="text-xs font-semibold text-slate-700 block mb-1">Situación Tributaria y Laboral:</label>
               
               <label class="flex items-center space-x-2 text-xs text-slate-700 cursor-pointer">
                 <input type="checkbox" id="chkDeudaSII" onchange="recalcularElegibilidad()" class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
-                <span>Tengo deudas tributarias activas con Tesorería (TGR)</span>
+                <span>Tengo deudas tributarias morosas con Tesorería (TGR / SII)</span>
               </label>
 
               <label class="flex items-center space-x-2 text-xs text-slate-700 cursor-pointer">
                 <input type="checkbox" id="chkDeudaDT" onchange="recalcularElegibilidad()" class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
-                <span>Tengo deudas laborales o previsionales (Previred/DT)</span>
+                <span>Tengo deudas laborales o previsionales (Previred / F30-1 DT)</span>
               </label>
 
               <label class="flex items-center space-x-2 text-xs text-slate-700 cursor-pointer">
                 <input type="checkbox" id="chkRendicion" onchange="recalcularElegibilidad()" class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
-                <span>Tengo rendiciones pendientes con SERCOTEC/CORFO</span>
+                <span>Tengo rendiciones pendientes con SERCOTEC / CORFO</span>
               </label>
             </div>
           </div>
 
-          <!-- Semáforo Dinámico -->
-          <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Cumple -->
-            <div class="bg-slate-50 p-4 rounded-2xl border border-emerald-200 relative overflow-hidden flex flex-col justify-between shadow-sm">
-              <div>
+          <!-- Semáforo Dinámico: Verde, Rojo, Ámbar -->
+          <div class="lg:col-span-2 space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Verde: Cumple -->
+              <div class="bg-slate-50 p-4 rounded-2xl border border-emerald-200 relative overflow-hidden shadow-sm">
                 <div class="w-full h-1 bg-emerald-500 absolute top-0 left-0"></div>
                 <div class="flex items-center space-x-2 text-emerald-800 font-bold mb-3 text-xs uppercase tracking-wider">
                   <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                  <span>Requisitos Cumplidos (<span id="countCumple">3</span>)</span>
+                  <span>Requisitos Cumplidos (<span id="countCumple">0</span>)</span>
                 </div>
-                <div id="boxCumple" class="space-y-2 text-xs">
-                  <!-- Llenado dinámico -->
-                </div>
+                <div id="boxCumple" class="space-y-2 text-xs"></div>
               </div>
-            </div>
 
-            <!-- Faltante -->
-            <div class="bg-slate-50 p-4 rounded-2xl border border-red-200 relative overflow-hidden flex flex-col justify-between shadow-sm">
-              <div>
+              <!-- Rojo: Bloqueos -->
+              <div class="bg-slate-50 p-4 rounded-2xl border border-red-200 relative overflow-hidden shadow-sm">
                 <div class="w-full h-1 bg-red-500 absolute top-0 left-0"></div>
                 <div class="flex items-center space-x-2 text-red-800 font-bold mb-3 text-xs uppercase tracking-wider">
                   <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                  <span>Faltantes Mandatorios (<span id="countFalta">0</span>)</span>
+                  <span>Bloqueos de Admisibilidad (<span id="countFalta">0</span>)</span>
                 </div>
-                <div id="boxFalta" class="space-y-2 text-xs">
-                  <!-- Llenado dinámico -->
-                </div>
+                <div id="boxFalta" class="space-y-2 text-xs"></div>
               </div>
+            </div>
+
+            <!-- Ámbar: Checklist real de Documentos Obligatorios -->
+            <div class="bg-slate-50 p-5 rounded-2xl border border-amber-200 relative overflow-hidden shadow-sm">
+              <div class="w-full h-1 bg-amber-500 absolute top-0 left-0"></div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <div class="flex items-center space-x-2 text-amber-900 font-bold text-xs uppercase tracking-wider">
+                  <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  <span>Checklist de Documentos Obligatorios (<span id="docsProgressLabel">0 / 0</span>)</span>
+                </div>
+                <span class="text-xs text-amber-800">Marca cada certificado cuando ya lo tengas descargado en PDF</span>
+              </div>
+              <div id="checklistDocumentosContainer" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs"></div>
             </div>
           </div>
         </div>
@@ -374,15 +463,10 @@
           </div>
         </div>
 
-        <div id="testPreguntasContainer" class="mt-6 space-y-6">
-          <!-- Preguntas inyectadas por JS -->
-        </div>
+        <div id="testPreguntasContainer" class="mt-6 space-y-6"></div>
 
         <div class="mt-6 flex justify-between items-center pt-4 border-t border-slate-200">
-          <div id="testFeedbackMsg" class="text-xs text-emerald-700 font-semibold flex items-center gap-1">
-            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-            Puntaje óptimo para superar el filtro de la plataforma.
-          </div>
+          <div id="testFeedbackMsg" class="text-xs text-emerald-700 font-semibold flex items-center gap-1"></div>
 
           <button 
             onclick="irAPaso(4)"
@@ -395,76 +479,155 @@
       </div>
     </section>
 
-    <!-- PASO 4: COPILOT CANVAS SERCOTEC (SPLIT SCREEN) -->
+    <!-- PASO 4: COPILOT CANVAS SERCOTEC (SPLIT SCREEN + AUDITORÍA REAL + GEMINI OPCIONAL) -->
     <section id="stepContent4" class="step-content space-y-6 hidden">
-      <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm">
-        <div class="flex flex-col md:flex-row md:items-center justify-between pb-4 border-b border-slate-200 gap-4">
+      <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between pb-4 border-b border-slate-200 gap-4">
           <div class="flex items-center space-x-3">
             <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-600 border border-orange-200 flex items-center justify-center shrink-0">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
             </div>
             <div>
-              <h2 class="text-base font-bold text-slate-900">Copilot Canvas SERCOTEC - Asistente de Redacción Cuantitativa</h2>
-              <p class="text-xs text-slate-500">Elimina vaguedades comerciales e integra métricas regionales, datos de demanda y punto de equilibrio.</p>
+              <h2 class="text-base font-bold text-slate-900">Copilot Canvas SERCOTEC - Auditoría en Vivo y Asistente IA</h2>
+              <p class="text-xs text-slate-500">Evalúa tus propios textos contra la rúbrica oficial (funciona offline con reglas locales, copiar prompt, o con tu clave Gemini opcional).</p>
             </div>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button 
+              onclick="limpiarProyectoCanvas()" 
+              class="px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl transition border border-slate-300 shadow-sm cursor-pointer"
+            >
+              Empezar Mi Proyecto (Vaciar)
+            </button>
             <button 
               onclick="cargarDemoCanvas()" 
               class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition border border-slate-200 shadow-sm cursor-pointer"
             >
-              Cargar Ejemplo Demo
+              Cargar Demo Patagonia Sana
             </button>
             <button 
               onclick="irAPaso(5)"
               class="px-4 py-2 bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold rounded-xl transition shadow-md shadow-orange-600/20 cursor-pointer"
             >
-              Ir a Presupuesto e IVA
+              Ir a Presupuesto IVA
             </button>
           </div>
         </div>
 
-        <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Editor del Usuario -->
-          <div class="space-y-4">
-            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-              <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
-                  Tu Borrador Canvas (Editable)
-                </h3>
-                <span class="text-xs text-slate-500 font-mono">Formulario SERCOTEC</span>
+        <!-- Perfil del Negocio y Conexión Opcional a Gemini -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">Contexto de Tu Negocio</h3>
+              <span class="text-xs text-slate-500">Se usa para el diagnóstico, prompts y guion Pitch</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="perfilNombre" class="block text-xs font-semibold text-slate-700 mb-1">Nombre del Proyecto / Empresa:</label>
+                <input type="text" id="perfilNombre" oninput="actualizarPerfilNegocio()" placeholder="Ej: Taller Mecánico Sur / Patagonia Sana" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-xs text-slate-800 outline-none focus:border-orange-500">
               </div>
-
-              <div id="canvasEditorFields" class="space-y-4">
-                <!-- Campos dinámicos -->
+              <div>
+                <label for="perfilRubro" class="block text-xs font-semibold text-slate-700 mb-1">Rubro / Giro:</label>
+                <input type="text" id="perfilRubro" oninput="actualizarPerfilNegocio()" placeholder="Ej: Alimentos, Turismo, Comercio, Servicios" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-xs text-slate-800 outline-none focus:border-orange-500">
+              </div>
+              <div>
+                <label for="perfilUbicacion" class="block text-xs font-semibold text-slate-700 mb-1">Comuna y Región:</label>
+                <input type="text" id="perfilUbicacion" oninput="actualizarPerfilNegocio()" placeholder="Ej: Puerto Montt, Región de Los Lagos" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-xs text-slate-800 outline-none focus:border-orange-500">
+              </div>
+              <div>
+                <label for="perfilCliente" class="block text-xs font-semibold text-slate-700 mb-1">Cliente Principal:</label>
+                <input type="text" id="perfilCliente" oninput="actualizarPerfilNegocio()" placeholder="Ej: Familias y cafeterías locales" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-xs text-slate-800 outline-none focus:border-orange-500">
               </div>
             </div>
           </div>
 
-          <!-- Auditoría y Reescritura Sugerida -->
-          <div class="space-y-4">
-            <div class="bg-slate-50 p-5 rounded-2xl border border-orange-200 shadow-sm space-y-4">
-              <div class="flex items-center justify-between pb-3 border-b border-slate-200">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-orange-700 flex items-center">
-                  <svg class="w-4 h-4 mr-2 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                  Auditoría Evaluador SERCOTEC & Reescritura
-                </h3>
-                <span class="bg-orange-100 text-orange-800 text-xs px-2.5 py-0.5 rounded font-mono border border-orange-200 font-semibold">
-                  Rúbrica 2026
-                </span>
+          <!-- Panel Seguridad API Key Opcional -->
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">Gemini API (Opcional)</h3>
+                <span id="geminiModeBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">Modo Offline</span>
               </div>
-
-              <div id="canvasFeedbackCards" class="space-y-6">
-                <!-- Tarjetas de feedback dinámicas -->
+              <p class="text-xs text-slate-500 leading-relaxed">
+                Tu clave se guarda solo en <code>localStorage</code> de este navegador (nunca en código). Sin clave funciona la auditoría local y el copiado de prompts.
+              </p>
+              <div class="flex gap-2">
+                <input 
+                  type="password" 
+                  id="inputGeminiKey" 
+                  placeholder="AIza... (clave opcional)"
+                  class="flex-1 bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-mono text-slate-800 outline-none focus:border-orange-500"
+                />
+                <button 
+                  onclick="guardarGeminiKey()" 
+                  class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-xl cursor-pointer"
+                >
+                  Guardar
+                </button>
+                <button 
+                  onclick="borrarGeminiKey()" 
+                  class="px-2.5 py-1.5 bg-white hover:bg-red-50 text-red-700 border border-slate-300 text-xs font-semibold rounded-xl cursor-pointer"
+                  title="Borrar clave guardada"
+                >
+                  Borrar
+                </button>
               </div>
             </div>
+            <div id="geminiStatusText" class="text-xs text-slate-600"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Editor del Usuario -->
+          <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+                Tu Borrador Canvas (Editable)
+              </h3>
+              <span class="text-xs text-slate-500 font-mono">7 Bloques Oficiales</span>
+            </div>
+
+            <div id="canvasEditorFields" class="space-y-4"></div>
+          </div>
+
+          <!-- Auditoría y Reescritura Dinámica -->
+          <div class="bg-slate-50 p-5 rounded-2xl border border-orange-200 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-orange-700 flex items-center">
+                  <svg class="w-4 h-4 mr-1.5 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                  Auditoría en Vivo de Tu Borrador
+                </h3>
+                <div class="text-xs text-slate-500 mt-0.5">
+                  Nota promedio estimada: <strong id="canvasGlobalScore" class="text-slate-900 font-mono">-</strong>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  onclick="copiarPromptCompleto()"
+                  id="btnCopiarPromptFull"
+                  class="px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-semibold rounded-xl cursor-pointer shadow-sm"
+                >
+                  Copiar Prompt Completo
+                </button>
+                <button
+                  onclick="auditarTodoConGemini()"
+                  id="btnAuditarTodoGemini"
+                  class="px-3 py-1.5 bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold rounded-xl cursor-pointer shadow-sm"
+                >
+                  Auditar con Gemini
+                </button>
+              </div>
+            </div>
+
+            <div id="canvasFeedbackCards" class="space-y-5"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PASO 5: SIMULADOR DE PRESUPUESTO & COFINANCIAMIENTO SERCOTEC (IVA OBLIGATORIO) -->
+    <!-- PASO 5: SIMULADOR DE PRESUPUESTO & COFINANCIAMIENTO SERCOTEC (FÓRMULA OFICIAL CORREGIDA) -->
     <section id="stepContent5" class="step-content space-y-6 hidden">
       <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
         <div class="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-slate-200 gap-4">
@@ -473,142 +636,152 @@
               <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
                 Calculadora Financiera Oficial
               </span>
-              <h2 class="text-xl font-bold text-slate-900">Simulador de Presupuesto y Cálculo del IVA</h2>
+              <h2 class="text-xl font-bold text-slate-900">Plan de Inversiones, Aporte Empresarial y Reserva IVA 19%</h2>
             </div>
-            <p class="text-xs text-slate-500 mt-1">Calcula el aporte empresarial exacto y el fondo de reserva que necesitas para pagar el IVA del 19%.</p>
+            <p class="text-xs text-slate-500 mt-1">
+              El subsidio NO se descuenta por el aporte propio. Ingresa tus ítems/cotizaciones reales separando cuáles son afectos a IVA (19%) y cuáles exentos (0%).
+            </p>
           </div>
 
-          <div class="bg-slate-50 px-4 py-2 rounded-xl border border-slate-200 text-xs text-slate-600 shadow-sm">
+          <div class="bg-slate-50 px-4 py-2 rounded-xl border border-slate-200 text-xs text-slate-600 shadow-sm shrink-0">
             Tope Subsidio: <strong id="boxTopeSubsidio" class="text-emerald-700 font-bold">$5.000.000 CLP</strong>
           </div>
         </div>
 
-        <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- Entradas -->
-          <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-5">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
-              1. Desglose de Gastos del Proyecto
-            </h3>
-
-            <!-- Gestión -->
-            <div class="space-y-1.5">
-              <div class="flex justify-between items-center text-xs">
-                <label class="text-slate-700 font-semibold">Acciones de Gestión Empresarial:</label>
-                <span id="labelGestionCLP" class="font-mono font-bold text-orange-700">$1.000.000 CLP</span>
-              </div>
-              <input 
-                type="range" 
-                id="rangeGestion" 
-                min="0" 
-                max="1000000" 
-                step="50000" 
-                value="1000000" 
-                oninput="actualizarPresupuesto()"
-                class="w-full accent-orange-600 cursor-pointer"
-              />
-              <p class="text-xs text-slate-500">Asistencia técnica, capacitación, marketing, ferias.</p>
-            </div>
-
-            <!-- Inversiones -->
-            <div class="space-y-1.5">
-              <div class="flex justify-between items-center text-xs">
-                <label class="text-slate-700 font-semibold">Inversiones en Activos / Infraestructura:</label>
-                <span id="labelInversionCLP" class="font-mono font-bold text-emerald-700">$4.000.000 CLP</span>
-              </div>
-              <input 
-                type="range" 
-                id="rangeInversion" 
-                min="0" 
-                max="4000000" 
-                step="100000" 
-                value="4000000" 
-                oninput="actualizarPresupuesto()"
-                class="w-full accent-emerald-600 cursor-pointer"
-              />
-              <p class="text-xs text-slate-500">Maquinarias, equipos, obras menores, insumos.</p>
-            </div>
-
-            <!-- Porcentaje Aporte Pyme -->
-            <div class="space-y-1.5 pt-2 border-t border-slate-200">
-              <div class="flex justify-between items-center text-xs">
-                <label class="text-slate-700 font-semibold">Aporte Pyme (% obligatorio):</label>
-                <span id="labelAportePct" class="font-mono font-bold text-amber-700">10%</span>
-              </div>
-              <input 
-                type="range" 
-                id="rangeAportePct" 
-                min="10" 
-                max="30" 
-                step="1" 
-                value="10" 
-                oninput="actualizarPresupuesto()"
-                class="w-full accent-amber-600 cursor-pointer"
-              />
-              <p class="text-xs text-slate-500">Mínimo obligatorio en bases: 10% del subsidio.</p>
-            </div>
+        <!-- KPIs Financieros Separados -->
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1 shadow-sm">
+            <div class="text-xs text-slate-500 font-medium">1. Subsidio Solicitado SERCOTEC:</div>
+            <div id="dispSubsidioNeto" class="text-2xl font-black text-emerald-700 font-mono">$5.000.000 CLP</div>
+            <div id="dispSubsidioDetalle" class="text-xs text-slate-500">Gestión + Inversión (sin descuento)</div>
           </div>
 
-          <!-- Balance y Alerta de IVA -->
-          <div class="lg:col-span-2 bg-slate-50 p-6 rounded-2xl border border-slate-200 flex flex-col justify-between space-y-6">
+          <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1 shadow-sm">
+            <div class="text-xs text-slate-500 font-medium">2. Aporte Empresarial Pyme (<span id="dispAportePctLabel">10%</span>):</div>
+            <div id="dispAportePropio" class="text-2xl font-black text-amber-700 font-mono">$500.000 CLP</div>
+            <div id="dispAporteDetalle" class="text-xs text-slate-500">Mínimo legal sobre el subsidio</div>
+          </div>
+
+          <div class="p-4 bg-red-50 rounded-2xl border border-red-200 space-y-1 shadow-sm">
+            <div class="text-xs text-red-800 font-semibold">3. IVA 19% (solo ítems afectos):</div>
+            <div id="dispIva19" class="text-2xl font-black text-red-700 font-mono">$0 CLP</div>
+            <div id="dispIvaDetalle" class="text-xs text-red-700">NO financiado por SERCOTEC</div>
+          </div>
+
+          <div class="p-4 bg-orange-50 rounded-2xl border border-orange-200 space-y-1 shadow-sm">
+            <div class="text-xs text-orange-900 font-bold">4. Caja / Reserva Mínima Pyme:</div>
+            <div id="dispTotalBolsillo" class="text-2xl font-black text-orange-700 font-mono">$0 CLP</div>
+            <div class="text-xs text-orange-800">Aporte Empresarial + IVA afecto 19%</div>
+          </div>
+        </div>
+
+        <!-- Barras de Tope por Categoría y Aporte % -->
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+            <div class="flex justify-between text-xs">
+              <span class="font-semibold text-slate-700">Tope Subsidio Gestión:</span>
+              <span id="labelGestionTope" class="font-mono font-bold text-slate-800">$0 / $1.000.000</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="barGestion" class="h-full bg-orange-500 transition-all" style="width: 0%"></div>
+            </div>
+            <div id="msgTopeGestion" class="text-xs text-slate-500">Dentro del máximo permitido</div>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+            <div class="flex justify-between text-xs">
+              <span class="font-semibold text-slate-700">Tope Subsidio Inversión:</span>
+              <span id="labelInversionTope" class="font-mono font-bold text-slate-800">$0 / $4.000.000</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="barInversion" class="h-full bg-emerald-600 transition-all" style="width: 0%"></div>
+            </div>
+            <div id="msgTopeInversion" class="text-xs text-slate-500">Dentro del máximo permitido</div>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+            <div class="flex justify-between text-xs">
+              <label for="rangeAportePct" class="font-semibold text-slate-700">Aporte Empresarial (% sobre subsidio):</label>
+              <span id="labelAportePct" class="font-mono font-bold text-amber-700">10%</span>
+            </div>
+            <input 
+              type="range" 
+              id="rangeAportePct" 
+              min="10" 
+              max="30" 
+              step="1" 
+              value="10" 
+              oninput="actualizarAportePct(this.value)"
+              class="w-full accent-amber-600 cursor-pointer"
+            />
+            <div id="msgAporteMinimo" class="text-xs text-slate-500">Mínimo obligatorio en bases: 10% del subsidio.</div>
+          </div>
+        </div>
+
+        <!-- Alerta de topes excedidos -->
+        <div id="alertaTopesPresupuesto" class="hidden mt-4 p-3.5 bg-red-50 border border-red-200 rounded-2xl text-xs text-red-800 font-semibold"></div>
+
+        <!-- Tabla Editable de Ítems y Cotizaciones -->
+        <div class="mt-6 bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-4">
-                Balance Financiero Oficial de Postulación
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+                Detalle de Ítems y Cotizaciones del Plan de Compras
               </h3>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <!-- Subsidio -->
-                <div class="p-4 bg-white rounded-2xl border border-slate-200 space-y-1 shadow-sm">
-                  <div class="text-xs text-slate-500">Subsidio Neto SERCOTEC:</div>
-                  <div id="dispSubsidioNeto" class="text-2xl font-black text-emerald-700 font-mono">$4.500.000 CLP</div>
-                  <div class="text-xs text-slate-500">Aporte no reembolsable del Estado</div>
-                </div>
-
-                <!-- Aporte Propio -->
-                <div class="p-4 bg-white rounded-2xl border border-slate-200 space-y-1 shadow-sm">
-                  <div class="text-xs text-slate-500">Aporte Empresarial en Efectivo:</div>
-                  <div id="dispAportePropio" class="text-2xl font-black text-amber-700 font-mono">$500.000 CLP</div>
-                  <div class="text-xs text-slate-500">Depósito en cuenta del proyecto</div>
-                </div>
-
-                <!-- IVA 19% -->
-                <div class="p-4 bg-red-50 rounded-2xl border border-red-200 space-y-1 shadow-sm">
-                  <div class="text-xs text-red-800 font-semibold flex items-center gap-1">
-                    <svg class="w-3.5 h-3.5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-                    IVA 19% Estimado de las Facturas:
-                  </div>
-                  <div id="dispIva19" class="text-2xl font-black text-red-700 font-mono">$950.000 CLP</div>
-                  <div class="text-xs text-red-700 font-medium">NO financiado por SERCOTEC</div>
-                </div>
-
-                <!-- Total Real a Pagar -->
-                <div class="p-4 bg-orange-50 rounded-2xl border border-orange-200 space-y-1 shadow-sm">
-                  <div class="text-xs text-orange-900 font-bold">Total a Desembolsar por la Pyme:</div>
-                  <div id="dispTotalBolsillo" class="text-2xl font-black text-orange-700 font-mono">$1.450.000 CLP</div>
-                  <div class="text-xs text-orange-800">Aporte Propio + IVA de las compras</div>
-                </div>
-              </div>
+              <p class="text-xs text-slate-500">Neto Total Proyecto (Subsidio + Aporte): <strong id="dispTotalNetoProyecto" class="text-slate-900 font-mono">$0 CLP</strong></p>
             </div>
-
-            <div class="p-4 bg-white rounded-2xl border border-slate-200 text-xs text-slate-600 space-y-1 shadow-sm">
-              <strong class="text-slate-900 flex items-center gap-1.5 font-bold">
-                <svg class="w-4 h-4 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                Consejo del Agente Operador SERCOTEC (AOS):
-              </strong>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Si te adjudicas el fondo, deberás acreditar la disponibilidad de estos fondos en tu cuenta bancaria. Si no tienes para pagar el IVA, las facturas no podrán ser recepcionadas y arriesgas la pérdida del subsidio.
-              </p>
-            </div>
-
-            <div class="flex justify-end pt-2">
-              <button 
-                onclick="irAPaso(6)"
-                class="flex items-center px-6 py-2.5 bg-orange-600 hover:bg-orange-500 text-white font-bold rounded-xl text-xs transition shadow-md shadow-orange-600/20 cursor-pointer"
+            <div class="flex flex-wrap gap-2">
+              <button
+                onclick="cargarPresupuestoBaseFondo()"
+                class="px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-300 cursor-pointer shadow-sm"
               >
-                Continuar al Teleprómpter de Video Pitch
-                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                Cargar Presupuesto Base del Fondo
+              </button>
+              <button
+                onclick="agregarItemPresupuesto()"
+                class="px-3.5 py-1.5 bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold rounded-xl cursor-pointer shadow-sm"
+              >
+                + Agregar Ítem
               </button>
             </div>
           </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500 uppercase text-[11px]">
+                  <th class="py-2 pr-2">Categoría</th>
+                  <th class="py-2 px-2">Financiamiento</th>
+                  <th class="py-2 px-2">Descripción del bien / servicio</th>
+                  <th class="py-2 px-2">Monto Neto (CLP)</th>
+                  <th class="py-2 px-2 text-center">Afecto IVA 19%</th>
+                  <th class="py-2 px-2 text-right">IVA ítem</th>
+                  <th class="py-2 px-2 text-center">Cotización</th>
+                  <th class="py-2 pl-2 text-right">Quitar</th>
+                </tr>
+              </thead>
+              <tbody id="tablaPresupuestoBody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Botón Sincronizar con Canvas + Siguiente -->
+        <div class="mt-6 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3 pt-4 border-t border-slate-200">
+          <button
+            onclick="sincronizarPresupuestoConCanvas()"
+            id="btnSyncPresupuestoCanvas"
+            class="px-4 py-2.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold rounded-xl text-xs transition shadow-sm cursor-pointer"
+          >
+            Sincronizar cifras con Bloque 6 (Plan de Inversión) del Canvas
+          </button>
+
+          <button 
+            onclick="irAPaso(6)"
+            class="flex items-center justify-center px-6 py-2.5 bg-orange-600 hover:bg-orange-500 text-white font-bold rounded-xl text-xs transition shadow-md shadow-orange-600/20 cursor-pointer"
+          >
+            Continuar al Teleprómpter de Video Pitch
+            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
         </div>
       </div>
     </section>
@@ -624,10 +797,9 @@
               </span>
               <h2 class="text-xl font-bold text-slate-900">Guion Estructurado y Teleprómpter de Video Pitch (90 Segundos)</h2>
             </div>
-            <p class="text-xs text-slate-500 mt-1">El video pitch en YouTube/Vimeo en modo Oculto es mandatorio. Practica tu lectura frente a la cámara.</p>
+            <p class="text-xs text-slate-500 mt-1">El video pitch en YouTube/Vimeo en modo Oculto es mandatorio. Puedes actualizar el guion usando tu Canvas y Presupuesto.</p>
           </div>
 
-          <!-- Cronómetro y Controles -->
           <div class="flex items-center space-x-3 bg-slate-50 px-5 py-3 rounded-2xl border border-slate-200 shadow-sm">
             <div class="text-center">
               <div id="pitchTimerDisplay" class="text-3xl font-black font-mono text-orange-600">90s</div>
@@ -655,19 +827,23 @@
           </div>
         </div>
 
-        <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- 5 Actos -->
+        <div class="mt-4 flex justify-end">
+          <button
+            onclick="generarPitchDesdeCanvas()"
+            class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold rounded-xl border border-slate-300 cursor-pointer"
+          >
+            Armar Guion con Mi Canvas y Presupuesto
+          </button>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
               Estructura Oficial en 5 Actos de SERCOTEC
             </h3>
-
-            <div id="pitchActosContainer" class="space-y-2.5">
-              <!-- Actos inyectados dinámicamente -->
-            </div>
+            <div id="pitchActosContainer" class="space-y-2.5"></div>
           </div>
 
-          <!-- Teleprómpter -->
           <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
@@ -685,11 +861,7 @@
                 <div class="text-center text-xs text-orange-600 uppercase tracking-widest font-bold py-2 border-b border-slate-200">
                   --- MIRA DIRECTO A LA CÁMARA (90 SEGUNDOS) ---
                 </div>
-
-                <div id="teleprompterTextContent" class="space-y-6">
-                  <!-- Texto sincronizado -->
-                </div>
-
+                <div id="teleprompterTextContent" class="space-y-6"></div>
                 <div class="text-center text-xs text-emerald-600 uppercase tracking-widest font-bold py-2 border-t border-slate-200">
                   --- FIN DE LOS 90 SEGUNDOS: ¡CORTE Y SUBE A YOUTUBE! ---
                 </div>
@@ -717,35 +889,33 @@
           <div class="w-16 h-16 bg-gradient-to-tr from-emerald-500 to-teal-600 text-white rounded-3xl flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/20">
             <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
           </div>
-          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">¡Postulación SERCOTEC Optimizada y Lista!</h2>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">¡Postulación SERCOTEC Lista para Exportar!</h2>
           <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
-            Tu proyecto ha sido adaptado al estándar de la convocatoria oficial. Puedes descargar el expediente en Word o copiar cada bloque para ingresarlo al portal de SERCOTEC.
+            Descarga tu expediente consolidado con el estado de admisibilidad, los 7 bloques Canvas y el presupuesto con IVA separado.
           </p>
         </div>
 
         <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Descargar DOCX -->
           <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200 flex flex-col justify-between shadow-sm">
             <div>
               <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center mb-4 border border-orange-200">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
               </div>
-              <h3 class="text-base font-bold text-slate-900">Descargar Postulación Completa (.DOCX)</h3>
+              <h3 class="text-base font-bold text-slate-900">Descargar Expediente para Word (.DOC)</h3>
               <p class="text-xs text-slate-500 mt-2 leading-relaxed">
-                Expediente formal con la matriz Canvas, el balance de cofinanciamiento con IVA calculado y el guion técnico del Video Pitch.
+                Documento HTML compatible con Microsoft Word y LibreOffice con tabla de ítems, reserva de IVA y los 7 bloques Canvas.
               </p>
             </div>
 
             <button 
-              onclick="descargarDocx()" 
+              onclick="descargarWord()" 
               class="mt-6 w-full flex items-center justify-center px-4 py-3 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-bold rounded-2xl text-xs transition shadow-md shadow-orange-600/20 cursor-pointer"
             >
               <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-              Descargar Postulación .DOCX
+              Descargar Expediente .DOC
             </button>
           </div>
 
-          <!-- Copiar Todo -->
           <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200 flex flex-col justify-between shadow-sm">
             <div>
               <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-4 border border-blue-200">
@@ -753,7 +923,7 @@
               </div>
               <h3 class="text-base font-bold text-slate-900">Copiar Bloques para el Portal SERCOTEC</h3>
               <p class="text-xs text-slate-500 mt-2 leading-relaxed">
-                Copia en texto limpio sin caracteres incompatibles para ir pegando directamente en cada casilla del formulario online de SERCOTEC.
+                Copia en texto limpio sin caracteres incompatibles para pegar en el formulario online de SERCOTEC.
               </p>
             </div>
 
@@ -768,37 +938,21 @@
           </div>
         </div>
 
-        <!-- Checklist -->
         <div class="mt-8 p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
           <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">
-            Checklist Final de Postulación (Requisitos de Éxito SERCOTEC):
+            Resumen Final de Control (en vivo según tus datos):
           </h4>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-700">
-            <div class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-              <span>Carpeta Tributaria descargada para "Solicitar Crédito".</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-              <span>Video Pitch subido como "Oculto" en YouTube/Vimeo.</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-              <span>Cotizaciones formales coinciden al peso con el presupuesto.</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-              <span>Reserva de caja lista para el 19% de IVA de las compras.</span>
-            </div>
-          </div>
+          <div id="resumenExportacionLive" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-700"></div>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- JAVASCRIPT REACTIVO INTERACTIVO (LIGHT THEME) -->
   <script>
+    const STORAGE_KEY = 'sercotec_pyme_ai_state_v1';
+    const GEMINI_KEY_STORAGE = 'sercotec_gemini_api_key';
+
     // BASE DE DATOS DE FONDOS SERCOTEC 2026
     const FONDOS = {
       crece: {
@@ -806,19 +960,43 @@
         tipo: 'Empresa en Marcha',
         nombre: 'Capital Crece Pyme 2026 - Fondo de Desarrollo Empresarial',
         resolucion: 'Res. Ex. N° 2104/2026 - Dirección Nacional SERCOTEC',
+        fechaCierre: '2026-05-15T15:00:00',
         subsidioMax: 5000000,
         subsidioTexto: 'Hasta $5.000.000 CLP',
         aporteMinPct: 10,
-        aporteTexto: 'Mínimo 10% ($500.000 CLP aprox.)',
+        aporteTexto: 'Mínimo 10% del subsidio',
         desc: 'Subsidio no reembolsable destinado a potenciar el crecimiento, competitividad y consolidación de micro y pequeñas empresas en el mercado formal chileno.',
         maxGestion: 1000000,
         maxInversion: 4000000,
+        ventasMinUF: 200,
+        ventasMinUFPrimerAnio: 20,
+        ventasMaxUF: 25000,
+        requisitosLegales: [
+          'Persona Natural o Jurídica con Inicio de Actividades en 1ª Categoría ante el SII.',
+          'Ventas netas anuales demostrables entre 200 UF y 25.000 UF en los últimos 12 meses (o mínimo 20 UF si tiene menos de 1 año).',
+          'Sin deudas tributarias morosas (SII / TGR) ni deudas laborales o previsionales (DT / Previred).',
+          'No tener rendiciones pendientes con SERCOTEC o CORFO.'
+        ],
+        documentosObligatorios: [
+          'Carpeta Tributaria Electrónica para Solicitar Crédito (SII últimos 24 F29 y último F22)',
+          'Certificado de Cumplimiento Laboral y Previsional (F30-1 Dirección del Trabajo)',
+          'Certificado de Deudas Tributarias emitido por Tesorería General (TGR)',
+          'E-RUT de la empresa y Cédula de Identidad del representante legal vigente',
+          'Cotizaciones formales en PDF de cada bien o servicio del Plan de Compras'
+        ],
         rubrica: [
           { nombre: 'Oportunidad de Mercado y Brecha Comercial', peso: 20, exigencia: 'Datos cuantitativos del mercado y cliente objetivo' },
           { nombre: 'Propuesta de Valor y Ventaja Competitiva', peso: 25, exigencia: 'Diferenciación comprobable frente a competidores directos' },
           { nombre: 'Coherencia del Plan de Inversión y Gastos', peso: 25, exigencia: 'Justificación estricta de compras según reglas SERCOTEC' },
           { nombre: 'Viabilidad Comercial y Proyección de Ventas', peso: 20, exigencia: 'Proyección numérica realista a 12 meses con margen' },
           { nombre: 'Video Pitch de Presentación (90 segundos)', peso: 10, exigencia: 'Claridad, convicción, respeto del tiempo y contenido clave' }
+        ],
+        presetItems: [
+          { categoria: 'gestion', fuente: 'subsidio', descripcion: 'Asesoría bromatológica para etiquetado nutricional Ley 20.606', montoNeto: 500000, afectoIva: false, tieneCotizacion: true },
+          { categoria: 'gestion', fuente: 'subsidio', descripcion: 'Campaña digital geolocalizada y fotografía de productos', montoNeto: 500000, afectoIva: true, tieneCotizacion: true },
+          { categoria: 'inversion', fuente: 'subsidio', descripcion: 'Horno Convector Profesional 4 bandejas acero inoxidable', montoNeto: 2800000, afectoIva: true, tieneCotizacion: true },
+          { categoria: 'inversion', fuente: 'subsidio', descripcion: 'Batidora Planetaria Industrial 20L velocidad variable', montoNeto: 1200000, afectoIva: true, tieneCotizacion: true },
+          { categoria: 'inversion', fuente: 'aporte', descripcion: 'Insumos y materias primas iniciales (Aporte Empresarial Pyme)', montoNeto: 500000, afectoIva: true, tieneCotizacion: false }
         ]
       },
       semilla: {
@@ -826,18 +1004,40 @@
         tipo: 'Emprendimiento / Idea',
         nombre: 'Capital Semilla Emprende 2026 - Convocatoria Nacional',
         resolucion: 'Res. Ex. N° 1892/2026 - Dirección Nacional SERCOTEC',
+        fechaCierre: '2026-05-20T13:00:00',
         subsidioMax: 3500000,
         subsidioTexto: 'Hasta $3.500.000 CLP',
         aporteMinPct: 3,
-        aporteTexto: 'Entre 3% y 5% ($105.000 a $175.000 CLP)',
+        aporteTexto: 'Mínimo 3% del subsidio',
         desc: 'Apoya la puesta en marcha de nuevos negocios que buscan formalizarse en 1ª categoría e ingresar al mercado formal con una propuesta de valor validada.',
         maxGestion: 500000,
         maxInversion: 3000000,
+        ventasMinUF: 0,
+        ventasMaxUF: 0,
+        requisitosLegales: [
+          'Persona natural chilena o extranjera con residencia definitiva, mayor de 18 años.',
+          'Sin inicio de actividades en 1ª Categoría ante el SII (o solo 2ª Categoría honorarios).',
+          'Sin deudas laborales, previsionales ni tributarias morosas.',
+          'No haber sido beneficiario de Capital Semilla o Abeja en los últimos 3 años.'
+        ],
+        documentosObligatorios: [
+          'Cédula de Identidad vigente por ambos lados',
+          'Certificado de Situación Tributaria SII (acredita no inicio en 1ª Categoría)',
+          'Test de Caracterización de Emprendimiento respondido en plataforma',
+          'Cotizaciones referenciales para inversiones y acciones de gestión',
+          'Enlace a Video Pitch de 90 segundos en YouTube/Vimeo (modo Oculto)'
+        ],
         rubrica: [
           { nombre: 'Claridad del Problema o Necesidad del Cliente', peso: 25, exigencia: 'Identificación precisa de dolores de clientes insatisfechos' },
           { nombre: 'Novedad y Atributos de la Propuesta de Valor', peso: 30, exigencia: 'Solución única, Canvas coherente y modelo de ingresos' },
           { nombre: 'Perfil y Motivación del Emprendedor', peso: 20, exigencia: 'Dedicación comprometida y habilidades para liderar el negocio' },
           { nombre: 'Video Pitch de 90 Segundos', peso: 25, exigencia: 'Estructura en 5 actos con tiempo exacto' }
+        ],
+        presetItems: [
+          { categoria: 'gestion', fuente: 'subsidio', descripcion: 'Diseño de marca, web transaccional y capacitación en gestión', montoNeto: 500000, afectoIva: true, tieneCotizacion: true },
+          { categoria: 'inversion', fuente: 'subsidio', descripcion: 'Equipamiento productivo principal y herramientas de arranque', montoNeto: 2300000, afectoIva: true, tieneCotizacion: true },
+          { categoria: 'inversion', fuente: 'subsidio', descripcion: 'Gastos de constitución legal, notaría y capital de trabajo inicial', montoNeto: 700000, afectoIva: false, tieneCotizacion: true },
+          { categoria: 'inversion', fuente: 'aporte', descripcion: 'Insumos iniciales financiados por emprendedor (Aporte 3%)', montoNeto: 105000, afectoIva: true, tieneCotizacion: false }
         ]
       },
       abeja: {
@@ -845,18 +1045,40 @@
         tipo: 'Emprendimiento Femenino',
         nombre: 'Capital Abeja Emprende 2026 - Liderazgo de Mujeres',
         resolucion: 'Res. Ex. N° 1895/2026 - Dirección Nacional SERCOTEC',
+        fechaCierre: '2026-05-25T13:00:00',
         subsidioMax: 3500000,
         subsidioTexto: 'Hasta $3.500.000 CLP',
         aporteMinPct: 3,
-        aporteTexto: 'Entre 3% y 5% ($105.000 a $175.000 CLP)',
+        aporteTexto: 'Mínimo 3% del subsidio',
         desc: 'Fondo concursable exclusivo para mujeres emprendedoras que buscan concretar su proyecto de negocio formalizándose ante el SII y generando autonomía económica.',
         maxGestion: 500000,
         maxInversion: 3000000,
+        ventasMinUF: 0,
+        ventasMaxUF: 0,
+        requisitosLegales: [
+          'Ser mujer, mayor de 18 años, chilena o extranjera con residencia definitiva.',
+          'Sin inicio de actividades en 1ª categoría ante el SII (o solo 2ª categoría honorarios).',
+          'No haber sido beneficiaria de Capital Abeja o Semilla en las últimas 3 convocatorias.',
+          'Sin deudas tributarias morosas ni deudas laborales o previsionales.'
+        ],
+        documentosObligatorios: [
+          'Cédula de Identidad chilena vigente por ambos lados',
+          'Certificado de Situación Tributaria SII (sin inicio en 1ª categoría)',
+          'Declaración Jurada Simple de Parentesco e Inhabilidades SERCOTEC',
+          'Cotizaciones de equipamiento y acciones de gestión',
+          'Video Pitch de 90 segundos en YouTube o Vimeo (modo Oculto)'
+        ],
         rubrica: [
           { nombre: 'Diagnóstico del Problema y Segmentación de Mercado', peso: 25, exigencia: 'Comprensión profunda del segmento y validación' },
           { nombre: 'Propuesta de Valor Diferenciada y Sostenible', peso: 30, exigencia: 'Ventaja competitiva frente a la oferta actual' },
           { nombre: 'Coherencia de la Inversión Solicitada', peso: 20, exigencia: 'Impacto directo de las compras en el arranque' },
           { nombre: 'Video Pitch de 90 Segundos', peso: 25, exigencia: 'Storytelling, seguridad, claridad técnica y uso de subsidio' }
+        ],
+        presetItems: [
+          { categoria: 'gestion', fuente: 'subsidio', descripcion: 'Asesoría en costos, branding y marketing digital', montoNeto: 500000, afectoIva: true, tieneCotizacion: true },
+          { categoria: 'inversion', fuente: 'subsidio', descripcion: 'Maquinaria productiva y habilitación de taller comercial', montoNeto: 2500000, afectoIva: true, tieneCotizacion: true },
+          { categoria: 'inversion', fuente: 'subsidio', descripcion: 'Formalización, permisos municipales y materias primas', montoNeto: 500000, afectoIva: false, tieneCotizacion: true },
+          { categoria: 'inversion', fuente: 'aporte', descripcion: 'Aporte empresarial obligatorio en insumos (3%)', montoNeto: 105000, afectoIva: true, tieneCotizacion: false }
         ]
       },
       almacenes: {
@@ -864,80 +1086,71 @@
         tipo: 'Comercio Detallista',
         nombre: 'Digitaliza tu Almacén 2026 - Modernización de Comercios',
         resolucion: 'Res. Ex. N° 2341/2026 - SERCOTEC Comercio Local',
+        fechaCierre: '2026-06-05T15:00:00',
         subsidioMax: 2750000,
         subsidioTexto: 'Hasta $2.750.000 CLP',
         aporteMinPct: 10,
-        aporteTexto: 'Mínimo 10% ($275.000 CLP aprox.)',
+        aporteTexto: 'Mínimo 10% del subsidio',
         desc: 'Moderniza almacenes de barrio, panaderías, minimarkets y rotiserías mediante digitalización (POS, control de stock, boleta electrónica) e infraestructura ecoeficiente.',
         maxGestion: 750000,
         maxInversion: 2000000,
+        ventasMinUF: 1,
+        ventasMaxUF: 5000,
+        requisitosLegales: [
+          'Almacén con inicio de actividades en 1ª categoría SII y al menos 12 meses continuos de antigüedad.',
+          'Ventas netas anuales menores o iguales a 5.000 UF demostrables.',
+          'Pertenecer al rubro comercio detallista (almacén, verdulería, carnicería, panadería, rotisería).',
+          'Haber aprobado el curso virtual gratuito Almacenes de Chile en portal SERCOTEC.'
+        ],
+        documentosObligatorios: [
+          'Carpeta Tributaria Electrónica SII para Crédito (últimos 12 F29)',
+          'Certificado de Aprobación del Curso Virtual Almacenes de Chile SERCOTEC',
+          'Patente comercial municipal vigente al día',
+          'Certificado F30-1 DT y Certificado de Deuda Tributaria TGR',
+          'Fotografías del local (fachada, sala de venta y caja) + Cotizaciones'
+        ],
         rubrica: [
           { nombre: 'Nivel de Incorporación de Tecnologías Digitales', peso: 35, exigencia: 'Implementación de POS, software ERP, catálogo digital o control QR' },
           { nombre: 'Mejoras en Eficiencia Energética / Infraestructura', peso: 25, exigencia: 'Vitrinas inverter, iluminación LED, optimización de frío' },
           { nombre: 'Coherencia de las Cotizaciones y Proveedores', peso: 25, exigencia: 'Proveedores formales con cotizaciones válidas' },
           { nombre: 'Capacidad de Gestión y Aumento Estimado de Clientes', peso: 15, exigencia: 'Estrategia para atraer nuevos vecinos y aumentar ticket' }
+        ],
+        presetItems: [
+          { categoria: 'gestion', fuente: 'subsidio', descripcion: 'Software POS, control de inventario y capacitación digital', montoNeto: 750000, afectoIva: true, tieneCotizacion: true },
+          { categoria: 'inversion', fuente: 'subsidio', descripcion: 'Terminal POS táctil, lector código de barras y balanza conectada', montoNeto: 900000, afectoIva: true, tieneCotizacion: true },
+          { categoria: 'inversion', fuente: 'subsidio', descripcion: 'Vitrina refrigerada inverter bajo consumo e iluminación LED', montoNeto: 1100000, afectoIva: true, tieneCotizacion: true },
+          { categoria: 'inversion', fuente: 'aporte', descripcion: 'Instalación eléctrica y señalética de sala de venta (Aporte 10%)', montoNeto: 275000, afectoIva: true, tieneCotizacion: false }
         ]
       }
     };
 
-    // BORRADOR DEMO INICIAL
-    let borrador = {
-      problema: 'Muchos vecinos y trabajadores de Puerto Montt y Puerto Varas no encuentran opciones de repostería artesanal sin azúcar refinada y con ingredientes locales de la Patagonia, teniendo que conformarse con productos industriales ultraprocesados.',
-      propuestaValor: 'Elaboramos y distribuimos pastelería artesanal funcional utilizando berries nativos (murta, maqui) y harinas sin gluten, reduciendo el contenido calórico en un 40% y entregando en menos de 90 minutos mediante pedidos online y WhatsApp.',
-      clientes: 'Mujeres y hombres de 25 a 55 años, profesionales, deportistas y personas con restricciones alimentarias (diabéticos y celíacos) residentes en el eje Puerto Montt - Puerto Varas, con un poder adquisitivo medio-alto.',
-      canales: 'Canal directo a través de nuestra tienda online móvil y suscripción semanal de colaciones saludables, además de distribución B2B en 8 cafeterías de especialidad de la cuenca del Llanquihue.',
-      modeloIngresos: 'Venta directa minorista con ticket promedio de $14.500 CLP y contratos mensuales de abastecimiento a cafeterías con pedidos recurrentes de $180.000 CLP quincenales, proyectando ventas de $4.200.000 CLP mensuales al sexto mes.',
-      planInversion: 'Con el subsidio de SERCOTEC compraremos un horno convector profesional de 4 bandejas ($2.800.000 CLP), una batidora industrial de 20 litros ($1.200.000 CLP) y destinaremos $1.000.000 CLP a diseño de packaging biodegradable y marketing digital.',
-      equipo: 'Equipo fundador compuesto por Claudia Mancilla (Chef Pastelera certificada en INACAP con 8 años en gastronomía) y Felipe Vargas (Administrador de Empresas con experiencia en operaciones y control de costos en el sector retail).'
+    const DEMO_PERFIL = {
+      nombre: 'Patagonia Sana',
+      rubro: 'Repostería artesanal funcional sin azúcar refinada',
+      ubicacion: 'Puerto Montt - Puerto Varas, Región de Los Lagos',
+      cliente: 'Familias con restricción alimentaria y cafeterías de especialidad'
     };
 
-    // SUGERENCIAS DE EVALUADOR SERCOTEC
-    const OPTIMIZACIONES = {
-      problema: {
-        score: '6.8 / 7.0',
-        critica: 'El borrador original menciona "muchos vecinos" sin cuantificar el tamaño de la demanda ni las patologías alimentarias en la provincia de Llanquihue.',
-        suges: 'En la conurbación Puerto Montt - Puerto Varas residen más de 295.000 habitantes (INE 2024), donde el 12.3% de la población adulta padece diabetes mellitus tipo 2 y un 8.5% presenta intolerancias al gluten o lactosa. Actualmente, el 84% de la oferta pastelera local emplea azúcares refinados y premezclas industriales importadas. Existe una brecha desatendida estimada en $450 millones de pesos anuales en repostería funcional limpia en la Región de Los Lagos.',
-        cambios: ['Población cuantificada (295.000 hab.)', 'Estadística de salud oficial (12.3% diabetes)', 'Brecha de mercado ($450M CLP)']
-      },
-      propuestaValor: {
-        score: '6.9 / 7.0',
-        critica: 'Describe bien el producto pero falta especificar la trazabilidad de los proveedores locales y la certificación de vida útil requerida para postular a ferias o retail.',
-        suges: 'Línea de repostería funcional premium "Patagonia Sana", formulada con 100% de endulzantes naturales de bajo índice glicémico (Alulosa grado barista) y frutos silvestres recolectados por cooperativas de la cuenca del Llanquihue (Maqui y Murta con resolución sanitaria). Nuestra propuesta garantiza: 1) 0% azúcar añadida, 2) Vida útil de 14 días bajo atmósfera modificada sin preservantes sintéticos, y 3) Despacho programado refrigerado con trazabilidad en 60 minutos en zona urbana.',
-        cambios: ['Alulosa grado barista', 'Vida útil de 14 días certificada', 'Cadena de frío en 60 min']
-      },
-      clientes: {
-        score: '6.7 / 7.0',
-        critica: 'Segmentación amplia. En SERCOTEC se valora la separación clara entre cliente B2C (consumidor final) y cliente B2B (cafeterías y hoteles) con sus tickets de compra.',
-        suges: 'El proyecto aborda dos segmentos comerciales complementarios: 1) Segmento B2C (65% de los ingresos): Hombres y mujeres de 28 a 55 años, GSE ABC1-C2, que practican deporte o presentan diagnóstico médico de restricción de azúcar, con frecuencia de compra quincenal y ticket promedio de $16.800 CLP. 2) Segmento B2B (35% de los ingresos): Red de 12 cafeterías de especialidad y hoteles boutique de Puerto Varas y Frutillar que requieren surtir vitrinas con repostería saludable con rotación diaria y boleta/factura electrónica.',
-        cambios: ['Separación B2C (65%) y B2B (35%)', 'Ticket promedio $16.800 CLP', 'Plaza Puerto Varas / Frutillar']
-      },
-      canales: {
-        score: '6.9 / 7.0',
-        critica: 'Menciona WhatsApp y tienda online pero omite la logística de última milla, la tasa de conversión esperada y la política de reposición de productos perecibles.',
-        suges: 'Estrategia omnicanal integrada: 1) Canal Directo Digital (E-Commerce con pasarela Webpay Plus y WhatsApp Business API integrado con bot de toma de pedidos), con tasa de conversión proyectada del 3.2% y despacho tercerizado con móvil refrigerado propio de la empresa para conservar textura. 2) Canal Físico B2B: Reparto quincenal programado en contenedores isotérmicos reutilizables con entrega de material POP explicativo. 3) Postventa: Garantía de reposición en 2 horas ante cualquier merma de transporte.',
-        cambios: ['Integración API WhatsApp + Webpay', 'Conversión 3.2%', 'Logística isotérmica']
-      },
-      modeloIngresos: {
-        score: '6.8 / 7.0',
-        critica: 'Faltan los márgenes netos, el punto de equilibrio en unidades vendidas y el cronograma de escalamiento financiero para el primer año.',
-        suges: 'Estructura de monetización diversificada: 1) Ventas B2C unitarias: 180 tortas individuales y 450 cajas de porciones mensuales, con costo directo de $4.850 CLP y precio de venta de $15.900 CLP (Margen de Contribución: 69.5%). 2) Contratos B2B mayoristas: Suministro mensual a $220.000 CLP netos por cafetería (12 clientes activos a mes 6 = $2.640.000 CLP netos/mes). 3) Proyección Consolidada: Ventas Año 1 de $56.400.000 CLP, con Punto de Equilibrio en $2.150.000 CLP mensuales (140 unidades), alcanzando EBITDA positivo a contar del mes 4.',
-        cambios: ['Margen unitario 69.5%', 'Punto equilibrio $2.150.000 CLP/mes', 'EBITDA positivo mes 4']
-      },
-      planInversion: {
-        score: '7.0 / 7.0',
-        critica: 'No separa formalmente los gastos en "Acciones de Gestión Empresarial" e "Inversiones", ni declara el aporte propio en efectivo ni el pago del IVA.',
-        suges: 'Plan de Compras ajustado a la normativa SERCOTEC Crece 2026 (Subsidio $5.000.000 + Aporte Pyme $500.000 + IVA $1.045.000 CLP asumido con fondos propios): 1) ACCIONES DE GESTIÓN EMPRESARIAL ($1.000.000 CLP): $500.000 en asesoría bromatológica para etiquetado nutricional obligatorio según Ley 20.606 y $500.000 en campaña de posicionamiento digital y fotografía profesional publicitaria. 2) INVERSIONES EN ACTIVOS FIJOS ($4.000.000 CLP): $2.800.000 en Horno Convector Italiano 4 bandejas acero inoxidable con inyección de vapor y $1.200.000 en Batidora Planetaria Industrial 20L. Todas las cotizaciones cuentan con RUT vigente y stock confirmado.',
-        cambios: ['Gestión ($1M) e Inversión ($4M)', 'Aporte propio ($500.000) e IVA ($1.045.000)', 'Cumplimiento Ley 20.606']
-      },
-      equipo: {
-        score: '6.9 / 7.0',
-        critica: 'El perfil es adecuado pero falta especificar las horas de dedicación semanal, la complementariedad y los cursos de inocuidad alimentaria aprobados.',
-        suges: 'Equipo multidisciplinario con dedicación exclusiva (44 hrs semanales cada uno): 1) Jefa de Producción y Calidad: Claudia Mancilla, Gastrónoma Internacional (INACAP), con curso oficial de Manipulación Higiénica de Alimentos (Decreto 977/96) y experiencia en pastelería europea. 2) Jefe de Operaciones y Finanzas: Felipe Vargas, Ingeniero Comercial, responsable de compras de insumos, control de inventarios, gestión de cobranza y cumplimiento de metas del proyecto SERCOTEC. Complementariamente, se cuenta con el respaldo técnico gratuito del Centro de Negocios SERCOTEC Puerto Varas.',
-        cambios: ['Dedicación 44 hrs semanales', 'Cumplimiento Decreto 977/96', 'Centro de Negocios SERCOTEC']
-      }
+    const DEMO_BORRADOR = {
+      problema: 'En la conurbación Puerto Montt - Puerto Varas (295.000 habitantes), el 12,3% de adultos tiene diabetes y un 8,5% presenta intolerancias al gluten, pero el 84% de las pastelerías locales solo ofrece productos con azúcar refinada y premezclas industriales, dejando una brecha anual estimada de $450.000.000 CLP.',
+      propuestaValor: 'Repostería funcional elaborada con alulosa y berries nativos (maqui y murta con resolución sanitaria), 0% azúcar añadida, 14 días de vida útil en atmósfera modificada y entrega refrigerada en 60 minutos en radio urbano.',
+      clientes: 'Segmento B2C (65% ingresos): hombres y mujeres de 28 a 55 años deportistas o con restricción de azúcar, ticket promedio $16.800 CLP. Segmento B2B (35% ingresos): 12 cafeterías y hoteles boutique de Puerto Varas y Frutillar con reposición semanal.',
+      canales: 'Canal digital propio con Webpay Plus y WhatsApp Business API (conversión 3,2%) con reparto refrigerado en 60 minutos, más canal B2B directo con entregas programadas en contenedores isotérmicos y reposición garantizada en 2 horas.',
+      modeloIngresos: 'Venta B2C de 180 tortas y 450 cajas mensuales (costo directo $4.850 CLP, precio $15.900 CLP, margen bruto 69,5%) más contratos B2B a $220.000 CLP/mes por local. Punto de equilibrio en $2.150.000 CLP/mes (140 unidades) y ventas Año 1 de $56.400.000 CLP.',
+      planInversion: 'Plan de compras Capital Crece: Subsidio SERCOTEC $5.000.000 CLP ($1.000.000 Gestión: asesoría bromatológica Ley 20.606 exenta de IVA $500.000 + marketing digital $500.000; $4.000.000 Inversión: horno convector $2.800.000 + batidora 20L $1.200.000) + Aporte Pyme $500.000 CLP en insumos + IVA 19% afecto $950.000 CLP financiado por la empresa.',
+      equipo: 'Claudia Mancilla, Gastrónoma Internacional INACAP con certificación en Manipulación de Alimentos (D.S. 977/96) a cargo de producción (44 hrs/sem), y Felipe Vargas, Ingeniero Comercial a cargo de finanzas, compras y rendición SERCOTEC (44 hrs/sem), con apoyo del Centro de Negocios Puerto Varas.'
     };
 
-    // PREGUNTAS DEL TEST
+    const CAMPOS_CANVAS = [
+      { key: 'problema', label: '1. Problema u Oportunidad de Mercado', criterio: 'Requiere cuantificar afectados, frecuencia o brecha en $/UF con respaldo local.', minChars: 150, keywords: ['brecha', 'mercado', 'demanda', 'clientes', 'región', 'comuna', 'problema'] },
+      { key: 'propuestaValor', label: '2. Propuesta de Valor y Atributos Únicos', criterio: 'Debe expresar un diferencial medible (tiempo, certificación, ahorro, tecnología) vs. competencia.', minChars: 150, keywords: ['diferenc', 'único', 'garant', 'certific', 'minutos', 'horas', 'calidad'] },
+      { key: 'clientes', label: '3. Clientes y Segmentación (B2C / B2B)', criterio: 'Evita "todo público". Segmenta edad, ubicación, poder de compra, frecuencia y ticket promedio.', minChars: 140, keywords: ['segmento', 'b2c', 'b2b', 'ticket', 'años', 'frecuencia', 'empresas', 'familias'] },
+      { key: 'canales', label: '4. Canales de Distribución y Omnicanalidad', criterio: 'Explica cómo llega el producto/servicio, logística, tiempos de entrega y postventa.', minChars: 130, keywords: ['canal', 'web', 'whatsapp', 'despacho', 'entrega', 'conversión', 'postventa'] },
+      { key: 'modeloIngresos', label: '5. Modelo de Ingresos y Punto de Equilibrio', criterio: 'Exige precios, costo unitario, margen de contribución (%), punto de equilibrio y proyección a 12 meses.', minChars: 160, keywords: ['margen', 'equilibrio', 'costo', 'precio', 'ventas', 'mes', 'año'] },
+      { key: 'planInversion', label: '6. Justificación del Plan de Compras', criterio: 'Debe cuadrar al peso con Gestión vs. Inversión del Paso 5, declarando aporte propio e IVA.', minChars: 150, keywords: ['gestión', 'inversión', 'aporte', 'iva', 'cotización', 'subsidio'] },
+      { key: 'equipo', label: '7. Capacidad y Dedicación del Equipo', criterio: 'Detalla roles, experiencia comprobable, horas/semana de dedicación y certificaciones.', minChars: 140, keywords: ['hrs', 'horas', 'experiencia', 'rol', 'responsable', 'dedicación', 'certific'] }
+    ];
+
     const TEST_PREGUNTAS = [
       {
         id: 'q1',
@@ -963,7 +1176,7 @@
         opciones: [
           { txt: 'Esperaba que el subsidio de SERCOTEC cubriera el 100% de las facturas incluyendo el IVA.', pts: 0, retro: '¡ALERTA CRÍTICA! SERCOTEC nunca financia el IVA para empresas con derecho a crédito fiscal.' },
           { txt: 'Pediré un crédito informal si me falta dinero al momento de comprar las máquinas.', pts: 15, retro: 'Riesgo alto de sobreendeudamiento. SERCOTEC exige solvencia demostrable para el aporte propio.' },
-          { txt: 'Dispongo de fondos propios en cuenta bancaria para cubrir el aporte empresarial (10%) más el 19% de IVA de todas las facturas.', pts: 50, retro: '¡Correcto! Cumple con la planificación de liquidez exigida por las bases oficiales.' }
+          { txt: 'Dispongo de fondos propios en cuenta bancaria para cubrir el aporte empresarial más el 19% de IVA de las facturas afectas.', pts: 50, retro: '¡Correcto! Cumple con la planificación de liquidez exigida por las bases oficiales.' }
         ]
       },
       {
@@ -972,13 +1185,12 @@
         opciones: [
           { txt: 'No calculo márgenes unitarios todavía, pero a fin de mes veo que queda algo de saldo.', pts: 5, retro: 'Inadmisible en rúbrica financiera. Debes costear unitariamente insumos, mano de obra y costos fijos.' },
           { txt: 'Calculo que le gano el 30% a ojo sobre lo que compro a mi distribuidor.', pts: 25, retro: 'Falta considerar mermas, packaging, comisiones de pago (Transbank) y costos de despacho.' },
-          { txt: 'Tengo una matriz de costos unitarios con margen bruto del 48% y una proyección trimestral con punto de equilibrio claro.', pts: 50, retro: '¡Perfecto! El evaluador asignará puntaje máximo en viabilidad económica.' }
+          { txt: 'Tengo una matriz de costos unitarios con margen bruto calculado y una proyección trimestral con punto de equilibrio claro.', pts: 50, retro: '¡Perfecto! El evaluador asignará puntaje máximo en viabilidad económica.' }
         ]
       }
     ];
 
-    // GUION PITCH 5 ACTOS
-    const GUION_PITCH = [
+    const DEMO_PITCH = [
       { seg: '0 - 15 seg', acto: '1. El Problema / Dolor del Cliente', objetivo: 'Captar la atención planteando una necesidad real insatisfecha.', txt: '¿Sabías que en la Región de Los Lagos más de 35.000 personas no pueden disfrutar de un pastel tradicional por problemas de azúcar o intolerancia alimentaria y no tienen alternativas artesanales en su barrio?' },
       { seg: '15 - 40 seg', acto: '2. Tu Solución y Propuesta de Valor', objetivo: 'Explicar qué hace tu producto y por qué es único.', txt: 'Para resolverlo creamos "Patagonia Sana": repostería funcional premium endulzada con alulosa natural y berries nativos, sin gluten ni conservantes, con despacho refrigerado en menos de una hora y 14 días de vida útil garantizada.' },
       { seg: '40 - 60 seg', acto: '3. Mercado, Clientes y Tracción Comercial', objetivo: 'Demostrar que hay gente pagando y tracción validada.', txt: 'Atendemos tanto a familias preocupadas por su salud como a una red de 12 cafeterías de especialidad de Puerto Varas y Frutillar, con un margen de contribución del 69% y ventas que crecen a doble dígito cada mes.' },
@@ -986,61 +1198,391 @@
       { seg: '75 - 90 seg', acto: '5. Uso del Subsidio SERCOTEC y Cierre', objetivo: 'Decir con exactitud en qué se invertirá el dinero.', txt: 'Con el apoyo de SERCOTEC adquiriremos un horno convector y una batidora industrial para triplicar nuestra capacidad productiva y certificar nuestro etiquetado. ¡Ayúdanos a endulzar la Patagonia de forma saludable!' }
     ];
 
-    let fondoActivo = FONDOS.crece;
-    let respuestasTest = { q1: 2, q2: 2, q3: 2, q4: 2 };
+    const FRASES_VAGAS = [
+      'todo público', 'todo el mundo', 'cualquier persona', 'muchos vecinos', 'mucha gente',
+      'buena atención', 'excelente atención', 'atención personalizada', 'precios más bajos',
+      'más barato', 'alta calidad', 'la mejor calidad', 'producto innovador sin igual'
+    ];
 
-    // Teleprómpter
+    function crearEstadoInicial() {
+      const fondo = FONDOS.crece;
+      return {
+        selectedFondoId: 'crece',
+        activeStep: 1,
+        valorUF: 38500,
+        fechasCierreCustom: {},
+        elegibilidad: {
+          tipoContribuyente: 'primera',
+          ventasAnualesUF: 1250,
+          menorUnAnio: false,
+          antiguedad12Meses: true,
+          rubroAlmacen: true,
+          cursoAlmacenes: true,
+          mayorEdadResidencia: true,
+          esMujer: true,
+          sinBeneficio3Anios: true,
+          deudaSII: false,
+          deudaDT: false,
+          rendicionPendiente: false,
+          docsChecked: {}
+        },
+        respuestasTest: { q1: 2, q2: 2, q3: 2, q4: 2 },
+        perfilNegocio: { ...DEMO_PERFIL },
+        borrador: { ...DEMO_BORRADOR },
+        geminiResultados: {},
+        presupuestoItems: fondo.presetItems.map((it) => ({ ...it })),
+        aportePct: fondo.aporteMinPct,
+        guionPitch: DEMO_PITCH.map((p) => ({ ...p }))
+      };
+    }
+
+    function cargarEstado() {
+      const base = crearEstadoInicial();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return base;
+        const parsed = JSON.parse(raw);
+        return {
+          ...base,
+          ...parsed,
+          elegibilidad: { ...base.elegibilidad, ...(parsed.elegibilidad || {}), docsChecked: (parsed.elegibilidad && parsed.elegibilidad.docsChecked) || {} },
+          respuestasTest: { ...base.respuestasTest, ...(parsed.respuestasTest || {}) },
+          perfilNegocio: { ...base.perfilNegocio, ...(parsed.perfilNegocio || {}) },
+          borrador: { ...base.borrador, ...(parsed.borrador || {}) },
+          geminiResultados: parsed.geminiResultados || {},
+          presupuestoItems: Array.isArray(parsed.presupuestoItems) && parsed.presupuestoItems.length ? parsed.presupuestoItems : base.presupuestoItems,
+          guionPitch: Array.isArray(parsed.guionPitch) && parsed.guionPitch.length ? parsed.guionPitch : base.guionPitch
+        };
+      } catch {
+        return base;
+      }
+    }
+
+    let state = cargarEstado();
+    let hasServerGeminiKey = false;
     let pitchSegundos = 90;
     let pitchTimerId = null;
+    let countdownIntervalId = null;
+
+    function guardarEstado() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('No se pudo guardar en localStorage:', e);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getFondoActivo() {
+      return FONDOS[state.selectedFondoId] || FONDOS.crece;
+    }
+
+    function formatCLP(num) {
+      return '$' + Math.round(Number(num) || 0).toLocaleString('es-CL') + ' CLP';
+    }
+
+    // CÁLCULO FINANCIERO OFICIAL PASO 5 (NO RESTA APORTE AL SUBSIDIO)
+    function calcularPresupuesto() {
+      const fondo = getFondoActivo();
+      const items = state.presupuestoItems || [];
+
+      let subsidioGestion = 0;
+      let subsidioInversion = 0;
+      let aporteItemsNeto = 0;
+      let ivaSubsidio19 = 0;
+      let ivaAporte19 = 0;
+      let netoAfecto = 0;
+      let netoExento = 0;
+
+      items.forEach((it) => {
+        const neto = Math.max(0, Math.round(Number(it.montoNeto) || 0));
+        const iva = it.afectoIva ? Math.round(neto * 0.19) : 0;
+
+        if (it.afectoIva) netoAfecto += neto;
+        else netoExento += neto;
+
+        if (it.fuente === 'aporte') {
+          aporteItemsNeto += neto;
+          ivaAporte19 += iva;
+        } else {
+          if (it.categoria === 'gestion') subsidioGestion += neto;
+          else subsidioInversion += neto;
+          ivaSubsidio19 += iva;
+        }
+      });
+
+      const subsidioSolicitado = subsidioGestion + subsidioInversion;
+      const aportePctAplicado = Math.max(fondo.aporteMinPct, Number(state.aportePct) || fondo.aporteMinPct);
+      const aporteMinimoLegal = Math.round(subsidioSolicitado * (fondo.aporteMinPct / 100));
+      const aporteRequeridoPct = Math.round(subsidioSolicitado * (aportePctAplicado / 100));
+      const aporteEmpresarialTotal = Math.max(aporteRequeridoPct, aporteItemsNeto);
+      const aporteFaltanteEnItems = Math.max(0, aporteRequeridoPct - aporteItemsNeto);
+
+      const totalProyectoNeto = subsidioSolicitado + aporteEmpresarialTotal;
+      const ivaTotal19 = ivaSubsidio19 + ivaAporte19;
+      const cajaReservaMinima = aporteEmpresarialTotal + ivaTotal19;
+
+      const excedeGestion = subsidioGestion > fondo.maxGestion;
+      const excedeInversion = subsidioInversion > fondo.maxInversion;
+      const excedeSubsidio = subsidioSolicitado > fondo.subsidioMax;
+
+      return {
+        subsidioGestion,
+        subsidioInversion,
+        subsidioSolicitado,
+        aporteMinPct: fondo.aporteMinPct,
+        aportePctAplicado,
+        aporteMinimoLegal,
+        aporteRequeridoPct,
+        aporteItemsNeto,
+        aporteEmpresarialTotal,
+        aporteFaltanteEnItems,
+        totalProyectoNeto,
+        ivaSubsidio19,
+        ivaAporte19,
+        ivaTotal19,
+        netoAfecto,
+        netoExento,
+        cajaReservaMinima,
+        excedeGestion,
+        excedeInversion,
+        excedeSubsidio,
+        tieneExcesoTopes: excedeGestion || excedeInversion || excedeSubsidio
+      };
+    }
 
     // INICIALIZACIÓN
-    document.addEventListener('DOMContentLoaded', () => {
-      cambiarFondo('crece');
-      renderizarPreguntasTest();
-      renderizarCamposCanvas();
-      renderizarActosPitch();
-      actualizarPresupuesto();
+    document.addEventListener('DOMContentLoaded', async () => {
+      await detectarModoGemini();
+      aplicarEstadoAUI();
+      if (countdownIntervalId) clearInterval(countdownIntervalId);
+      countdownIntervalId = setInterval(actualizarCountdown, 30000);
     });
 
-    // CAMBIO DE PASO
-    function irAPaso(num) {
-      document.querySelectorAll('.step-content').forEach(el => el.classList.add('hidden'));
+    async function detectarModoGemini() {
+      const savedKey = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
+      const keyInput = document.getElementById('inputGeminiKey');
+      if (keyInput && savedKey) keyInput.value = savedKey;
+
+      if (window.location.protocol.startsWith('http')) {
+        try {
+          const resp = await fetch('/api/health');
+          if (resp.ok) {
+            const data = await resp.json();
+            hasServerGeminiKey = Boolean(data.hasServerGeminiKey);
+          }
+        } catch {
+          hasServerGeminiKey = false;
+        }
+      }
+      actualizarBadgeGemini();
+    }
+
+    function actualizarBadgeGemini() {
+      const badge = document.getElementById('geminiModeBadge');
+      const statusText = document.getElementById('geminiStatusText');
+      const userKey = (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+
+      if (userKey) {
+        badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200';
+        badge.innerText = 'Clave en Navegador';
+        statusText.innerText = 'Listo para auditar con tu clave Gemini guardada en localStorage (y fallback offline disponible).';
+      } else if (hasServerGeminiKey) {
+        badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200';
+        badge.innerText = 'Proxy Servidor Activo';
+        statusText.innerText = 'Usando variable GEMINI_API_KEY del servidor local.';
+      } else {
+        badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200';
+        badge.innerText = 'Modo Offline / Sin Clave';
+        statusText.innerText = 'Auditoría heurística local y Copiar Prompt activos al 100% sin necesidad de clave.';
+      }
+    }
+
+    function guardarGeminiKey() {
+      const val = (document.getElementById('inputGeminiKey').value || '').trim();
+      if (!val) {
+        borrarGeminiKey();
+        return;
+      }
+      localStorage.setItem(GEMINI_KEY_STORAGE, val);
+      actualizarBadgeGemini();
+    }
+
+    function borrarGeminiKey() {
+      localStorage.removeItem(GEMINI_KEY_STORAGE);
+      const input = document.getElementById('inputGeminiKey');
+      if (input) input.value = '';
+      actualizarBadgeGemini();
+    }
+
+    function confirmarResetEstado() {
+      if (!confirm('¿Reiniciar todos los campos, presupuesto y checklist a los valores iniciales de demostración?')) return;
+      state = crearEstadoInicial();
+      guardarEstado();
+      aplicarEstadoAUI();
+    }
+
+    function aplicarEstadoAUI() {
+      const fondo = getFondoActivo();
+      document.getElementById('selectFondo').value = fondo.id;
+      document.getElementById('inputValorUF').value = state.valorUF;
+      document.getElementById('ufReferencial').innerText = formatCLP(state.valorUF);
+
+      // Perfil negocio
+      document.getElementById('perfilNombre').value = state.perfilNegocio.nombre || '';
+      document.getElementById('perfilRubro').value = state.perfilNegocio.rubro || '';
+      document.getElementById('perfilUbicacion').value = state.perfilNegocio.ubicacion || '';
+      document.getElementById('perfilCliente').value = state.perfilNegocio.cliente || '';
+
+      // Controles Paso 2
+      document.getElementById('tipoContribuyente').value = state.elegibilidad.tipoContribuyente;
+      document.getElementById('inputVentasUF').value = state.elegibilidad.ventasAnualesUF;
+      document.getElementById('rangeVentasUF').value = Math.min(30000, state.elegibilidad.ventasAnualesUF);
+      document.getElementById('inputVentasCLP').value = Math.round(state.elegibilidad.ventasAnualesUF * state.valorUF);
+      document.getElementById('chkDeudaSII').checked = Boolean(state.elegibilidad.deudaSII);
+      document.getElementById('chkDeudaDT').checked = Boolean(state.elegibilidad.deudaDT);
+      document.getElementById('chkRendicion').checked = Boolean(state.elegibilidad.rendicionPendiente);
+
+      renderizarPaso1();
+      renderizarCondicionesEspecificasFondo();
+      renderizarChecklistDocumentos();
+      recalcularElegibilidad(false);
+      renderizarPreguntasTest();
+      renderizarCamposCanvas();
+      renderizarAuditoriasCanvas();
+      renderizarPresupuesto();
+      renderizarActosPitch();
+      renderizarResumenExportacion();
+      irAPaso(state.activeStep || 1, false);
+    }
+
+    function irAPaso(num, save = true) {
+      state.activeStep = num;
+      if (save) guardarEstado();
+
+      document.querySelectorAll('.step-content').forEach((el) => el.classList.add('hidden'));
       const activeContent = document.getElementById(`stepContent${num}`);
       if (activeContent) activeContent.classList.remove('hidden');
 
       document.querySelectorAll('.step-btn').forEach((btn, idx) => {
         const stepNum = idx + 1;
+        const badgeDiv = btn.querySelector('div');
+        const labelSmall = btn.querySelectorAll('div > div')[0];
+        const labelTitle = btn.querySelectorAll('div > div')[1];
         if (stepNum === num) {
-          btn.className = 'step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-orange-50/80 border-orange-500 text-orange-950 shadow-sm';
-          btn.querySelector('div').className = 'w-7 h-7 rounded-lg flex items-center justify-center mr-2.5 font-bold text-xs bg-orange-600 text-white shrink-0 shadow-sm';
+          btn.className = 'step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-orange-50/80 border-orange-500 text-orange-950 shadow-sm cursor-pointer';
+          badgeDiv.className = 'w-7 h-7 rounded-lg flex items-center justify-center mr-2.5 font-bold text-xs bg-orange-600 text-white shrink-0 shadow-sm';
+          if (labelSmall) labelSmall.className = 'text-[10px] uppercase font-bold text-orange-700';
+          if (labelTitle) labelTitle.className = 'text-xs font-bold truncate text-slate-900';
         } else {
-          btn.className = 'step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 shadow-sm';
-          btn.querySelector('div').className = 'w-7 h-7 rounded-lg flex items-center justify-center mr-2.5 font-bold text-xs bg-slate-100 text-slate-700 shrink-0';
+          btn.className = 'step-btn flex items-center p-3 rounded-2xl border text-left transition-all bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 shadow-sm cursor-pointer';
+          badgeDiv.className = 'w-7 h-7 rounded-lg flex items-center justify-center mr-2.5 font-bold text-xs bg-slate-100 text-slate-700 shrink-0';
+          if (labelSmall) labelSmall.className = 'text-[10px] uppercase font-bold text-slate-400';
+          if (labelTitle) labelTitle.className = 'text-xs font-semibold truncate text-slate-700';
         }
       });
+
+      if (num === 7) renderizarResumenExportacion();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // CAMBIAR FONDO
     function cambiarFondo(key) {
-      fondoActivo = FONDOS[key] || FONDOS.crece;
+      if (!FONDOS[key]) return;
+      state.selectedFondoId = key;
+      const fondo = getFondoActivo();
 
-      // Actualizar Header
-      document.getElementById('badgeResolucion').innerText = fondoActivo.resolucion;
-      document.getElementById('headerSubsidio').innerText = fondoActivo.subsidioTexto;
-      document.getElementById('headerAporte').innerText = fondoActivo.aporteTexto;
-      document.getElementById('tagFondo').innerText = `SERCOTEC ${fondoActivo.tipo}`;
-      document.getElementById('tituloFondo').innerText = fondoActivo.nombre;
-      document.getElementById('descFondo').innerText = fondoActivo.desc;
-      document.getElementById('boxTopeSubsidio').innerText = `$${fondoActivo.subsidioMax.toLocaleString('es-CL')} CLP`;
+      // Ajustar valores por defecto coherentes al cambiar de convocatoria
+      if (key === 'semilla' || key === 'abeja') {
+        state.elegibilidad.tipoContribuyente = 'sin_inicio';
+        state.elegibilidad.ventasAnualesUF = 0;
+      } else {
+        state.elegibilidad.tipoContribuyente = 'primera';
+        if (state.elegibilidad.ventasAnualesUF === 0) state.elegibilidad.ventasAnualesUF = 1250;
+      }
 
-      // Actualizar Rúbrica
-      const container = document.getElementById('listaRubrica');
-      container.innerHTML = fondoActivo.rubrica.map(r => `
+      // Actualizar porcentaje mínimo y preset si el usuario no ha personalizado ítems o quiere alinear
+      state.aportePct = fondo.aporteMinPct;
+      state.presupuestoItems = fondo.presetItems.map((it) => ({ ...it }));
+      guardarEstado();
+      aplicarEstadoAUI();
+    }
+
+    // BLOQUE 1 - PASO 1
+    function getFechaCierreActiva() {
+      const fondo = getFondoActivo();
+      return state.fechasCierreCustom[fondo.id] || fondo.fechaCierre;
+    }
+
+    function actualizarFechaCierre(val) {
+      const fondo = getFondoActivo();
+      if (val) {
+        state.fechasCierreCustom[fondo.id] = val;
+        guardarEstado();
+        actualizarCountdown();
+        renderizarJsonNormativo();
+      }
+    }
+
+    function restaurarFechaCierreBase() {
+      const fondo = getFondoActivo();
+      delete state.fechasCierreCustom[fondo.id];
+      guardarEstado();
+      document.getElementById('inputFechaCierre').value = fondo.fechaCierre;
+      actualizarCountdown();
+      renderizarJsonNormativo();
+    }
+
+    function actualizarCountdown() {
+      const fechaStr = getFechaCierreActiva();
+      const target = new Date(fechaStr).getTime();
+      const now = Date.now();
+      const timerEl = document.getElementById('countdownTimer');
+      const badgeEl = document.getElementById('countdownBadge');
+
+      if (Number.isNaN(target)) {
+        timerEl.innerText = 'Fecha no definida';
+        return;
+      }
+
+      const diff = target - now;
+      if (diff <= 0) {
+        timerEl.innerText = `Plazo vencido (${new Date(target).toLocaleDateString('es-CL')}) — Ajusta fecha regional en Paso 1`;
+        badgeEl.className = 'flex items-center gap-2 text-red-900 bg-red-50 px-3 py-1 rounded-lg border border-red-200 text-xs font-medium';
+      } else {
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / 1000 / 60) % 60);
+        timerEl.innerText = `${d} días, ${h} hrs ${m} min`;
+        badgeEl.className = 'flex items-center gap-2 text-amber-900 bg-amber-50 px-3 py-1 rounded-lg border border-amber-200 text-xs font-medium';
+      }
+    }
+
+    function renderizarPaso1() {
+      const fondo = getFondoActivo();
+      document.getElementById('badgeResolucion').innerText = fondo.resolucion;
+      document.getElementById('headerSubsidio').innerText = fondo.subsidioTexto;
+      document.getElementById('headerAporte').innerText = fondo.aporteTexto;
+      document.getElementById('tagFondo').innerText = `SERCOTEC ${fondo.tipo}`;
+      document.getElementById('tituloFondo').innerText = fondo.nombre;
+      document.getElementById('descFondo').innerText = fondo.desc;
+      document.getElementById('boxTopeSubsidio').innerText = formatCLP(fondo.subsidioMax);
+      document.getElementById('inputFechaCierre').value = getFechaCierreActiva();
+
+      actualizarCountdown();
+
+      document.getElementById('listaRubrica').innerHTML = fondo.rubrica.map((r) => `
         <div class="p-3 bg-white rounded-xl border border-slate-200 flex items-start justify-between gap-3 text-xs shadow-sm">
           <div>
-            <div class="font-bold text-slate-900">${r.nombre}</div>
-            <div class="text-slate-500 text-xs mt-0.5">${r.exigencia}</div>
+            <div class="font-bold text-slate-900">${escapeHtml(r.nombre)}</div>
+            <div class="text-slate-500 text-xs mt-0.5">${escapeHtml(r.exigencia)}</div>
           </div>
           <span class="px-2 py-1 rounded bg-orange-50 text-orange-700 font-mono font-bold text-xs shrink-0 border border-orange-200">
             ${r.peso}%
@@ -1048,146 +1590,311 @@
         </div>
       `).join('');
 
-      // Ajustar sliders de presupuesto
-      const rangeGest = document.getElementById('rangeGestion');
-      const rangeInv = document.getElementById('rangeInversion');
-      const rangeAp = document.getElementById('rangeAportePct');
+      document.getElementById('listaRequisitosBases').innerHTML = fondo.requisitosLegales.map((req) => `
+        <li class="flex items-start gap-2">
+          <span class="text-orange-600 font-bold">•</span>
+          <span>${escapeHtml(req)}</span>
+        </li>
+      `).join('');
 
-      rangeGest.max = fondoActivo.maxGestion;
-      rangeGest.value = fondoActivo.maxGestion;
-      rangeInv.max = fondoActivo.maxInversion;
-      rangeInv.value = fondoActivo.maxInversion;
-      rangeAp.min = fondoActivo.aporteMinPct;
-      rangeAp.value = fondoActivo.aporteMinPct;
+      document.getElementById('listaDocsBases').innerHTML = fondo.documentosObligatorios.map((doc) => `
+        <li class="flex items-start gap-2">
+          <span class="text-emerald-600 font-bold">✓</span>
+          <span>${escapeHtml(doc)}</span>
+        </li>
+      `).join('');
 
-      if (key === 'semilla' || key === 'abeja') {
-        document.getElementById('tipoContribuyente').value = 'sin_inicio';
-        document.getElementById('rangeVentasUF').value = 0;
-      } else {
-        document.getElementById('tipoContribuyente').value = 'primera';
-        document.getElementById('rangeVentasUF').value = 1250;
+      renderizarJsonNormativo();
+    }
+
+    function renderizarJsonNormativo() {
+      const fondo = getFondoActivo();
+      const payload = {
+        organismo: 'SERCOTEC Chile',
+        programa: fondo.nombre,
+        resolucion_exenta: fondo.resolucion,
+        fecha_cierre_activa: getFechaCierreActiva(),
+        subsidio_maximo_clp: fondo.subsidioMax,
+        aporte_propio_min_pct: fondo.aporteMinPct,
+        iva_financiable: false,
+        topes_subsidio_clp: {
+          gestion_max: fondo.maxGestion,
+          inversion_max: fondo.maxInversion
+        },
+        rubrica_ponderada: fondo.rubrica.map((r) => ({
+          criterio: r.nombre,
+          peso_pct: r.peso
+        })),
+        documentos_obligatorios_count: fondo.documentosObligatorios.length
+      };
+      document.getElementById('jsonOutput').innerText = JSON.stringify(payload, null, 2);
+    }
+
+    function copiarFichaJson() {
+      const txt = document.getElementById('jsonOutput').innerText;
+      navigator.clipboard.writeText(txt);
+      const btn = document.getElementById('btnCopiarJson');
+      btn.innerText = '¡Copiado!';
+      setTimeout(() => btn.innerText = 'Copiar JSON', 2000);
+    }
+
+    // BLOQUE 1 - PASO 2 (SEMÁFORO SII / TGR / PREVIRED-DT)
+    function actualizarValorUF(val) {
+      const uf = Math.max(1000, Number(val) || 38500);
+      state.valorUF = uf;
+      document.getElementById('ufReferencial').innerText = formatCLP(uf);
+      document.getElementById('inputVentasCLP').value = Math.round(state.elegibilidad.ventasAnualesUF * uf);
+      actualizarEtiquetasVentas();
+      recalcularElegibilidad();
+    }
+
+    function actualizarVentasDesdeUF(val) {
+      const uf = Math.max(0, Number(val) || 0);
+      state.elegibilidad.ventasAnualesUF = uf;
+      document.getElementById('inputVentasUF').value = uf;
+      document.getElementById('rangeVentasUF').value = Math.min(30000, uf);
+      document.getElementById('inputVentasCLP').value = Math.round(uf * state.valorUF);
+      actualizarEtiquetasVentas();
+      recalcularElegibilidad();
+    }
+
+    function actualizarVentasDesdeCLP(val) {
+      const clp = Math.max(0, Number(val) || 0);
+      const uf = Math.round((clp / state.valorUF) * 10) / 10;
+      state.elegibilidad.ventasAnualesUF = uf;
+      document.getElementById('inputVentasUF').value = uf;
+      document.getElementById('rangeVentasUF').value = Math.min(30000, Math.round(uf));
+      actualizarEtiquetasVentas();
+      recalcularElegibilidad();
+    }
+
+    function actualizarEtiquetasVentas() {
+      const uf = state.elegibilidad.ventasAnualesUF;
+      const clp = Math.round(uf * state.valorUF);
+      document.getElementById('labelVentasUF').innerText = `${Number(uf).toLocaleString('es-CL')} UF`;
+      document.getElementById('labelVentasCLP').innerText = `~$${clp.toLocaleString('es-CL')} CLP al año (UF $${state.valorUF.toLocaleString('es-CL')})`;
+    }
+
+    function renderizarCondicionesEspecificasFondo() {
+      const fondo = getFondoActivo();
+      const el = state.elegibilidad;
+      const container = document.getElementById('condicionesEspecificasFondo');
+
+      if (fondo.id === 'crece') {
+        container.innerHTML = `
+          <label class="text-xs font-semibold text-slate-700 block">Condición específica Capital Crece:</label>
+          <label class="flex items-center space-x-2 text-xs text-slate-700 cursor-pointer">
+            <input type="checkbox" ${el.menorUnAnio ? 'checked' : ''} onchange="toggleCondicionElegibilidad('menorUnAnio', this.checked)" class="rounded border-slate-300 text-orange-600">
+            <span>Empresa con menos de 1 año desde inicio (exige mínimo 20 UF en lugar de 200 UF)</span>
+          </label>
+        `;
+      } else if (fondo.id === 'semilla' || fondo.id === 'abeja') {
+        container.innerHTML = `
+          <label class="text-xs font-semibold text-slate-700 block">Condiciones ${fondo.id === 'abeja' ? 'Capital Abeja' : 'Capital Semilla'}:</label>
+          <label class="flex items-center space-x-2 text-xs text-slate-700 cursor-pointer">
+            <input type="checkbox" ${el.mayorEdadResidencia ? 'checked' : ''} onchange="toggleCondicionElegibilidad('mayorEdadResidencia', this.checked)" class="rounded border-slate-300 text-orange-600">
+            <span>Mayor de 18 años con nacionalidad chilena o residencia definitiva</span>
+          </label>
+          <label class="flex items-center space-x-2 text-xs text-slate-700 cursor-pointer">
+            <input type="checkbox" ${el.sinBeneficio3Anios ? 'checked' : ''} onchange="toggleCondicionElegibilidad('sinBeneficio3Anios', this.checked)" class="rounded border-slate-300 text-orange-600">
+            <span>No he sido beneficiario/a de Semilla o Abeja en últimos 3 años</span>
+          </label>
+          ${fondo.id === 'abeja' ? `
+            <label class="flex items-center space-x-2 text-xs text-slate-700 cursor-pointer">
+              <input type="checkbox" ${el.esMujer ? 'checked' : ''} onchange="toggleCondicionElegibilidad('esMujer', this.checked)" class="rounded border-slate-300 text-orange-600">
+              <span>Postulante de sexo femenino (requisito excluyente Capital Abeja)</span>
+            </label>
+          ` : ''}
+        `;
+      } else if (fondo.id === 'almacenes') {
+        container.innerHTML = `
+          <label class="text-xs font-semibold text-slate-700 block">Condiciones Digitaliza tu Almacén:</label>
+          <label class="flex items-center space-x-2 text-xs text-slate-700 cursor-pointer">
+            <input type="checkbox" ${el.antiguedad12Meses ? 'checked' : ''} onchange="toggleCondicionElegibilidad('antiguedad12Meses', this.checked)" class="rounded border-slate-300 text-orange-600">
+            <span>Al menos 12 meses continuos de inicio de actividades en 1ª categoría</span>
+          </label>
+          <label class="flex items-center space-x-2 text-xs text-slate-700 cursor-pointer">
+            <input type="checkbox" ${el.rubroAlmacen ? 'checked' : ''} onchange="toggleCondicionElegibilidad('rubroAlmacen', this.checked)" class="rounded border-slate-300 text-orange-600">
+            <span>Rubro comercio detallista (almacén, panadería, botillería, verdulería, rotisería)</span>
+          </label>
+          <label class="flex items-center space-x-2 text-xs text-slate-700 cursor-pointer">
+            <input type="checkbox" ${el.cursoAlmacenes ? 'checked' : ''} onchange="toggleCondicionElegibilidad('cursoAlmacenes', this.checked)" class="rounded border-slate-300 text-orange-600">
+            <span>Curso virtual gratuito Almacenes de Chile aprobado en SERCOTEC</span>
+          </label>
+        `;
       }
-
-      actualizarVentasUF(document.getElementById('rangeVentasUF').value);
-      recalcularElegibilidad();
-      actualizarPresupuesto();
-      simularParsingGemini();
     }
 
-    // SIMULACIÓN GEMINI FLASH
-    function simularParsingGemini() {
-      const output = document.getElementById('jsonOutput');
-      output.innerText = '// Analizando bases oficiales con visión multimodal Gemini 3.1 Flash...';
-      setTimeout(() => {
-        const payload = {
-          timestamp: new Date().toISOString(),
-          modelo: 'Gemini 3.1 Flash Multimodal PDF',
-          convocatoria: fondoActivo.nombre,
-          resolucion_exenta: fondoActivo.resolucion,
-          subsidio_maximo_clp: fondoActivo.subsidioMax,
-          aporte_propio_min_pct: fondoActivo.aporteMinPct,
-          iva_financiable: false,
-          topes_legales: {
-            gestion_max_clp: fondoActivo.maxGestion,
-            inversion_max_clp: fondoActivo.maxInversion
-          },
-          rubrica_ponderada: fondoActivo.rubrica.map(r => ({
-            criterio: r.nombre,
-            peso: `${r.peso}%`
-          })),
-          hash_normativa: `SERCOTEC-${Math.random().toString(36).substring(2, 8).toUpperCase()}`
-        };
-        output.innerText = JSON.stringify(payload, null, 2);
-      }, 500);
-    }
-
-    // ACTUALIZAR VENTAS EN UF
-    function actualizarVentasUF(val) {
-      document.getElementById('labelVentasUF').innerText = `${Number(val).toLocaleString('es-CL')} UF`;
-      const clp = Number(val) * 38500;
-      document.getElementById('labelVentasCLP').innerText = `~$${clp.toLocaleString('es-CL')} CLP al año`;
+    function toggleCondicionElegibilidad(prop, val) {
+      state.elegibilidad[prop] = val;
       recalcularElegibilidad();
     }
 
-    // RECÁLCULO DE ELEGIBILIDAD
-    function recalcularElegibilidad() {
-      const tipo = document.getElementById('tipoContribuyente').value;
-      const ventas = Number(document.getElementById('rangeVentasUF').value);
-      const deudaSII = document.getElementById('chkDeudaSII').checked;
-      const deudaDT = document.getElementById('chkDeudaDT').checked;
-      const rendicion = document.getElementById('chkRendicion').checked;
+    function renderizarChecklistDocumentos() {
+      const fondo = getFondoActivo();
+      const mapFondo = state.elegibilidad.docsChecked[fondo.id] || {};
+      const total = fondo.documentosObligatorios.length;
+      let listos = 0;
 
+      const html = fondo.documentosObligatorios.map((doc, idx) => {
+        const checked = Boolean(mapFondo[idx]);
+        if (checked) listos++;
+        return `
+          <label class="flex items-start gap-2.5 p-3 rounded-xl border ${checked ? 'bg-emerald-50/70 border-emerald-200 text-emerald-950' : 'bg-white border-amber-200 text-slate-700'} cursor-pointer shadow-sm">
+            <input 
+              type="checkbox" 
+              ${checked ? 'checked' : ''} 
+              onchange="toggleDocumentoObligatorio(${idx}, this.checked)"
+              class="mt-0.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+            />
+            <span class="leading-snug">${escapeHtml(doc)}</span>
+          </label>
+        `;
+      }).join('');
+
+      document.getElementById('checklistDocumentosContainer').innerHTML = html;
+      document.getElementById('docsProgressLabel').innerText = `${listos} / ${total} listos`;
+    }
+
+    function toggleDocumentoObligatorio(idx, checked) {
+      const fondo = getFondoActivo();
+      if (!state.elegibilidad.docsChecked[fondo.id]) {
+        state.elegibilidad.docsChecked[fondo.id] = {};
+      }
+      state.elegibilidad.docsChecked[fondo.id][idx] = checked;
+      guardarEstado();
+      renderizarChecklistDocumentos();
+      recalcularElegibilidad(false);
+    }
+
+    function evaluarAdmisibilidadObjeto() {
+      const fondo = getFondoActivo();
+      const el = state.elegibilidad;
       const cumple = [];
       const falta = [];
 
-      if (fondoActivo.id === 'crece') {
-        if (tipo === 'primera') cumple.push({ tit: 'Inicio en 1ª Categoría', det: 'Habilitado con giro comercial y facturación activa.' });
-        else falta.push({ tit: 'Exige Inicio en 1ª Categoría', det: 'Capital Crece requiere empresa constituida y ventas formales.' });
+      if (fondo.id === 'crece') {
+        if (el.tipoContribuyente === 'primera') {
+          cumple.push({ tit: 'Inicio en 1ª Categoría (SII)', det: 'Habilitado para empresas o personas naturales con giro comercial.' });
+        } else {
+          falta.push({ tit: 'Exige Inicio en 1ª Categoría', det: 'Capital Crece requiere giro en 1ª categoría con facturación formal. Para ideas sin inicio usa Semilla o Abeja.' });
+        }
 
-        if (ventas >= 200 && ventas <= 25000) cumple.push({ tit: `Ventas en Rango (${ventas} UF)`, det: 'Cumple el tramo oficial de micro/pequeña empresa (200 - 25.000 UF).' });
-        else if (ventas < 200) falta.push({ tit: `Ventas insuficientes (${ventas} UF < 200 UF)`, det: 'Las bases exigen mínimo 200 UF anuales (o 20 UF si tiene menos de un año).' });
-        else falta.push({ tit: 'Supera 25.000 UF', det: 'Sobrepasa el tamaño pyme permitido para SERCOTEC Crece.' });
-      } else if (fondoActivo.id === 'semilla' || fondoActivo.id === 'abeja') {
-        if (tipo === 'sin_inicio' || tipo === 'segunda') cumple.push({ tit: 'Sin Inicio en 1ª Categoría', det: 'Cumple condición de emprendedor inicial / nueva idea de negocio.' });
-        else falta.push({ tit: 'Empresa ya tiene inicio en 1ª categoría', det: 'Si ya tienes ventas comerciales no puedes postular a Semilla/Abeja. Postula a Crece.' });
-      } else if (fondoActivo.id === 'almacenes') {
-        if (tipo === 'primera') cumple.push({ tit: 'Almacén formalizado en 1ª Categoría', det: 'Cumple inicio tributario.' });
-        else falta.push({ tit: 'Exige inicio de 1ª categoría para comercio', det: 'El almacén debe estar formalizado ante SII.' });
+        const minUF = el.menorUnAnio ? fondo.ventasMinUFPrimerAnio : fondo.ventasMinUF;
+        if (el.ventasAnualesUF >= minUF && el.ventasAnualesUF <= fondo.ventasMaxUF) {
+          cumple.push({ tit: `Ventas en Rango (${el.ventasAnualesUF} UF)`, det: `Cumple tramo oficial (${minUF} UF a ${fondo.ventasMaxUF.toLocaleString('es-CL')} UF).` });
+        } else if (el.ventasAnualesUF < minUF) {
+          falta.push({ tit: `Ventas insuficientes (${el.ventasAnualesUF} UF < ${minUF} UF)`, det: `Las bases de Crece exigen mínimo ${minUF} UF en los últimos 12 meses según F29.` });
+        } else {
+          falta.push({ tit: `Ventas exceden límite (${el.ventasAnualesUF} UF > 25.000 UF)`, det: 'Supera el tamaño de micro/pequeña empresa para SERCOTEC.' });
+        }
+      } else if (fondo.id === 'semilla' || fondo.id === 'abeja') {
+        if (el.tipoContribuyente === 'sin_inicio' || el.tipoContribuyente === 'segunda') {
+          cumple.push({ tit: 'Sin Inicio en 1ª Categoría (SII)', det: 'Cumple perfil de emprendimiento inicial (o solo 2ª categoría honorarios).' });
+        } else {
+          falta.push({ tit: 'Ya tiene Inicio en 1ª Categoría', det: 'Empresas ya formalizadas en 1ª categoría deben postular a Capital Crece o Digitaliza tu Almacén.' });
+        }
+        if (el.mayorEdadResidencia) cumple.push({ tit: 'Mayor de 18 años y residencia definitiva', det: 'Cumple requisito de postulante.' });
+        else falta.push({ tit: 'Requisito de edad o residencia', det: 'Exige ser mayor de 18 años con nacionalidad chilena o residencia definitiva.' });
 
-        if (ventas <= 5000) cumple.push({ tit: `Ventas inferiores a 5.000 UF (${ventas} UF)`, det: 'Cumple con el tamaño de almacén de barrio.' });
-        else falta.push({ tit: 'Supera 5.000 UF', det: 'Excede el límite establecido para almacenes de barrio.' });
+        if (el.sinBeneficio3Anios) cumple.push({ tit: 'Sin adjudicación previa en últimos 3 años', det: 'Habilitado para recibir Capital Semilla/Abeja.' });
+        else falta.push({ tit: 'Beneficiario previo en últimos 3 años', det: 'Las bases restringen volver a ganar Semilla/Abeja antes de 3 años.' });
+
+        if (fondo.id === 'abeja') {
+          if (el.esMujer) cumple.push({ tit: 'Liderazgo femenino acreditado', det: 'Cumple requisito de programa exclusivo para mujeres.' });
+          else falta.push({ tit: 'Programa exclusivo para mujeres', det: 'Capital Abeja exige postulante mujer; en otro caso selecciona Capital Semilla.' });
+        }
+      } else if (fondo.id === 'almacenes') {
+        if (el.tipoContribuyente === 'primera') cumple.push({ tit: 'Almacén formalizado en 1ª Categoría', det: 'Cumple inicio tributario.' });
+        else falta.push({ tit: 'Exige inicio en 1ª categoría', det: 'El almacén debe estar formalizado ante SII.' });
+
+        if (el.ventasAnualesUF <= fondo.ventasMaxUF) cumple.push({ tit: `Ventas dentro de tope (${el.ventasAnualesUF} UF ≤ 5.000 UF)`, det: 'Cumple tamaño máximo de almacén.' });
+        else falta.push({ tit: `Supera 5.000 UF (${el.ventasAnualesUF} UF)`, det: 'Excede el límite permitido para Digitaliza tu Almacén.' });
+
+        if (el.antiguedad12Meses) cumple.push({ tit: 'Antigüedad ≥ 12 meses continuos', det: 'Cumple permanencia mínima en el giro.' });
+        else falta.push({ tit: 'Antigüedad menor a 12 meses', det: 'Las bases exigen mínimo 12 meses continuos de actividad.' });
+
+        if (el.rubroAlmacen) cumple.push({ tit: 'Rubro comercio detallista de barrio', det: 'Giro compatible con bases de almacenes.' });
+        else falta.push({ tit: 'Rubro fuera del programa', det: 'Solo aplica a almacenes, minimarkets, panaderías, verdulerías, rotiserías o botillerías.' });
+
+        if (el.cursoAlmacenes) cumple.push({ tit: 'Curso Almacenes de Chile aprobado', det: 'Requisito obligatorio de capacitación previo.' });
+        else falta.push({ tit: 'Falta curso virtual Almacenes de Chile', det: 'Debes completar gratis el curso online en capacitacion.sercotec.cl antes de enviar.' });
       }
 
-      if (!deudaSII) cumple.push({ tit: 'Sin deudas tributarias en TGR/SII', det: 'Situación tributaria al día.' });
-      else falta.push({ tit: 'Deuda tributaria morosa con Tesorería', det: 'Causal de descalificación en admisibilidad. Requiere convenio de pago.' });
+      if (!el.deudaSII) cumple.push({ tit: 'Sin deudas tributarias en TGR / SII', det: 'Certificado TGR al día.' });
+      else falta.push({ tit: 'Deuda tributaria morosa (TGR / SII)', det: 'Causal de rechazo en admisibilidad. Salda la deuda o firma convenio de pago TGR antes del cierre.' });
 
-      if (!deudaDT) cumple.push({ tit: 'Sin deudas laborales (F30-1 DT / Previred)', det: 'Boletín del trabajo limpio.' });
-      else falta.push({ tit: 'Deuda laboral o previsional activa', det: 'Causal inmediata de rechazo administrativo.' });
+      if (!el.deudaDT) cumple.push({ tit: 'Sin deudas laborales / Previred (F30-1 DT)', det: 'Cotizaciones y boletín laboral limpios.' });
+      else falta.push({ tit: 'Deuda laboral o previsional activa', det: 'Causal inmediata de descalificación. Regulariza en Previred y DT.' });
 
-      if (!rendicion) cumple.push({ tit: 'Sin rendiciones pendientes con SERCOTEC', det: 'Historial libre de convenios pendientes.' });
-      else falta.push({ tit: 'Rendición de cuentas estatal pendiente', det: 'Bloqueante para adjudicarse nuevos fondos.' });
+      if (!el.rendicionPendiente) cumple.push({ tit: 'Sin rendiciones pendientes SERCOTEC / CORFO', det: 'Historial libre de convenios abiertos.' });
+      else falta.push({ tit: 'Rendición de cuentas estatal pendiente', det: 'Bloqueante administrativo hasta cerrar rendiciones previas.' });
 
-      // Renderizar Semáforo
-      document.getElementById('countCumple').innerText = cumple.length;
-      document.getElementById('countFalta').innerText = falta.length;
+      const docsMap = el.docsChecked[fondo.id] || {};
+      const docsPendientes = fondo.documentosObligatorios.filter((_, idx) => !docsMap[idx]);
 
-      document.getElementById('boxCumple').innerHTML = cumple.map(c => `
+      return {
+        cumple,
+        falta,
+        docsPendientes,
+        esAdmisible: falta.length === 0
+      };
+    }
+
+    function recalcularElegibilidad(save = true) {
+      state.elegibilidad.tipoContribuyente = document.getElementById('tipoContribuyente').value;
+      state.elegibilidad.deudaSII = document.getElementById('chkDeudaSII').checked;
+      state.elegibilidad.deudaDT = document.getElementById('chkDeudaDT').checked;
+      state.elegibilidad.rendicionPendiente = document.getElementById('chkRendicion').checked;
+
+      actualizarEtiquetasVentas();
+      if (save) guardarEstado();
+
+      const res = evaluarAdmisibilidadObjeto();
+      document.getElementById('countCumple').innerText = res.cumple.length;
+      document.getElementById('countFalta').innerText = res.falta.length;
+
+      document.getElementById('boxCumple').innerHTML = res.cumple.map((c) => `
         <div class="p-3 bg-white border border-emerald-200 rounded-xl shadow-sm">
-          <div class="font-bold text-emerald-800">${c.tit}</div>
-          <div class="text-slate-500 text-xs mt-0.5">${c.det}</div>
+          <div class="font-bold text-emerald-800">${escapeHtml(c.tit)}</div>
+          <div class="text-slate-500 text-xs mt-0.5">${escapeHtml(c.det)}</div>
         </div>
       `).join('');
 
-      if (falta.length === 0) {
+      if (res.falta.length === 0) {
         document.getElementById('boxFalta').innerHTML = `
           <div class="p-6 text-center text-xs text-slate-500 space-y-2">
             <svg class="w-8 h-8 text-emerald-600 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
             <div class="font-bold text-emerald-800 text-sm">¡Sin Bloqueos Administrativos!</div>
-            <p class="text-xs text-slate-500">Tu perfil cumple con las exigencias legales de las bases de ${fondoActivo.nombre}.</p>
+            <p class="text-xs text-slate-500">
+              ${res.docsPendientes.length === 0
+                ? 'Cumples los filtros legales y tienes todos los documentos marcados.'
+                : `Cumples los filtros legales; te falta reunir ${res.docsPendientes.length} documento(s) del checklist abajo.`}
+            </p>
           </div>
         `;
         document.getElementById('statusElegibilidad').className = 'px-4 py-2 rounded-xl border text-xs font-extrabold flex items-center gap-2 bg-emerald-50 text-emerald-800 border-emerald-200 shadow-sm';
         document.getElementById('statusElegibilidad').innerHTML = `
           <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-          ADMISIBLE PARA POSTULAR
+          ADMISIBLE PARA POSTULAR (${res.docsPendientes.length} doc. pendiente)
         `;
       } else {
-        document.getElementById('boxFalta').innerHTML = falta.map(f => `
+        document.getElementById('boxFalta').innerHTML = res.falta.map((f) => `
           <div class="p-3 bg-white border border-red-200 rounded-xl shadow-sm">
-            <div class="font-bold text-red-800">${f.tit}</div>
-            <div class="text-red-600 font-mono text-[10px] font-bold">RECHAZO PROBABLE</div>
-            <div class="text-slate-600 text-xs mt-1"><strong>Solución:</strong> ${f.det}</div>
+            <div class="font-bold text-red-800">${escapeHtml(f.tit)}</div>
+            <div class="text-red-600 font-mono text-[10px] font-bold">BLOQUEO DE ADMISIBILIDAD</div>
+            <div class="text-slate-600 text-xs mt-1"><strong>Solución:</strong> ${escapeHtml(f.det)}</div>
           </div>
         `).join('');
         document.getElementById('statusElegibilidad').className = 'px-4 py-2 rounded-xl border text-xs font-extrabold flex items-center gap-2 bg-red-50 text-red-800 border-red-200 shadow-sm';
         document.getElementById('statusElegibilidad').innerHTML = `
           <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-          OBSERVACIONES DETECTADAS
+          OBSERVACIONES BLOQUEANTES (${res.falta.length})
         `;
       }
     }
 
-    // TEST DE SELECCIÓN
+    // PASO 3: TEST DE SELECCIÓN
     function renderizarPreguntasTest() {
       const container = document.getElementById('testPreguntasContainer');
       container.innerHTML = TEST_PREGUNTAS.map((p, idx) => `
@@ -1196,12 +1903,12 @@
             <span class="w-5 h-5 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center font-mono text-xs shrink-0 font-bold border border-orange-200">
               ${idx + 1}
             </span>
-            ${p.texto}
+            ${escapeHtml(p.texto)}
           </h3>
 
           <div class="space-y-2 pt-1">
             ${p.opciones.map((opc, opcIdx) => {
-              const isSelected = respuestasTest[p.id] === opcIdx;
+              const isSelected = state.respuestasTest[p.id] === opcIdx;
               return `
                 <div 
                   onclick="seleccionarOpcionTest('${p.id}', ${opcIdx})"
@@ -1211,7 +1918,7 @@
                     <div class="w-4 h-4 rounded-full border mt-0.5 flex items-center justify-center shrink-0 ${isSelected ? 'border-orange-600 bg-orange-600 text-white' : 'border-slate-400'}">
                       ${isSelected ? '<svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>' : ''}
                     </div>
-                    <span>${opc.txt}</span>
+                    <span>${escapeHtml(opc.txt)}</span>
                   </div>
                   <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600 shrink-0 border border-slate-200">
                     +${opc.pts} pts
@@ -1225,7 +1932,7 @@
             <svg class="w-4 h-4 text-orange-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <div>
               <strong class="text-orange-800">Criterio SERCOTEC: </strong>
-              ${p.opciones[respuestasTest[p.id]].retro}
+              ${escapeHtml(p.opciones[state.respuestasTest[p.id] ?? 0].retro)}
             </div>
           </div>
         </div>
@@ -1235,166 +1942,632 @@
     }
 
     function seleccionarOpcionTest(qId, opcIdx) {
-      respuestasTest[qId] = opcIdx;
+      state.respuestasTest[qId] = opcIdx;
+      guardarEstado();
       renderizarPreguntasTest();
     }
 
     function calcularPuntajeTest() {
       let puntos = 0;
-      TEST_PREGUNTAS.forEach(p => {
-        const idx = respuestasTest[p.id] ?? 0;
+      TEST_PREGUNTAS.forEach((p) => {
+        const idx = state.respuestasTest[p.id] ?? 0;
         puntos += p.opciones[idx].pts;
       });
       const finalScore = Math.min(100, Math.round((puntos / (TEST_PREGUNTAS.length * 50)) * 100));
       document.getElementById('testPuntajeDisplay').innerHTML = `${finalScore} <span class="text-xs text-slate-500">/ 100 pts</span>`;
-      
+
       const msg = document.getElementById('testFeedbackMsg');
       if (finalScore >= 80) {
         msg.className = 'text-xs text-emerald-700 font-semibold flex items-center gap-1';
         msg.innerHTML = '<svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Puntaje óptimo para superar el filtro de la plataforma.';
       } else {
         msg.className = 'text-xs text-amber-800 font-semibold flex items-center gap-1';
-        msg.innerHTML = '<svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg> Te sugerimos elegir las respuestas con mayor rigor técnico.';
+        msg.innerHTML = '<svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg> Te sugerimos revisar las alternativas con mayor respaldo cuantitativo.';
       }
+      return finalScore;
     }
 
-    // COPILOT CANVAS
-    const CAMPOS_CANVAS = [
-      { key: 'problema', label: '1. Problema u Oportunidad de Mercado', rows: 3 },
-      { key: 'propuestaValor', label: '2. Propuesta de Valor y Atributos Únicos', rows: 3 },
-      { key: 'clientes', label: '3. Clientes y Segmentación (B2C / B2B)', rows: 3 },
-      { key: 'canales', label: '4. Canales de Distribución y Omnicanalidad', rows: 3 },
-      { key: 'modeloIngresos', label: '5. Modelo de Ingresos y Punto de Equilibrio', rows: 3 },
-      { key: 'planInversion', label: '6. Justificación del Plan de Compras', rows: 3 },
-      { key: 'equipo', label: '7. Capacidad y Dedicación del Equipo', rows: 3 }
-    ];
+    // BLOQUE 2 - PASO 4 (COPILOT CANVAS REAL + AUDITORÍA LOCAL + GEMINI OPCIONAL)
+    function actualizarPerfilNegocio() {
+      state.perfilNegocio = {
+        nombre: document.getElementById('perfilNombre').value,
+        rubro: document.getElementById('perfilRubro').value,
+        ubicacion: document.getElementById('perfilUbicacion').value,
+        cliente: document.getElementById('perfilCliente').value
+      };
+      guardarEstado();
+    }
+
+    function limpiarProyectoCanvas() {
+      state.perfilNegocio = { nombre: '', rubro: '', ubicacion: '', cliente: '' };
+      CAMPOS_CANVAS.forEach((c) => { state.borrador[c.key] = ''; });
+      state.geminiResultados = {};
+      guardarEstado();
+      aplicarEstadoAUI();
+      irAPaso(4);
+    }
+
+    function cargarDemoCanvas() {
+      state.perfilNegocio = { ...DEMO_PERFIL };
+      state.borrador = { ...DEMO_BORRADOR };
+      state.geminiResultados = {};
+      guardarEstado();
+      aplicarEstadoAUI();
+      irAPaso(4);
+    }
+
+    function auditarSeccionLocal(campo) {
+      const texto = (state.borrador[campo.key] || '').trim();
+      const lower = texto.toLowerCase();
+      const len = texto.length;
+      const palabras = texto ? texto.split(/\s+/).length : 0;
+
+      if (!texto) {
+        return {
+          score: 1.0,
+          fortalezas: [],
+          alertas: ['Bloque vacío. Debes redactar este campo antes de postular.'],
+          acciones: [campo.criterio],
+          len,
+          palabras
+        };
+      }
+
+      let score = 3.2;
+      const fortalezas = [];
+      const alertas = [];
+      const acciones = [];
+
+      if (len >= campo.minChars) {
+        score += 1.0;
+        fortalezas.push(`Extensión adecuada (${len} caracteres, ${palabras} palabras).`);
+      } else {
+        alertas.push(`Texto breve (${len} caracteres; recomendado ≥ ${campo.minChars} para respaldar el criterio).`);
+        acciones.push(campo.criterio);
+      }
+
+      // Detección de métricas cuantitativas
+      const tieneNumeros = /\d+/.test(texto);
+      const tienePorcentajeOMoneda = /(%|\$|clp|uf|hrs|horas|días|minutos|mes|año)/i.test(texto);
+      if (tieneNumeros && tienePorcentajeOMoneda) {
+        score += 1.3;
+        fortalezas.push('Incluye métricas cuantitativas (cifras, porcentajes, plazos o montos).');
+      } else if (tieneNumeros) {
+        score += 0.6;
+        alertas.push('Tiene números pero faltan unidades claras ($, %, UF, horas, minutos o meses).');
+      } else {
+        alertas.push('Sin cifras cuantitativas: los evaluadores SERCOTEC penalizan afirmaciones sin datos.');
+        acciones.push('Agrega al menos 2 datos numéricos verificables (ej. %, montos en CLP/UF, cantidad de clientes o plazos).');
+      }
+
+      // Detección de frases vagas ("humo comercial")
+      const vagasEncontradas = FRASES_VAGAS.filter((f) => lower.includes(f));
+      if (vagasEncontradas.length > 0) {
+        score -= Math.min(1.5, vagasEncontradas.length * 0.6);
+        alertas.push(`Lenguaje genérico detectado ("${vagasEncontradas.join('", "')}").`);
+        acciones.push('Reemplaza generalidades por evidencia concreta o segmentos medibles.');
+      } else {
+        score += 0.5;
+      }
+
+      // Cobertura de palabras clave del criterio
+      const hits = campo.keywords.filter((k) => lower.includes(k));
+      if (hits.length >= 2) {
+        score += 0.7;
+        fortalezas.push(`Cubre conceptos clave esperados por la rúbrica (${hits.slice(0, 3).join(', ')}).`);
+      } else {
+        acciones.push(campo.criterio);
+      }
+
+      // Validación cruzada especial en Plan de Inversión (Bloque 6) contra Paso 5
+      if (campo.key === 'planInversion') {
+        const pres = calcularPresupuesto();
+        if (!lower.includes('iva')) {
+          score -= 0.5;
+          alertas.push('No menciona cómo financiará la Pyme el IVA 19% (no cubierto por SERCOTEC).');
+          acciones.push(`Declara explícitamente la reserva de IVA (${formatCLP(pres.ivaTotal19)}) o usa "Sincronizar con Bloque 6" en Paso 5.`);
+        }
+        if (!lower.includes('aporte')) {
+          score -= 0.4;
+          alertas.push('Falta declarar el aporte empresarial en efectivo exigido por las bases.');
+        }
+      }
+
+      score = Math.max(1.0, Math.min(7.0, Math.round(score * 10) / 10));
+      return { score, fortalezas, alertas, acciones, len, palabras };
+    }
+
+    function construirPromptSeccion(campo) {
+      const fondo = getFondoActivo();
+      const pres = calcularPresupuesto();
+      const perfil = state.perfilNegocio;
+      const textoActual = (state.borrador[campo.key] || '').trim() || '(Vacío - redactar desde cero con el perfil del negocio)';
+
+      return `Actúa como evaluador sénior de SERCOTEC Chile para la convocatoria "${fondo.nombre}" (${fondo.resolucion}).
+Contexto del negocio:
+- Nombre/Proyecto: ${perfil.nombre || 'Por definir'}
+- Rubro: ${perfil.rubro || 'Por definir'}
+- Ubicación: ${perfil.ubicacion || 'Chile'}
+- Cliente principal: ${perfil.cliente || 'Por definir'}
+- Presupuesto calculado: Subsidio ${formatCLP(pres.subsidioSolicitado)} (Gestión ${formatCLP(pres.subsidioGestion)} / Inversión ${formatCLP(pres.subsidioInversion)}), Aporte Pyme ${formatCLP(pres.aporteEmpresarialTotal)}, IVA 19% afecto ${formatCLP(pres.ivaTotal19)}.
+
+Sección a auditar y mejorar: "${campo.label}"
+Exigencia de rúbrica: ${campo.criterio}
+Borrador actual del postulante:
+"""
+${textoActual}
+"""
+
+Devuelve exclusivamente un JSON válido con esta estructura exacta:
+{
+  "nota_estimada": 5.2,
+  "critica": "Diagnóstico breve y directo de debilidades según rúbrica SERCOTEC",
+  "reescritura": "Versión mejorada lista para pegar en el formulario SERCOTEC, sin humo comercial, máximo 650 caracteres, adaptada exactamente al negocio indicado",
+  "cambios_clave": ["cambio 1", "cambio 2", "cambio 3"]
+}`;
+    }
+
+    function construirPromptCompleto() {
+      const fondo = getFondoActivo();
+      const pres = calcularPresupuesto();
+      const perfil = state.perfilNegocio;
+      const seccionesTxt = CAMPOS_CANVAS.map((c) => `[${c.label}]\n${(state.borrador[c.key] || '').trim() || '(Sin redactar)'}`).join('\n\n');
+
+      return `Eres evaluador oficial de SERCOTEC Chile (${fondo.nombre} - ${fondo.resolucion}).
+Perfil del proyecto:
+- Nombre: ${perfil.nombre || 'Sin nombre'}
+- Rubro: ${perfil.rubro || 'Sin rubro'}
+- Ubicación: ${perfil.ubicacion || 'Sin ubicación'}
+- Cliente: ${perfil.cliente || 'Sin definir'}
+- Presupuesto Paso 5: Subsidio ${formatCLP(pres.subsidioSolicitado)}, Aporte Pyme ${formatCLP(pres.aporteEmpresarialTotal)}, IVA 19% afecto ${formatCLP(pres.ivaTotal19)}, Caja mínima ${formatCLP(pres.cajaReservaMinima)}.
+
+Audita y reescribe los 7 bloques Canvas eliminando frases vagas y agregando estructura cuantitativa acorde a este negocio real:
+
+${seccionesTxt}`;
+    }
 
     function renderizarCamposCanvas() {
       const editor = document.getElementById('canvasEditorFields');
-      editor.innerHTML = CAMPOS_CANVAS.map(c => `
-        <div class="space-y-1">
-          <div class="flex justify-between items-center text-xs font-semibold text-slate-800">
-            <span>${c.label}</span>
-          </div>
-          <textarea 
-            id="inputCanvas_${c.key}" 
-            rows="${c.rows}" 
-            oninput="borrador['${c.key}'] = this.value"
-            class="w-full bg-white border border-slate-300 hover:border-slate-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl p-3 text-xs text-slate-800 outline-none leading-relaxed font-sans shadow-sm"
-          >${borrador[c.key] || ''}</textarea>
-        </div>
-      `).join('');
-
-      const cards = document.getElementById('canvasFeedbackCards');
-      cards.innerHTML = CAMPOS_CANVAS.map(c => {
-        const item = OPTIMIZACIONES[c.key];
+      editor.innerHTML = CAMPOS_CANVAS.map((c) => {
+        const val = state.borrador[c.key] || '';
+        const audit = auditarSeccionLocal(c);
         return `
-          <div class="p-4 bg-white rounded-2xl border border-slate-200 space-y-3 shadow-sm">
-            <div class="flex justify-between items-center">
-              <span class="text-xs font-bold text-slate-900">${c.label}</span>
-              <span class="text-xs font-black text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 font-mono">
-                ${item.score}
+          <div class="space-y-1">
+            <div class="flex justify-between items-center text-xs font-semibold text-slate-800">
+              <span>${escapeHtml(c.label)}</span>
+              <span id="metaCanvas_${c.key}" class="text-[11px] font-mono text-slate-500">
+                ${audit.len} car. • Nota local: <strong class="text-orange-700">${audit.score.toFixed(1)}</strong>
               </span>
             </div>
-
-            <div class="p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-900 space-y-1">
-              <strong class="text-red-700 flex items-center gap-1">
-                <svg class="w-3.5 h-3.5 inline shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-                Observación de Evaluador SERCOTEC:
-              </strong>
-              <p class="leading-relaxed text-red-800">${item.critica}</p>
-            </div>
-
-            <div class="p-3.5 bg-orange-50 border border-orange-200 rounded-xl text-xs space-y-2">
-              <div class="flex items-center justify-between text-orange-900 font-semibold text-xs">
-                <span>Redacción Sugerida con Métricas Cuantitativas:</span>
-                <button 
-                  onclick="copiarTexto('${c.key}')" 
-                  class="text-xs bg-white hover:bg-orange-100 text-orange-800 px-2 py-1 rounded-lg transition border border-orange-300 font-medium shadow-sm cursor-pointer"
-                >
-                  Copiar Bloque
-                </button>
-              </div>
-              <p id="sug_${c.key}" class="text-slate-800 text-xs leading-relaxed font-sans">${item.suges}</p>
-              <div class="pt-2 border-t border-orange-200 flex flex-wrap gap-1">
-                ${item.cambios.map(tag => `
-                  <span class="text-[9px] bg-white text-orange-800 px-2 py-0.5 rounded-md border border-orange-200 font-semibold">+ ${tag}</span>
-                `).join('')}
-              </div>
-            </div>
-
-            <button 
-              onclick="reemplazarEnBorrador('${c.key}')" 
-              class="w-full text-center py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold rounded-xl transition border border-slate-300 shadow-sm cursor-pointer"
-            >
-              Reemplazar en mi borrador de la izquierda
-            </button>
+            <textarea 
+              id="inputCanvas_${c.key}" 
+              rows="3" 
+              placeholder="Escribe aquí la información real de tu negocio para ${escapeHtml(c.label)}..."
+              oninput="onEditarBorrador('${c.key}', this.value)"
+              class="w-full bg-white border border-slate-300 hover:border-slate-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl p-3 text-xs text-slate-800 outline-none leading-relaxed font-sans shadow-sm"
+            >${escapeHtml(val)}</textarea>
           </div>
         `;
       }).join('');
     }
 
-    function reemplazarEnBorrador(key) {
-      borrador[key] = OPTIMIZACIONES[key].suges;
-      const textarea = document.getElementById(`inputCanvas_${key}`);
-      if (textarea) textarea.value = OPTIMIZACIONES[key].suges;
+    function onEditarBorrador(key, val) {
+      state.borrador[key] = val;
+      guardarEstado();
+
+      const campo = CAMPOS_CANVAS.find((c) => c.key === key);
+      if (campo) {
+        const audit = auditarSeccionLocal(campo);
+        const metaEl = document.getElementById(`metaCanvas_${key}`);
+        if (metaEl) {
+          metaEl.innerHTML = `${audit.len} car. • Nota local: <strong class="text-orange-700">${audit.score.toFixed(1)}</strong>`;
+        }
+      }
+      renderizarAuditoriasCanvas();
     }
 
-    function cargarDemoCanvas() {
-      CAMPOS_CANVAS.forEach(c => {
-        reemplazarEnBorrador(c.key);
+    function renderizarAuditoriasCanvas() {
+      let sumaScores = 0;
+      const cardsHtml = CAMPOS_CANVAS.map((c) => {
+        const audit = auditarSeccionLocal(c);
+        sumaScores += audit.score;
+        const gem = state.geminiResultados[c.key];
+        const scoreColor = audit.score >= 5.5 ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : (audit.score >= 4.0 ? 'bg-amber-100 text-amber-800 border-amber-200' : 'bg-red-100 text-red-800 border-red-200');
+
+        return `
+          <div class="p-4 bg-white rounded-2xl border border-slate-200 space-y-3 shadow-sm">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <span class="text-xs font-bold text-slate-900">${escapeHtml(c.label)}</span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-black px-2 py-0.5 rounded border font-mono ${scoreColor}">
+                  Local: ${audit.score.toFixed(1)} / 7.0
+                </span>
+                ${gem ? `<span class="text-xs font-black px-2 py-0.5 rounded border font-mono bg-emerald-50 text-emerald-800 border-emerald-200">Gemini: ${escapeHtml(gem.nota_estimada || '6.5')}</span>` : ''}
+              </div>
+            </div>
+
+            ${audit.fortalezas.length ? `
+              <div class="p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900 space-y-1">
+                ${audit.fortalezas.map((f) => `<div>✓ ${escapeHtml(f)}</div>`).join('')}
+              </div>
+            ` : ''}
+
+            ${audit.alertas.length ? `
+              <div class="p-2.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-900 space-y-1">
+                <strong class="text-red-700 block">Observaciones sobre tu texto:</strong>
+                ${audit.alertas.map((a) => `<div>• ${escapeHtml(a)}</div>`).join('')}
+              </div>
+            ` : ''}
+
+            ${audit.acciones.length ? `
+              <div class="p-2.5 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 space-y-1">
+                <strong class="text-amber-950 block">Cómo mejorar según rúbrica:</strong>
+                ${audit.acciones.map((ac) => `<div>→ ${escapeHtml(ac)}</div>`).join('')}
+              </div>
+            ` : ''}
+
+            ${gem ? `
+              <div class="p-3.5 bg-orange-50 border border-orange-200 rounded-xl text-xs space-y-2">
+                <div class="flex items-center justify-between text-orange-900 font-semibold">
+                  <span>Propuesta Gemini para tu negocio:</span>
+                  <button onclick="copiarTextoSugerencia('${c.key}')" class="bg-white hover:bg-orange-100 text-orange-800 px-2 py-1 rounded-lg border border-orange-300 text-xs cursor-pointer">Copiar</button>
+                </div>
+                <p class="text-slate-700"><strong>Crítica:</strong> ${escapeHtml(gem.critica)}</p>
+                <p class="text-slate-900 leading-relaxed bg-white p-2.5 rounded-lg border border-orange-200">${escapeHtml(gem.reescritura)}</p>
+                <button onclick="aplicarSugerenciaGemini('${c.key}')" class="w-full py-1.5 bg-orange-600 hover:bg-orange-500 text-white font-bold rounded-xl text-xs cursor-pointer">
+                  Reemplazar en mi borrador de la izquierda
+                </button>
+              </div>
+            ` : ''}
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button 
+                onclick="copiarPromptSeccion('${c.key}')" 
+                id="btnPrompt_${c.key}"
+                class="flex-1 py-1.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold rounded-xl border border-slate-300 cursor-pointer"
+              >
+                Copiar Prompt para IA
+              </button>
+              <button 
+                onclick="auditarSeccionConGemini('${c.key}')" 
+                id="btnGem_${c.key}"
+                class="flex-1 py-1.5 px-3 bg-white hover:bg-orange-50 text-orange-700 text-xs font-bold rounded-xl border border-orange-300 cursor-pointer"
+              >
+                Auditar con Gemini
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('canvasFeedbackCards').innerHTML = cardsHtml;
+      const promedio = (sumaScores / CAMPOS_CANVAS.length).toFixed(1);
+      document.getElementById('canvasGlobalScore').innerText = `${promedio} / 7.0`;
+    }
+
+    function copiarPromptSeccion(key) {
+      const campo = CAMPOS_CANVAS.find((c) => c.key === key);
+      if (!campo) return;
+      navigator.clipboard.writeText(construirPromptSeccion(campo));
+      const btn = document.getElementById(`btnPrompt_${key}`);
+      if (btn) {
+        btn.innerText = '¡Prompt copiado!';
+        setTimeout(() => { btn.innerText = 'Copiar Prompt para IA'; }, 2000);
+      }
+    }
+
+    function copiarPromptCompleto() {
+      navigator.clipboard.writeText(construirPromptCompleto());
+      const btn = document.getElementById('btnCopiarPromptFull');
+      btn.innerText = '¡Prompt Completo Copiado!';
+      setTimeout(() => { btn.innerText = 'Copiar Prompt Completo'; }, 2000);
+    }
+
+    function copiarTextoSugerencia(key) {
+      const gem = state.geminiResultados[key];
+      if (!gem || !gem.reescritura) return;
+      navigator.clipboard.writeText(gem.reescritura);
+    }
+
+    function aplicarSugerenciaGemini(key) {
+      const gem = state.geminiResultados[key];
+      if (!gem || !gem.reescritura) return;
+      state.borrador[key] = gem.reescritura;
+      guardarEstado();
+      renderizarCamposCanvas();
+      renderizarAuditoriasCanvas();
+    }
+
+    async function llamarGeminiAPI(prompt) {
+      const userKey = (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+      const isHttp = window.location.protocol.startsWith('http');
+
+      if (isHttp) {
+        const headers = { 'Content-Type': 'application/json' };
+        if (userKey) headers['x-gemini-api-key'] = userKey;
+        const resp = await fetch('/api/gemini', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ prompt })
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) {
+          throw new Error(data.error || 'No se pudo consultar /api/gemini');
+        }
+        return JSON.parse(data.text);
+      }
+
+      if (!userKey) {
+        throw new Error('No hay clave Gemini en este navegador. Ingresa tu API key arriba o usa "Copiar Prompt para IA".');
+      }
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(userKey)}`;
+      const resp = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.4, responseMimeType: 'application/json' }
+        })
       });
+      const data = await resp.json();
+      if (!resp.ok) {
+        throw new Error(data?.error?.message || `Error Gemini (${resp.status})`);
+      }
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+      return JSON.parse(rawText);
     }
 
-    function copiarTexto(key) {
-      const text = OPTIMIZACIONES[key].suges;
-      navigator.clipboard.writeText(text);
-      alert(`¡Bloque "${key}" copiado al portapapeles!`);
+    async function auditarSeccionConGemini(key) {
+      const campo = CAMPOS_CANVAS.find((c) => c.key === key);
+      if (!campo) return;
+      const btn = document.getElementById(`btnGem_${key}`);
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = 'Consultando...';
+      }
+      try {
+        const parsed = await llamarGeminiAPI(construirPromptSeccion(campo));
+        state.geminiResultados[key] = parsed;
+        guardarEstado();
+        renderizarAuditoriasCanvas();
+      } catch (err) {
+        alert(err.message);
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = 'Auditar con Gemini';
+        }
+      }
     }
 
-    // CALCULADORA DE PRESUPUESTO
-    function actualizarPresupuesto() {
-      const gestion = Number(document.getElementById('rangeGestion').value);
-      const inversion = Number(document.getElementById('rangeInversion').value);
-      const aportePct = Number(document.getElementById('rangeAportePct').value);
-
-      document.getElementById('labelGestionCLP').innerText = `$${gestion.toLocaleString('es-CL')} CLP`;
-      document.getElementById('labelInversionCLP').innerText = `$${inversion.toLocaleString('es-CL')} CLP`;
-      document.getElementById('labelAportePct').innerText = `${aportePct}%`;
-
-      const totalNeto = gestion + inversion;
-      const aporteNeto = Math.round(totalNeto * (aportePct / 100));
-      const subsidioNeto = totalNeto - aporteNeto;
-      const iva19 = Math.round(totalNeto * 0.19);
-      const totalBolsillo = aporteNeto + iva19;
-
-      document.getElementById('dispSubsidioNeto').innerText = `$${subsidioNeto.toLocaleString('es-CL')} CLP`;
-      document.getElementById('dispAportePropio').innerText = `$${aporteNeto.toLocaleString('es-CL')} CLP`;
-      document.getElementById('dispIva19').innerText = `$${iva19.toLocaleString('es-CL')} CLP`;
-      document.getElementById('dispTotalBolsillo').innerText = `$${totalBolsillo.toLocaleString('es-CL')} CLP`;
+    async function auditarTodoConGemini() {
+      const btn = document.getElementById('btnAuditarTodoGemini');
+      btn.disabled = true;
+      btn.innerText = 'Auditando 7 bloques...';
+      try {
+        for (const campo of CAMPOS_CANVAS) {
+          const parsed = await llamarGeminiAPI(construirPromptSeccion(campo));
+          state.geminiResultados[campo.key] = parsed;
+        }
+        guardarEstado();
+        renderizarAuditoriasCanvas();
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Auditar con Gemini';
+      }
     }
 
-    // GUION PITCH & TELEPRÓMPTER
+    // BLOQUE 2 - PASO 5 (TABLA DE ÍTEMS Y FÓRMULA FINANCIERA CORREGIDA)
+    function actualizarAportePct(val) {
+      const fondo = getFondoActivo();
+      state.aportePct = Math.max(fondo.aporteMinPct, Number(val) || fondo.aporteMinPct);
+      guardarEstado();
+      renderizarPresupuesto();
+    }
+
+    function cargarPresupuestoBaseFondo() {
+      const fondo = getFondoActivo();
+      state.presupuestoItems = fondo.presetItems.map((it) => ({ ...it }));
+      state.aportePct = fondo.aporteMinPct;
+      guardarEstado();
+      renderizarPresupuesto();
+    }
+
+    function agregarItemPresupuesto() {
+      state.presupuestoItems.push({
+        categoria: 'inversion',
+        fuente: 'subsidio',
+        descripcion: 'Nuevo ítem / equipamiento',
+        montoNeto: 0,
+        afectoIva: true,
+        tieneCotizacion: false
+      });
+      guardarEstado();
+      renderizarPresupuesto();
+    }
+
+    function eliminarItemPresupuesto(idx) {
+      state.presupuestoItems.splice(idx, 1);
+      guardarEstado();
+      renderizarPresupuesto();
+    }
+
+    function actualizarItemPresupuesto(idx, prop, val) {
+      const item = state.presupuestoItems[idx];
+      if (!item) return;
+      if (prop === 'montoNeto') item.montoNeto = Math.max(0, Math.round(Number(val) || 0));
+      else if (prop === 'afectoIva' || prop === 'tieneCotizacion') item[prop] = Boolean(val);
+      else item[prop] = val;
+      guardarEstado();
+      renderizarPresupuesto(prop === 'descripcion' || prop === 'montoNeto');
+    }
+
+    function renderizarPresupuesto(skipTableRebuild = false) {
+      const fondo = getFondoActivo();
+      const pres = calcularPresupuesto();
+
+      document.getElementById('boxTopeSubsidio').innerText = formatCLP(fondo.subsidioMax);
+      document.getElementById('dispSubsidioNeto').innerText = formatCLP(pres.subsidioSolicitado);
+      document.getElementById('dispSubsidioDetalle').innerText = `Gestión ${formatCLP(pres.subsidioGestion)} + Inversión ${formatCLP(pres.subsidioInversion)}`;
+
+      document.getElementById('dispAportePctLabel').innerText = `${pres.aportePctAplicado}%`;
+      document.getElementById('dispAportePropio').innerText = formatCLP(pres.aporteEmpresarialTotal);
+      document.getElementById('dispAporteDetalle').innerText = pres.aporteFaltanteEnItems > 0
+        ? `Mín. ${pres.aporteMinPct}% (${formatCLP(pres.aporteMinimoLegal)}). Falta asignar ${formatCLP(pres.aporteFaltanteEnItems)} en ítems o caja.`
+        : `Cubierto con ítems de Aporte Pyme (${formatCLP(pres.aporteItemsNeto)}).`;
+
+      document.getElementById('dispIva19').innerText = formatCLP(pres.ivaTotal19);
+      document.getElementById('dispIvaDetalle').innerText = `Sobre ${formatCLP(pres.netoAfecto)} afectos (${formatCLP(pres.netoExento)} exentos = $0 IVA)`;
+      document.getElementById('dispTotalBolsillo').innerText = formatCLP(pres.cajaReservaMinima);
+      document.getElementById('dispTotalNetoProyecto').innerText = formatCLP(pres.totalProyectoNeto);
+
+      // Barras de tope
+      const pctGest = Math.min(100, Math.round((pres.subsidioGestion / fondo.maxGestion) * 100));
+      const pctInv = Math.min(100, Math.round((pres.subsidioInversion / fondo.maxInversion) * 100));
+
+      document.getElementById('labelGestionTope').innerText = `${formatCLP(pres.subsidioGestion)} / ${formatCLP(fondo.maxGestion)}`;
+      document.getElementById('barGestion').style.width = `${pctGest}%`;
+      document.getElementById('barGestion').className = `h-full transition-all ${pres.excedeGestion ? 'bg-red-600' : 'bg-orange-500'}`;
+      document.getElementById('msgTopeGestion').innerText = pres.excedeGestion ? '¡Excede tope de Gestión de las bases!' : 'Dentro del máximo permitido';
+      document.getElementById('msgTopeGestion').className = `text-xs ${pres.excedeGestion ? 'text-red-700 font-bold' : 'text-slate-500'}`;
+
+      document.getElementById('labelInversionTope').innerText = `${formatCLP(pres.subsidioInversion)} / ${formatCLP(fondo.maxInversion)}`;
+      document.getElementById('barInversion').style.width = `${pctInv}%`;
+      document.getElementById('barInversion').className = `h-full transition-all ${pres.excedeInversion ? 'bg-red-600' : 'bg-emerald-600'}`;
+      document.getElementById('msgTopeInversion').innerText = pres.excedeInversion ? '¡Excede tope de Inversión de las bases!' : 'Dentro del máximo permitido';
+      document.getElementById('msgTopeInversion').className = `text-xs ${pres.excedeInversion ? 'text-red-700 font-bold' : 'text-slate-500'}`;
+
+      const rangeAp = document.getElementById('rangeAportePct');
+      rangeAp.min = fondo.aporteMinPct;
+      rangeAp.value = pres.aportePctAplicado;
+      document.getElementById('labelAportePct').innerText = `${pres.aportePctAplicado}%`;
+      document.getElementById('msgAporteMinimo').innerText = `Mínimo obligatorio en ${fondo.nombre}: ${fondo.aporteMinPct}% del subsidio.`;
+
+      // Alertas de topes
+      const alertBox = document.getElementById('alertaTopesPresupuesto');
+      const errores = [];
+      if (pres.excedeSubsidio) errores.push(`El Subsidio solicitado (${formatCLP(pres.subsidioSolicitado)}) excede el tope del programa (${formatCLP(fondo.subsidioMax)}).`);
+      if (pres.excedeGestion) errores.push(`Gestión (${formatCLP(pres.subsidioGestion)}) supera el máximo de ${formatCLP(fondo.maxGestion)}.`);
+      if (pres.excedeInversion) errores.push(`Inversión (${formatCLP(pres.subsidioInversion)}) supera el máximo de ${formatCLP(fondo.maxInversion)}.`);
+
+      if (errores.length > 0) {
+        alertBox.classList.remove('hidden');
+        alertBox.innerHTML = errores.map((e) => `<div>⚠ ${escapeHtml(e)}</div>`).join('');
+      } else {
+        alertBox.classList.add('hidden');
+      }
+
+      if (!skipTableRebuild) {
+        const tbody = document.getElementById('tablaPresupuestoBody');
+        tbody.innerHTML = state.presupuestoItems.map((it, idx) => {
+          const ivaItem = it.afectoIva ? Math.round((Number(it.montoNeto) || 0) * 0.19) : 0;
+          return `
+            <tr class="hover:bg-white/70">
+              <td class="py-2 pr-2">
+                <select onchange="actualizarItemPresupuesto(${idx}, 'categoria', this.value)" class="bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs">
+                  <option value="gestion" ${it.categoria === 'gestion' ? 'selected' : ''}>Gestión</option>
+                  <option value="inversion" ${it.categoria === 'inversion' ? 'selected' : ''}>Inversión</option>
+                </select>
+              </td>
+              <td class="py-2 px-2">
+                <select onchange="actualizarItemPresupuesto(${idx}, 'fuente', this.value)" class="bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs">
+                  <option value="subsidio" ${it.fuente === 'subsidio' ? 'selected' : ''}>Subsidio SERCOTEC</option>
+                  <option value="aporte" ${it.fuente === 'aporte' ? 'selected' : ''}>Aporte Pyme</option>
+                </select>
+              </td>
+              <td class="py-2 px-2">
+                <input type="text" value="${escapeHtml(it.descripcion)}" oninput="actualizarItemPresupuesto(${idx}, 'descripcion', this.value)" class="w-full min-w-[200px] bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-xs">
+              </td>
+              <td class="py-2 px-2">
+                <input type="number" min="0" step="10000" value="${Number(it.montoNeto) || 0}" oninput="actualizarItemPresupuesto(${idx}, 'montoNeto', this.value)" class="w-28 bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs font-mono">
+              </td>
+              <td class="py-2 px-2 text-center">
+                <input type="checkbox" ${it.afectoIva ? 'checked' : ''} onchange="actualizarItemPresupuesto(${idx}, 'afectoIva', this.checked)" class="rounded border-slate-300 text-orange-600 cursor-pointer">
+              </td>
+              <td id="ivaCell_${idx}" class="py-2 px-2 text-right font-mono text-slate-700">${formatCLP(ivaItem)}</td>
+              <td class="py-2 px-2 text-center">
+                <input type="checkbox" ${it.tieneCotizacion ? 'checked' : ''} onchange="actualizarItemPresupuesto(${idx}, 'tieneCotizacion', this.checked)" class="rounded border-slate-300 text-emerald-600 cursor-pointer">
+              </td>
+              <td class="py-2 pl-2 text-right">
+                <button onclick="eliminarItemPresupuesto(${idx})" class="text-red-600 hover:text-red-800 font-bold px-2 py-1 cursor-pointer">✕</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } else {
+        state.presupuestoItems.forEach((it, idx) => {
+          const cell = document.getElementById(`ivaCell_${idx}`);
+          if (cell) {
+            const ivaItem = it.afectoIva ? Math.round((Number(it.montoNeto) || 0) * 0.19) : 0;
+            cell.innerText = formatCLP(ivaItem);
+          }
+        });
+      }
+    }
+
+    function sincronizarPresupuestoConCanvas() {
+      const fondo = getFondoActivo();
+      const pres = calcularPresupuesto();
+      const listGestion = state.presupuestoItems
+        .filter((i) => i.fuente === 'subsidio' && i.categoria === 'gestion')
+        .map((i) => `${i.descripcion} (${formatCLP(i.montoNeto)}${i.afectoIva ? ' + IVA' : ', exento IVA'})`);
+      const listInv = state.presupuestoItems
+        .filter((i) => i.fuente === 'subsidio' && i.categoria === 'inversion')
+        .map((i) => `${i.descripcion} (${formatCLP(i.montoNeto)}${i.afectoIva ? ' + IVA' : ', exento IVA'})`);
+
+      state.borrador.planInversion =
+        `Plan de compras para ${fondo.nombre}: Subsidio solicitado ${formatCLP(pres.subsidioSolicitado)} dividido en ` +
+        `1) Acciones de Gestión Empresarial (${formatCLP(pres.subsidioGestion)}): ${listGestion.join('; ') || 'Sin ítems'}; y ` +
+        `2) Inversiones (${formatCLP(pres.subsidioInversion)}): ${listInv.join('; ') || 'Sin ítems'}. ` +
+        `La empresa asume con fondos propios el Aporte Empresarial de ${formatCLP(pres.aporteEmpresarialTotal)} (${pres.aportePctAplicado}%) más el IVA 19% de ítems afectos por ${formatCLP(pres.ivaTotal19)}, manteniendo una caja de reserva de ${formatCLP(pres.cajaReservaMinima)}.`;
+
+      guardarEstado();
+      renderizarCamposCanvas();
+      renderizarAuditoriasCanvas();
+      const btn = document.getElementById('btnSyncPresupuestoCanvas');
+      btn.innerText = '¡Sincronizado con el Bloque 6 del Canvas!';
+      setTimeout(() => { btn.innerText = 'Sincronizar cifras con Bloque 6 (Plan de Inversión) del Canvas'; }, 2500);
+    }
+
+    // PASO 6: PITCH & TELEPRÓMPTER
+    function generarPitchDesdeCanvas() {
+      const fondo = getFondoActivo();
+      const pres = calcularPresupuesto();
+      const p = state.perfilNegocio;
+      const b = state.borrador;
+
+      state.guionPitch = [
+        { seg: '0 - 15 seg', acto: '1. El Problema / Dolor del Cliente', objetivo: 'Captar la atención planteando una necesidad real insatisfecha.', txt: (b.problema || `En ${p.ubicacion || 'nuestra comuna'}, ${p.cliente || 'nuestros clientes'} enfrentan un problema crítico sin resolver en el rubro ${p.rubro || 'actual'}.`).slice(0, 260) },
+        { seg: '15 - 40 seg', acto: '2. Tu Solución y Propuesta de Valor', objetivo: 'Explicar qué hace tu producto y por qué es único.', txt: `Con ${p.nombre || 'nuestro proyecto'} entregamos una solución concreta: ${(b.propuestaValor || 'propuesta de valor diferenciada').slice(0, 240)}` },
+        { seg: '40 - 60 seg', acto: '3. Mercado, Clientes y Tracción Comercial', objetivo: 'Demostrar quién paga y viabilidad.', txt: `${(b.clientes || p.cliente || 'Nuestros segmentos objetivos').slice(0, 140)} ${(b.modeloIngresos || '').slice(0, 140)}` },
+        { seg: '60 - 75 seg', acto: '4. El Equipo de Trabajo', objetivo: 'Generar confianza en la capacidad de ejecución.', txt: (b.equipo || 'Contamos con un equipo comprometido con experiencia técnica y comercial en el rubro.').slice(0, 220) },
+        { seg: '75 - 90 seg', acto: '5. Uso del Subsidio SERCOTEC y Cierre', objetivo: 'Decir con exactitud en qué se invertirá el dinero.', txt: `Con el subsidio de ${formatCLP(pres.subsidioSolicitado)} de ${fondo.nombre} y nuestro aporte de ${formatCLP(pres.aporteEmpresarialTotal)}, ejecutaremos este plan de inversión para escalar nuestras ventas.` }
+      ];
+      guardarEstado();
+      renderizarActosPitch();
+    }
+
     function renderizarActosPitch() {
-      const container = document.getElementById('pitchActosContainer');
-      container.innerHTML = GUION_PITCH.map(a => `
+      const actos = state.guionPitch || DEMO_PITCH;
+      document.getElementById('pitchActosContainer').innerHTML = actos.map((a) => `
         <div class="p-3 bg-white rounded-xl border border-slate-200 space-y-1 text-xs shadow-sm">
           <div class="flex items-center justify-between">
-            <span class="font-bold text-slate-900">${a.acto}</span>
-            <span class="px-2 py-0.5 rounded bg-orange-100 text-orange-800 font-mono text-xs border border-orange-200 font-bold">${a.seg}</span>
+            <span class="font-bold text-slate-900">${escapeHtml(a.acto)}</span>
+            <span class="px-2 py-0.5 rounded bg-orange-100 text-orange-800 font-mono text-xs border border-orange-200 font-bold">${escapeHtml(a.seg)}</span>
           </div>
-          <p class="text-slate-500 text-xs">${a.objetivo}</p>
+          <p class="text-slate-500 text-xs">${escapeHtml(a.objetivo)}</p>
           <div class="p-2.5 bg-slate-50 rounded-lg text-slate-700 text-xs italic border border-slate-200">
-            "${a.txt}"
+            "${escapeHtml(a.txt)}"
           </div>
         </div>
       `).join('');
 
-      const teleContainer = document.getElementById('teleprompterTextContent');
-      teleContainer.innerHTML = GUION_PITCH.map(a => `
+      document.getElementById('teleprompterTextContent').innerHTML = actos.map((a) => `
         <div class="space-y-1.5">
-          <div class="text-xs font-bold text-orange-700 font-mono uppercase">[${a.seg}] ${a.acto}</div>
-          <p class="text-base font-medium text-slate-900 leading-relaxed">${a.txt}</p>
+          <div class="text-xs font-bold text-orange-700 font-mono uppercase">[${escapeHtml(a.seg)}] ${escapeHtml(a.acto)}</div>
+          <p class="text-base font-medium text-slate-900 leading-relaxed">${escapeHtml(a.txt)}</p>
         </div>
       `).join('');
     }
@@ -1417,9 +2590,8 @@
         pitchTimerId = setInterval(() => {
           pitchSegundos--;
           document.getElementById('pitchTimerDisplay').innerText = `${pitchSegundos}s`;
-          
           const speed = Number(document.getElementById('pitchSpeedRange').value);
-          box.scrollTop += speed / 8;
+          box.scrollTop += speed / 4;
 
           if (pitchSegundos <= 0) {
             clearInterval(pitchTimerId);
@@ -1443,81 +2615,89 @@
       document.getElementById('teleprompterBox').scrollTop = 0;
     }
 
-    // EXPORTACIÓN DOCX Y COPIAR
-    function descargarDocx() {
-      const gestion = Number(document.getElementById('rangeGestion').value);
-      const inversion = Number(document.getElementById('rangeInversion').value);
-      const aportePct = Number(document.getElementById('rangeAportePct').value);
-      const totalNeto = gestion + inversion;
-      const aporteNeto = Math.round(totalNeto * (aportePct / 100));
-      const subsidioNeto = totalNeto - aporteNeto;
-      const iva19 = Math.round(totalNeto * 0.19);
-      const totalBolsillo = aporteNeto + iva19;
+    // PASO 7: EXPORTACIÓN REAL
+    function renderizarResumenExportacion() {
+      const fondo = getFondoActivo();
+      const adm = evaluarAdmisibilidadObjeto();
+      const pres = calcularPresupuesto();
+      const testScore = calcularPuntajeTest();
 
-      const texto = 
-`========================================================================
-POSTULACIÓN OFICIAL OPTIMIZADA SERCOTEC CONVOCATORIA 2026
-PROGRAMA: ${fondoActivo.nombre}
-RESOLUCIÓN EXENTA: ${fondoActivo.resolucion}
-FECHA GENERACIÓN: ${new Date().toLocaleDateString('es-CL')}
-========================================================================
+      document.getElementById('resumenExportacionLive').innerHTML = `
+        <div><strong>Fondo:</strong> ${escapeHtml(fondo.nombre)}</div>
+        <div><strong>Admisibilidad Paso 2:</strong> ${adm.esAdmisible ? 'Admisible' : `${adm.falta.length} bloqueo(s)`}</div>
+        <div><strong>Documentos listos:</strong> ${fondo.documentosObligatorios.length - adm.docsPendientes.length} / ${fondo.documentosObligatorios.length}</div>
+        <div><strong>Test Caracterización:</strong> ${testScore} / 100 pts</div>
+        <div><strong>Subsidio Solicitado:</strong> ${formatCLP(pres.subsidioSolicitado)}</div>
+        <div><strong>Caja Reserva Pyme (Aporte + IVA):</strong> ${formatCLP(pres.cajaReservaMinima)}</div>
+      `;
+    }
 
---- 1. ANTECEDENTES Y MATRIZ CANVAS SERCOTEC ---
-[1. PROBLEMA Y OPORTUNIDAD EN EL MERCADO]
-${borrador.problema}
+    function descargarWord() {
+      const fondo = getFondoActivo();
+      const adm = evaluarAdmisibilidadObjeto();
+      const pres = calcularPresupuesto();
+      const actos = state.guionPitch || DEMO_PITCH;
 
-[2. PROPUESTA DE VALOR Y DIFERENCIACIÓN]
-${borrador.propuestaValor}
+      const rowsHtml = state.presupuestoItems.map((it) => {
+        const iva = it.afectoIva ? Math.round((Number(it.montoNeto) || 0) * 0.19) : 0;
+        return `<tr>
+          <td>${escapeHtml(it.categoria.toUpperCase())}</td>
+          <td>${it.fuente === 'subsidio' ? 'Subsidio SERCOTEC' : 'Aporte Pyme'}</td>
+          <td>${escapeHtml(it.descripcion)}</td>
+          <td style="text-align:right">${formatCLP(it.montoNeto)}</td>
+          <td style="text-align:right">${it.afectoIva ? formatCLP(iva) : 'Exento ($0)'}</td>
+        </tr>`;
+      }).join('');
 
-[3. SEGMENTACIÓN DE CLIENTES]
-${borrador.clientes}
+      const htmlDoc = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="utf-8"><title>Postulación SERCOTEC</title></head>
+        <body style="font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #1e293b;">
+          <h1 style="color:#c2410c;">POSTULACIÓN SERCOTEC 2026 - ${escapeHtml(state.perfilNegocio.nombre || 'Mi Proyecto')}</h1>
+          <p><strong>Programa:</strong> ${escapeHtml(fondo.nombre)}<br>
+          <strong>Resolución:</strong> ${escapeHtml(fondo.resolucion)}<br>
+          <strong>Ubicación:</strong> ${escapeHtml(state.perfilNegocio.ubicacion || '-')}<br>
+          <strong>Estado Admisibilidad Paso 2:</strong> ${adm.esAdmisible ? 'Admisible' : 'Con observaciones pendientes'}</p>
+          <hr>
+          <h2>1. Modelo Canvas SERCOTEC</h2>
+          ${CAMPOS_CANVAS.map((c) => `<h3>${escapeHtml(c.label)}</h3><p>${escapeHtml(state.borrador[c.key] || '-')}</p>`).join('')}
+          <hr>
+          <h2>2. Presupuesto Oficial e IVA No Financiable</h2>
+          <ul>
+            <li><strong>Subsidio Solicitado SERCOTEC:</strong> ${formatCLP(pres.subsidioSolicitado)} (Gestión: ${formatCLP(pres.subsidioGestion)} | Inversión: ${formatCLP(pres.subsidioInversion)})</li>
+            <li><strong>Aporte Empresarial Pyme (${pres.aportePctAplicado}%):</strong> ${formatCLP(pres.aporteEmpresarialTotal)}</li>
+            <li><strong>IVA 19% (solo ítems afectos, no financiado):</strong> ${formatCLP(pres.ivaTotal19)}</li>
+            <li><strong>Caja / Reserva Mínima Pyme:</strong> ${formatCLP(pres.cajaReservaMinima)}</li>
+          </ul>
+          <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse; width:100%; font-size:10pt;">
+            <thead><tr style="background:#f1f5f9;"><th>Categoría</th><th>Fuente</th><th>Descripción</th><th>Monto Neto</th><th>IVA 19%</th></tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+          <hr>
+          <h2>3. Guion Video Pitch (90 segundos)</h2>
+          ${actos.map((a) => `<p><strong>[${escapeHtml(a.seg)}] ${escapeHtml(a.acto)}:</strong><br>${escapeHtml(a.txt)}</p>`).join('')}
+        </body></html>
+      `;
 
-[4. CANALES DE DISTRIBUCIÓN Y LOGÍSTICA]
-${borrador.canales}
-
-[5. MODELO DE INGRESOS Y PROYECCIÓN FINANCIERA]
-${borrador.modeloIngresos}
-
-[6. PLAN DE COMPRAS E INVERSIONES]
-${borrador.planInversion}
-
-[7. CAPACIDAD DEL EQUIPO Y EXPERIENCIA]
-${borrador.equipo}
-
---- 2. ESTRUCTURA DE PRESUPUESTO OFICIAL SERCOTEC ---
-- Acciones de Gestión Empresarial: $${gestion.toLocaleString('es-CL')} CLP
-- Inversiones en Activos / Infraestructura: $${inversion.toLocaleString('es-CL')} CLP
-- Total Proyecto Neto: $${totalNeto.toLocaleString('es-CL')} CLP
-- Subsidio Solicitado SERCOTEC: $${subsidioNeto.toLocaleString('es-CL')} CLP
-- Aporte Empresarial Pyme (${aportePct}%): $${aporteNeto.toLocaleString('es-CL')} CLP
-- IVA Estimado no financiable (19% asumido por Pyme): $${iva19.toLocaleString('es-CL')} CLP
-- Total Líquido a Desembolsar por la Pyme (Aporte + IVA): $${totalBolsillo.toLocaleString('es-CL')} CLP
-
---- 3. GUION OFICIAL VIDEO PITCH (90 SEGUNDOS) ---
-${GUION_PITCH.map(a => `[${a.seg} - ${a.acto}]\n${a.txt}`).join('\n\n')}
-
-Generado por SERCOTEC Pyme AI - Asistente Especializado en Fondos Concursables del Estado de Chile.
-`;
-
-      const element = document.createElement("a");
-      const file = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+      const element = document.createElement('a');
+      const file = new Blob(['\ufeff', htmlDoc], { type: 'application/msword;charset=utf-8' });
       element.href = URL.createObjectURL(file);
-      element.download = `Postulacion_${fondoActivo.id}_${new Date().toISOString().slice(0, 10)}.docx`;
+      element.download = `Postulacion_${fondo.id}_${new Date().toISOString().slice(0, 10)}.doc`;
       document.body.appendChild(element);
       element.click();
       document.body.removeChild(element);
     }
 
     function copiarTodoTexto() {
-      const fullText = Object.keys(borrador)
-        .map(k => `=== ${k.toUpperCase()} ===\n${borrador[k]}`)
+      const fullText = CAMPOS_CANVAS
+        .map((c) => `=== ${c.label.toUpperCase()} ===\n${state.borrador[c.key] || ''}`)
         .join('\n\n');
       navigator.clipboard.writeText(fullText);
-      
+
       const btn = document.getElementById('btnCopiarTodo');
       const originalText = btn.innerHTML;
       btn.innerHTML = '<span class="text-emerald-700 font-bold">¡Todos los Bloques Copiados con Éxito!</span>';
-      setTimeout(() => btn.innerHTML = originalText, 2500);
+      setTimeout(() => { btn.innerHTML = originalText; }, 2500);
     }
   </script>
 
