@@ -53,9 +53,9 @@
             <option value="almacenes">Digitaliza tu Almacén 2026 (Hasta $2.750.000 CLP)</option>
           </select>
 
-          <div class="bg-slate-100/90 px-3 py-2 rounded-xl border border-slate-200 text-xs flex items-center justify-between gap-2 font-mono shadow-inner">
+          <div class="bg-slate-100/90 px-3 py-2 rounded-xl border border-slate-200 text-xs flex items-center justify-between gap-2 font-mono shadow-inner select-none" aria-readonly="true" title="Valor UF solo lectura. Puedes actualizar o revisar su origen en el Paso 2.">
             <span class="text-slate-500">UF:</span>
-            <span class="font-bold text-amber-700" id="ufReferencial">$38.500 CLP</span>
+            <span class="font-bold text-amber-700" id="ufReferencial">$38.500,00 CLP</span>
           </div>
 
           <button
@@ -188,6 +188,7 @@
                 Base
               </button>
             </div>
+            <div id="estadoCierrePaso1" class="text-[11px] text-slate-600 font-medium"></div>
           </div>
         </div>
 
@@ -289,19 +290,32 @@
               1. Parámetros SII / TGR / Previred
             </h3>
 
-            <!-- UF del día -->
-            <div class="space-y-1">
-              <label for="inputValorUF" class="text-xs font-semibold text-slate-700">Valor UF de referencia (CLP):</label>
+            <!-- UF del día (origen y actualización en Paso 2) -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="inputValorUF" class="text-xs font-semibold text-slate-700">Valor UF del día (CLP):</label>
+                <button
+                  type="button"
+                  id="btnActualizarUF"
+                  onclick="consultarUFEnVivo(true)"
+                  class="px-2.5 py-1 bg-white hover:bg-orange-50 text-orange-700 border border-orange-300 rounded-lg text-[11px] font-bold transition cursor-pointer shadow-sm"
+                >
+                  Actualizar UF
+                </button>
+              </div>
               <input
                 type="number"
                 id="inputValorUF"
-                min="30000"
-                max="60000"
-                step="10"
+                min="25000"
+                max="80000"
+                step="0.01"
                 value="38500"
                 oninput="actualizarValorUF(this.value)"
                 class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-800 font-mono outline-none focus:border-orange-500 shadow-sm"
               />
+              <div id="ufMetaInfo" class="text-[11px] text-slate-600 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 leading-snug">
+                Origen: Referencial inicial • Fecha del dato: Sin consulta aún
+              </div>
             </div>
 
             <!-- Tipo contribuyente -->
@@ -525,7 +539,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label for="perfilNombre" class="block text-xs font-semibold text-slate-700 mb-1">Nombre del Proyecto / Empresa:</label>
-                <input type="text" id="perfilNombre" oninput="actualizarPerfilNegocio()" placeholder="Ej: Taller Mecánico Sur / Patagonia Sana" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-xs text-slate-800 outline-none focus:border-orange-500">
+                <input type="text" id="perfilNombre" oninput="actualizarPerfilNegocio()" placeholder="Ej: Taller Mecánico Sur / Almacén Central" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-xs text-slate-800 outline-none focus:border-orange-500">
               </div>
               <div>
                 <label for="perfilRubro" class="block text-xs font-semibold text-slate-700 mb-1">Rubro / Giro:</label>
@@ -827,21 +841,34 @@
           </div>
         </div>
 
-        <div class="mt-4 flex justify-end">
+        <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+          <div class="space-y-1">
+            <div id="pitchWordMetrics" class="text-xs font-semibold text-slate-700">
+              0 palabras · Duración estimada: 0s (ideal: 130–160 palabras para 90s)
+            </div>
+            <div id="pitchManualNotice" class="hidden text-xs text-amber-800 font-medium">
+              Tienes ediciones manuales guardadas en tus actos; no se sobrescribirán automáticamente al entrar.
+            </div>
+          </div>
+
           <button
-            onclick="generarPitchDesdeCanvas()"
-            class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold rounded-xl border border-slate-300 cursor-pointer"
+            id="btnRegenerarPitch"
+            onclick="generarPitchDesdeCanvas(true)"
+            class="px-4 py-2 bg-white hover:bg-orange-50 text-orange-700 text-xs font-bold rounded-xl border border-orange-300 cursor-pointer shadow-sm shrink-0"
           >
-            Armar Guion con Mi Canvas y Presupuesto
+            Regenerar Guion desde Perfil, Canvas y Paso 5
           </button>
         </div>
 
         <div class="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
-              Estructura Oficial en 5 Actos de SERCOTEC
-            </h3>
-            <div id="pitchActosContainer" class="space-y-2.5"></div>
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+                Estructura Oficial en 5 Actos (Editable)
+              </h3>
+              <span class="text-[11px] text-slate-500">Se guarda en localStorage</span>
+            </div>
+            <div id="pitchActosContainer" class="space-y-3"></div>
           </div>
 
           <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col justify-between">
@@ -853,7 +880,8 @@
                 </h3>
                 <div class="flex items-center gap-2 text-xs">
                   <span class="text-slate-500">Velocidad:</span>
-                  <input type="range" id="pitchSpeedRange" min="10" max="60" value="25" class="w-20 accent-orange-600 cursor-pointer">
+                  <input type="range" id="pitchSpeedRange" min="10" max="60" value="25" oninput="actualizarVelocidadPitch(this.value)" class="w-20 accent-orange-600 cursor-pointer">
+                  <span id="pitchSpeedValue" class="font-mono text-slate-700 font-semibold w-6 text-right">25</span>
                 </div>
               </div>
 
@@ -882,28 +910,29 @@
       </div>
     </section>
 
-    <!-- PASO 7: EXPORTACIÓN & CHECKLIST FINAL -->
+    <!-- PASO 7: EXPORTACIÓN FLEXIBLE & CHECKLIST FINAL -->
     <section id="stepContent7" class="step-content space-y-6 hidden">
-      <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm max-w-4xl mx-auto">
-        <div class="text-center space-y-3 pb-8 border-b border-slate-200">
+      <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm max-w-5xl mx-auto space-y-8">
+        <div class="text-center space-y-3 pb-6 border-b border-slate-200">
           <div class="w-16 h-16 bg-gradient-to-tr from-emerald-500 to-teal-600 text-white rounded-3xl flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/20">
             <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
           </div>
-          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">¡Postulación SERCOTEC Lista para Exportar!</h2>
-          <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
-            Descarga tu expediente consolidado con el estado de admisibilidad, los 7 bloques Canvas y el presupuesto con IVA separado.
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Exportación Flexible y Portal SERCOTEC</h2>
+          <p class="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            Elige el formato que necesites: copia bloque a bloque con conteo exacto para el formulario web SERCOTEC, descarga editable para Word (.DOC), o exporta el expediente completo en Markdown o texto estructurado.
           </p>
         </div>
 
-        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Opciones rápidas principales -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200 flex flex-col justify-between shadow-sm">
             <div>
               <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center mb-4 border border-orange-200">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
               </div>
-              <h3 class="text-base font-bold text-slate-900">Descargar Expediente para Word (.DOC)</h3>
+              <h3 class="text-base font-bold text-slate-900">Descargar Expediente Editable para Word (.DOC)</h3>
               <p class="text-xs text-slate-500 mt-2 leading-relaxed">
-                Documento HTML compatible con Microsoft Word y LibreOffice con tabla de ítems, reserva de IVA y los 7 bloques Canvas.
+                Documento editable compatible con Microsoft Word y LibreOffice con los 7 bloques Canvas, tabla de ítems, reserva de IVA 19% y guion del Video Pitch.
               </p>
             </div>
 
@@ -921,9 +950,9 @@
               <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-4 border border-blue-200">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
               </div>
-              <h3 class="text-base font-bold text-slate-900">Copiar Bloques para el Portal SERCOTEC</h3>
+              <h3 class="text-base font-bold text-slate-900">Copiar Todos los Bloques Canvas (Portal SERCOTEC)</h3>
               <p class="text-xs text-slate-500 mt-2 leading-relaxed">
-                Copia en texto limpio sin caracteres incompatibles para pegar en el formulario online de SERCOTEC.
+                Copia los 7 bloques Canvas en texto limpio sin formato HTML para pegarlos en el portal web o revisarlos rápidamente. Abajo también puedes copiarlos uno por uno.
               </p>
             </div>
 
@@ -933,12 +962,82 @@
               class="mt-6 w-full flex items-center justify-center px-4 py-3 bg-white hover:bg-slate-100 text-slate-800 font-bold rounded-2xl text-xs transition border border-slate-300 shadow-sm cursor-pointer"
             >
               <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-              Copiar Todo al Portapapeles
+              Copiar Todos los Bloques
             </button>
           </div>
         </div>
 
-        <div class="mt-8 p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
+        <!-- Copiado individual bloque a bloque -->
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+                1. Bloques Limpios Individuales para Pegar en el Portal SERCOTEC
+              </h3>
+              <p class="text-xs text-slate-500">Cada tarjeta muestra el conteo exacto de caracteres para respetar los límites de casilla del formulario oficial.</p>
+            </div>
+          </div>
+          <div id="exportBloquesIndividuales" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Vista previa y descarga en Markdown / Texto Estructurado -->
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+                2. Vista Previa y Exportación Estructurada (Texto / Markdown)
+              </h3>
+              <p class="text-xs text-slate-500">Incluye admisibilidad Paso 2, puntaje Test Paso 3, 7 bloques Canvas, presupuesto/IVA Paso 5 y Pitch 90s.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex rounded-xl border border-slate-300 bg-white p-0.5 shadow-sm">
+                <button
+                  type="button"
+                  id="btnFormatoMd"
+                  onclick="cambiarFormatoExport('md')"
+                  class="px-3 py-1 rounded-lg text-xs font-bold bg-orange-600 text-white cursor-pointer"
+                >
+                  Markdown (.md)
+                </button>
+                <button
+                  type="button"
+                  id="btnFormatoTxt"
+                  onclick="cambiarFormatoExport('txt')"
+                  class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
+                >
+                  Texto plano (.txt)
+                </button>
+              </div>
+
+              <button
+                type="button"
+                id="btnCopiarExpediente"
+                onclick="copiarExpedienteEstructurado()"
+                class="px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 rounded-xl text-xs font-bold cursor-pointer shadow-sm"
+              >
+                Copiar Expediente
+              </button>
+              <button
+                type="button"
+                id="btnDescargarExpediente"
+                onclick="descargarExpedienteEstructurado()"
+                class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-bold cursor-pointer shadow-sm"
+              >
+                Descargar .MD
+              </button>
+            </div>
+          </div>
+
+          <textarea
+            id="previewExpedienteTexto"
+            readonly
+            rows="12"
+            class="w-full bg-white border border-slate-300 rounded-2xl p-4 text-xs font-mono text-slate-800 leading-relaxed outline-none shadow-inner"
+          ></textarea>
+        </div>
+
+        <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
           <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">
             Resumen Final de Control (en vivo según tus datos):
           </h4>
@@ -952,6 +1051,7 @@
   <script>
     const STORAGE_KEY = 'sercotec_pyme_ai_state_v1';
     const GEMINI_KEY_STORAGE = 'sercotec_gemini_api_key';
+    const UF_CACHE_STORAGE = 'sercotec_uf_cache_v1';
 
     // BASE DE DATOS DE FONDOS SERCOTEC 2026
     const FONDOS = {
@@ -992,11 +1092,11 @@
           { nombre: 'Video Pitch de Presentación (90 segundos)', peso: 10, exigencia: 'Claridad, convicción, respeto del tiempo y contenido clave' }
         ],
         presetItems: [
-          { categoria: 'gestion', fuente: 'subsidio', descripcion: 'Asesoría bromatológica para etiquetado nutricional Ley 20.606', montoNeto: 500000, afectoIva: false, tieneCotizacion: true },
-          { categoria: 'gestion', fuente: 'subsidio', descripcion: 'Campaña digital geolocalizada y fotografía de productos', montoNeto: 500000, afectoIva: true, tieneCotizacion: true },
-          { categoria: 'inversion', fuente: 'subsidio', descripcion: 'Horno Convector Profesional 4 bandejas acero inoxidable', montoNeto: 2800000, afectoIva: true, tieneCotizacion: true },
-          { categoria: 'inversion', fuente: 'subsidio', descripcion: 'Batidora Planetaria Industrial 20L velocidad variable', montoNeto: 1200000, afectoIva: true, tieneCotizacion: true },
-          { categoria: 'inversion', fuente: 'aporte', descripcion: 'Insumos y materias primas iniciales (Aporte Empresarial Pyme)', montoNeto: 500000, afectoIva: true, tieneCotizacion: false }
+          { categoria: 'gestion', fuente: 'subsidio', descripcion: 'Asistencia técnica o capacitación especializada (exenta IVA)', montoNeto: 500000, afectoIva: false, tieneCotizacion: true },
+          { categoria: 'gestion', fuente: 'subsidio', descripcion: 'Plan de marketing digital, branding o ferias comerciales', montoNeto: 500000, afectoIva: true, tieneCotizacion: true },
+          { categoria: 'inversion', fuente: 'subsidio', descripcion: 'Maquinaria o equipamiento productivo principal según cotización', montoNeto: 2800000, afectoIva: true, tieneCotizacion: true },
+          { categoria: 'inversion', fuente: 'subsidio', descripcion: 'Herramientas, software o habilitación operativa del negocio', montoNeto: 1200000, afectoIva: true, tieneCotizacion: true },
+          { categoria: 'inversion', fuente: 'aporte', descripcion: 'Capital de trabajo / insumos iniciales (Aporte Empresarial Pyme 10%)', montoNeto: 500000, afectoIva: true, tieneCotizacion: false }
         ]
       },
       semilla: {
@@ -1131,6 +1231,14 @@
       cliente: 'Familias con restricción alimentaria y cafeterías de especialidad'
     };
 
+    const DEMO_PRESUPUESTO_ITEMS = [
+      { categoria: 'gestion', fuente: 'subsidio', descripcion: 'Asesoría bromatológica para etiquetado nutricional Ley 20.606', montoNeto: 500000, afectoIva: false, tieneCotizacion: true },
+      { categoria: 'gestion', fuente: 'subsidio', descripcion: 'Campaña digital geolocalizada y fotografía de productos', montoNeto: 500000, afectoIva: true, tieneCotizacion: true },
+      { categoria: 'inversion', fuente: 'subsidio', descripcion: 'Horno Convector Profesional 4 bandejas acero inoxidable', montoNeto: 2800000, afectoIva: true, tieneCotizacion: true },
+      { categoria: 'inversion', fuente: 'subsidio', descripcion: 'Batidora Planetaria Industrial 20L velocidad variable', montoNeto: 1200000, afectoIva: true, tieneCotizacion: true },
+      { categoria: 'inversion', fuente: 'aporte', descripcion: 'Insumos y materias primas iniciales (Aporte Empresarial Pyme)', montoNeto: 500000, afectoIva: true, tieneCotizacion: false }
+    ];
+
     const DEMO_BORRADOR = {
       problema: 'En la conurbación Puerto Montt - Puerto Varas (295.000 habitantes), el 12,3% de adultos tiene diabetes y un 8,5% presenta intolerancias al gluten, pero el 84% de las pastelerías locales solo ofrece productos con azúcar refinada y premezclas industriales, dejando una brecha anual estimada de $450.000.000 CLP.',
       propuestaValor: 'Repostería funcional elaborada con alulosa y berries nativos (maqui y murta con resolución sanitaria), 0% azúcar añadida, 14 días de vida útil en atmósfera modificada y entrega refrigerada en 60 minutos en radio urbano.',
@@ -1204,12 +1312,41 @@
       'más barato', 'alta calidad', 'la mejor calidad', 'producto innovador sin igual'
     ];
 
+    function leerCacheUF() {
+      try {
+        const raw = localStorage.getItem(UF_CACHE_STORAGE);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (Number(parsed?.valor) > 0) return parsed;
+      } catch {
+        return null;
+      }
+      return null;
+    }
+
+    function guardarCacheUF(valor, fecha, fuente) {
+      try {
+        localStorage.setItem(UF_CACHE_STORAGE, JSON.stringify({
+          valor: Number(valor),
+          fecha: fecha || new Date().toISOString(),
+          fuente: fuente || 'mindicador.cl',
+          updatedAt: new Date().toISOString()
+        }));
+      } catch {
+        // Ignorar errores de almacenamiento
+      }
+    }
+
     function crearEstadoInicial() {
       const fondo = FONDOS.crece;
+      const ufCache = leerCacheUF();
       return {
         selectedFondoId: 'crece',
         activeStep: 1,
-        valorUF: 38500,
+        valorUF: ufCache ? ufCache.valor : 38500,
+        ufMeta: ufCache
+          ? { fuente: 'Caché local', fecha: ufCache.fecha || ufCache.updatedAt || null }
+          : { fuente: 'Referencial inicial', fecha: null },
         fechasCierreCustom: {},
         elegibilidad: {
           tipoContribuyente: 'primera',
@@ -1230,9 +1367,12 @@
         perfilNegocio: { ...DEMO_PERFIL },
         borrador: { ...DEMO_BORRADOR },
         geminiResultados: {},
-        presupuestoItems: fondo.presetItems.map((it) => ({ ...it })),
+        presupuestoItems: DEMO_PRESUPUESTO_ITEMS.map((it) => ({ ...it })),
         aportePct: fondo.aporteMinPct,
-        guionPitch: DEMO_PITCH.map((p) => ({ ...p }))
+        guionPitch: DEMO_PITCH.map((p) => ({ ...p })),
+        pitchEditadoManualmente: false,
+        pitchSpeed: 25,
+        exportFormat: 'md'
       };
     }
 
@@ -1245,13 +1385,17 @@
         return {
           ...base,
           ...parsed,
+          ufMeta: { ...base.ufMeta, ...(parsed.ufMeta || {}) },
           elegibilidad: { ...base.elegibilidad, ...(parsed.elegibilidad || {}), docsChecked: (parsed.elegibilidad && parsed.elegibilidad.docsChecked) || {} },
           respuestasTest: { ...base.respuestasTest, ...(parsed.respuestasTest || {}) },
           perfilNegocio: { ...base.perfilNegocio, ...(parsed.perfilNegocio || {}) },
           borrador: { ...base.borrador, ...(parsed.borrador || {}) },
           geminiResultados: parsed.geminiResultados || {},
           presupuestoItems: Array.isArray(parsed.presupuestoItems) && parsed.presupuestoItems.length ? parsed.presupuestoItems : base.presupuestoItems,
-          guionPitch: Array.isArray(parsed.guionPitch) && parsed.guionPitch.length ? parsed.guionPitch : base.guionPitch
+          guionPitch: Array.isArray(parsed.guionPitch) && parsed.guionPitch.length === 5 ? parsed.guionPitch : base.guionPitch,
+          pitchEditadoManualmente: Boolean(parsed.pitchEditadoManualmente),
+          pitchSpeed: Number(parsed.pitchSpeed) || 25,
+          exportFormat: parsed.exportFormat === 'txt' ? 'txt' : 'md'
         };
       } catch {
         return base;
@@ -1365,6 +1509,9 @@
       aplicarEstadoAUI();
       if (countdownIntervalId) clearInterval(countdownIntervalId);
       countdownIntervalId = setInterval(actualizarCountdown, 30000);
+      if (state.ufMeta?.fuente !== 'Manual') {
+        consultarUFEnVivo(false);
+      }
     });
 
     async function detectarModoGemini() {
@@ -1434,13 +1581,20 @@
       const fondo = getFondoActivo();
       document.getElementById('selectFondo').value = fondo.id;
       document.getElementById('inputValorUF').value = state.valorUF;
-      document.getElementById('ufReferencial').innerText = formatCLP(state.valorUF);
 
       // Perfil negocio
       document.getElementById('perfilNombre').value = state.perfilNegocio.nombre || '';
       document.getElementById('perfilRubro').value = state.perfilNegocio.rubro || '';
       document.getElementById('perfilUbicacion').value = state.perfilNegocio.ubicacion || '';
       document.getElementById('perfilCliente').value = state.perfilNegocio.cliente || '';
+
+      // Velocidad teleprómpter
+      const speedRange = document.getElementById('pitchSpeedRange');
+      const speedVal = document.getElementById('pitchSpeedValue');
+      if (speedRange) speedRange.value = state.pitchSpeed || 25;
+      if (speedVal) speedVal.innerText = state.pitchSpeed || 25;
+
+      renderizarInfoUF();
 
       // Controles Paso 2
       document.getElementById('tipoContribuyente').value = state.elegibilidad.tipoContribuyente;
@@ -1460,7 +1614,7 @@
       renderizarAuditoriasCanvas();
       renderizarPresupuesto();
       renderizarActosPitch();
-      renderizarResumenExportacion();
+      renderizarExportacion();
       irAPaso(state.activeStep || 1, false);
     }
 
@@ -1490,7 +1644,14 @@
         }
       });
 
-      if (num === 7) renderizarResumenExportacion();
+      if (num === 6) {
+        if (!state.pitchEditadoManualmente) {
+          state.guionPitch = armarActosDesdeProyecto();
+          guardarEstado();
+        }
+        renderizarActosPitch();
+      }
+      if (num === 7) renderizarExportacion();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1508,9 +1669,12 @@
         if (state.elegibilidad.ventasAnualesUF === 0) state.elegibilidad.ventasAnualesUF = 1250;
       }
 
-      // Actualizar porcentaje mínimo y preset si el usuario no ha personalizado ítems o quiere alinear
+      // Actualizar porcentaje mínimo y preset del nuevo fondo
       state.aportePct = fondo.aporteMinPct;
       state.presupuestoItems = fondo.presetItems.map((it) => ({ ...it }));
+      if (!state.pitchEditadoManualmente) {
+        state.guionPitch = armarActosDesdeProyecto();
+      }
       guardarEstado();
       aplicarEstadoAUI();
     }
@@ -1553,15 +1717,24 @@
       }
 
       const diff = target - now;
+      const paso1EstadoEl = document.getElementById('estadoCierrePaso1');
       if (diff <= 0) {
         timerEl.innerText = `Plazo vencido (${new Date(target).toLocaleDateString('es-CL')}) — Ajusta fecha regional en Paso 1`;
         badgeEl.className = 'flex items-center gap-2 text-red-900 bg-red-50 px-3 py-1 rounded-lg border border-red-200 text-xs font-medium';
+        if (paso1EstadoEl) {
+          paso1EstadoEl.className = 'text-[11px] text-red-700 font-semibold';
+          paso1EstadoEl.innerText = 'Estado: Fecha referencial vencida — ajusta la fecha regional vigente';
+        }
       } else {
         const d = Math.floor(diff / (1000 * 60 * 60 * 24));
         const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
         const m = Math.floor((diff / 1000 / 60) % 60);
         timerEl.innerText = `${d} días, ${h} hrs ${m} min`;
         badgeEl.className = 'flex items-center gap-2 text-amber-900 bg-amber-50 px-3 py-1 rounded-lg border border-amber-200 text-xs font-medium';
+        if (paso1EstadoEl) {
+          paso1EstadoEl.className = 'text-[11px] text-emerald-700 font-semibold';
+          paso1EstadoEl.innerText = `Estado: Vigente (restan ${d} días, ${h} hrs)`;
+        }
       }
     }
 
@@ -1638,12 +1811,122 @@
       setTimeout(() => btn.innerText = 'Copiar JSON', 2000);
     }
 
-    // BLOQUE 1 - PASO 2 (SEMÁFORO SII / TGR / PREVIRED-DT)
+    // BLOQUE 1 - PASO 2 (UF EN VIVO + SEMÁFORO SII / TGR / PREVIRED-DT)
+    function formatFechaUF(fechaStr) {
+      if (!fechaStr) return 'Sin fecha API';
+      const d = new Date(fechaStr);
+      if (Number.isNaN(d.getTime())) return String(fechaStr);
+      return d.toLocaleDateString('es-CL', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+
+    function formatUFCLP(val) {
+      const n = Number(val) || 38500;
+      return '$' + n.toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' CLP';
+    }
+
+    function renderizarInfoUF() {
+      const meta = state.ufMeta || { fuente: 'Referencial inicial', fecha: null };
+      const fuenteTxt = meta.fuente || 'Referencial';
+      const fechaTxt = formatFechaUF(meta.fecha);
+
+      const headerVal = document.getElementById('ufReferencial');
+      const inputUF = document.getElementById('inputValorUF');
+      const metaInfo = document.getElementById('ufMetaInfo');
+
+      if (headerVal) headerVal.innerText = formatUFCLP(state.valorUF);
+      if (inputUF && document.activeElement !== inputUF) inputUF.value = state.valorUF;
+      if (metaInfo) {
+        metaInfo.innerText = `Origen: ${fuenteTxt} • Fecha del dato: ${fechaTxt}`;
+      }
+    }
+
+    async function fetchUfDesdeMindicadorDirecto() {
+      const resp = await fetch('https://mindicador.cl/api/uf', {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(5500)
+      });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      const punto = Array.isArray(data?.serie) && data.serie.length > 0 ? data.serie[0] : null;
+      const valor = Number(punto?.valor);
+      if (!Number.isFinite(valor) || valor <= 0) throw new Error('Payload UF inválido');
+      return {
+        valor: Number(valor.toFixed(2)),
+        fecha: punto.fecha || data.fecha || new Date().toISOString(),
+        fuente: 'mindicador.cl'
+      };
+    }
+
+    async function consultarUFEnVivo(manualTrigger = false) {
+      const btn = document.getElementById('btnActualizarUF');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = 'Consultando...';
+      }
+
+      try {
+        let datoUF = null;
+        if (window.location.protocol.startsWith('http')) {
+          try {
+            const resp = await fetch('/api/uf', { signal: AbortSignal.timeout(6000) });
+            const json = await resp.json().catch(() => null);
+            if (resp.ok && json?.ok && Number(json.valor) > 0) {
+              datoUF = {
+                valor: Number(json.valor),
+                fecha: json.fecha || new Date().toISOString(),
+                fuente: json.fuente || 'mindicador.cl'
+              };
+            }
+          } catch {
+            // Fallback directo si falla proxy local
+          }
+        }
+
+        if (!datoUF) {
+          datoUF = await fetchUfDesdeMindicadorDirecto();
+        }
+
+        state.valorUF = datoUF.valor;
+        state.ufMeta = { fuente: 'mindicador.cl', fecha: datoUF.fecha };
+        guardarCacheUF(datoUF.valor, datoUF.fecha, 'mindicador.cl');
+        guardarEstado();
+
+        const ventasClpEl = document.getElementById('inputVentasCLP');
+        if (ventasClpEl) ventasClpEl.value = Math.round(state.elegibilidad.ventasAnualesUF * state.valorUF);
+        renderizarInfoUF();
+        recalcularElegibilidad(false);
+        if (state.activeStep === 7) renderizarExportacion();
+      } catch {
+        const cache = leerCacheUF();
+        if (cache && Number(cache.valor) > 0) {
+          if (manualTrigger || state.ufMeta?.fuente !== 'Manual') {
+            state.valorUF = cache.valor;
+            state.ufMeta = { fuente: 'Caché local', fecha: cache.fecha || cache.updatedAt || null };
+            guardarEstado();
+          }
+        } else if (state.ufMeta?.fuente !== 'Manual') {
+          state.ufMeta = { fuente: 'Caché local / Sin conexión', fecha: state.ufMeta?.fecha || null };
+          guardarEstado();
+        }
+        renderizarInfoUF();
+        recalcularElegibilidad(false);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = 'Actualizar UF';
+        }
+      }
+    }
+
     function actualizarValorUF(val) {
-      const uf = Math.max(1000, Number(val) || 38500);
-      state.valorUF = uf;
-      document.getElementById('ufReferencial').innerText = formatCLP(uf);
-      document.getElementById('inputVentasCLP').value = Math.round(state.elegibilidad.ventasAnualesUF * uf);
+      const parsed = Number(val);
+      if (!Number.isFinite(parsed) || parsed <= 0) return;
+      state.valorUF = Number(parsed.toFixed(2));
+      state.ufMeta = { fuente: 'Manual', fecha: new Date().toISOString() };
+      const clpEl = document.getElementById('inputVentasCLP');
+      if (clpEl) clpEl.value = Math.round(state.elegibilidad.ventasAnualesUF * state.valorUF);
+      renderizarInfoUF();
       actualizarEtiquetasVentas();
       recalcularElegibilidad();
     }
@@ -1979,17 +2262,30 @@
     }
 
     function limpiarProyectoCanvas() {
+      const fondo = getFondoActivo();
       state.perfilNegocio = { nombre: '', rubro: '', ubicacion: '', cliente: '' };
       CAMPOS_CANVAS.forEach((c) => { state.borrador[c.key] = ''; });
       state.geminiResultados = {};
+      if (JSON.stringify(state.presupuestoItems) === JSON.stringify(DEMO_PRESUPUESTO_ITEMS)) {
+        state.presupuestoItems = fondo.presetItems.map((it) => ({ ...it }));
+      }
+      state.pitchEditadoManualmente = false;
+      state.guionPitch = armarActosDesdeProyecto();
       guardarEstado();
       aplicarEstadoAUI();
       irAPaso(4);
     }
 
     function cargarDemoCanvas() {
+      state.selectedFondoId = 'crece';
+      state.elegibilidad.tipoContribuyente = 'primera';
+      if (state.elegibilidad.ventasAnualesUF === 0) state.elegibilidad.ventasAnualesUF = 1250;
+      state.aportePct = FONDOS.crece.aporteMinPct;
       state.perfilNegocio = { ...DEMO_PERFIL };
       state.borrador = { ...DEMO_BORRADOR };
+      state.presupuestoItems = DEMO_PRESUPUESTO_ITEMS.map((it) => ({ ...it }));
+      state.guionPitch = DEMO_PITCH.map((p) => ({ ...p }));
+      state.pitchEditadoManualmente = false;
       state.geminiResultados = {};
       guardarEstado();
       aplicarEstadoAUI();
@@ -2363,6 +2659,7 @@ ${seccionesTxt}`;
     function actualizarAportePct(val) {
       const fondo = getFondoActivo();
       state.aportePct = Math.max(fondo.aporteMinPct, Number(val) || fondo.aporteMinPct);
+      if (!state.pitchEditadoManualmente) state.guionPitch = armarActosDesdeProyecto();
       guardarEstado();
       renderizarPresupuesto();
     }
@@ -2371,6 +2668,7 @@ ${seccionesTxt}`;
       const fondo = getFondoActivo();
       state.presupuestoItems = fondo.presetItems.map((it) => ({ ...it }));
       state.aportePct = fondo.aporteMinPct;
+      if (!state.pitchEditadoManualmente) state.guionPitch = armarActosDesdeProyecto();
       guardarEstado();
       renderizarPresupuesto();
     }
@@ -2384,12 +2682,14 @@ ${seccionesTxt}`;
         afectoIva: true,
         tieneCotizacion: false
       });
+      if (!state.pitchEditadoManualmente) state.guionPitch = armarActosDesdeProyecto();
       guardarEstado();
       renderizarPresupuesto();
     }
 
     function eliminarItemPresupuesto(idx) {
       state.presupuestoItems.splice(idx, 1);
+      if (!state.pitchEditadoManualmente) state.guionPitch = armarActosDesdeProyecto();
       guardarEstado();
       renderizarPresupuesto();
     }
@@ -2400,6 +2700,7 @@ ${seccionesTxt}`;
       if (prop === 'montoNeto') item.montoNeto = Math.max(0, Math.round(Number(val) || 0));
       else if (prop === 'afectoIva' || prop === 'tieneCotizacion') item[prop] = Boolean(val);
       else item[prop] = val;
+      if (!state.pitchEditadoManualmente) state.guionPitch = armarActosDesdeProyecto();
       guardarEstado();
       renderizarPresupuesto(prop === 'descripcion' || prop === 'montoNeto');
     }
@@ -2531,46 +2832,173 @@ ${seccionesTxt}`;
       setTimeout(() => { btn.innerText = 'Sincronizar cifras con Bloque 6 (Plan de Inversión) del Canvas'; }, 2500);
     }
 
-    // PASO 6: PITCH & TELEPRÓMPTER
-    function generarPitchDesdeCanvas() {
-      const fondo = getFondoActivo();
-      const pres = calcularPresupuesto();
-      const p = state.perfilNegocio;
-      const b = state.borrador;
-
-      state.guionPitch = [
-        { seg: '0 - 15 seg', acto: '1. El Problema / Dolor del Cliente', objetivo: 'Captar la atención planteando una necesidad real insatisfecha.', txt: (b.problema || `En ${p.ubicacion || 'nuestra comuna'}, ${p.cliente || 'nuestros clientes'} enfrentan un problema crítico sin resolver en el rubro ${p.rubro || 'actual'}.`).slice(0, 260) },
-        { seg: '15 - 40 seg', acto: '2. Tu Solución y Propuesta de Valor', objetivo: 'Explicar qué hace tu producto y por qué es único.', txt: `Con ${p.nombre || 'nuestro proyecto'} entregamos una solución concreta: ${(b.propuestaValor || 'propuesta de valor diferenciada').slice(0, 240)}` },
-        { seg: '40 - 60 seg', acto: '3. Mercado, Clientes y Tracción Comercial', objetivo: 'Demostrar quién paga y viabilidad.', txt: `${(b.clientes || p.cliente || 'Nuestros segmentos objetivos').slice(0, 140)} ${(b.modeloIngresos || '').slice(0, 140)}` },
-        { seg: '60 - 75 seg', acto: '4. El Equipo de Trabajo', objetivo: 'Generar confianza en la capacidad de ejecución.', txt: (b.equipo || 'Contamos con un equipo comprometido con experiencia técnica y comercial en el rubro.').slice(0, 220) },
-        { seg: '75 - 90 seg', acto: '5. Uso del Subsidio SERCOTEC y Cierre', objetivo: 'Decir con exactitud en qué se invertirá el dinero.', txt: `Con el subsidio de ${formatCLP(pres.subsidioSolicitado)} de ${fondo.nombre} y nuestro aporte de ${formatCLP(pres.aporteEmpresarialTotal)}, ejecutaremos este plan de inversión para escalar nuestras ventas.` }
-      ];
-      guardarEstado();
-      renderizarActosPitch();
+    // BLOQUE 3 - PASO 6 (TELEPRÓMPTER 90s CONECTADO A PERFIL + CANVAS + PASO 5)
+    function limpiarParaFrase(texto) {
+      return String(texto || '').replace(/\s+/g, ' ').trim();
     }
 
-    function renderizarActosPitch() {
-      const actos = state.guionPitch || DEMO_PITCH;
-      document.getElementById('pitchActosContainer').innerHTML = actos.map((a) => `
-        <div class="p-3 bg-white rounded-xl border border-slate-200 space-y-1 text-xs shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-slate-900">${escapeHtml(a.acto)}</span>
-            <span class="px-2 py-0.5 rounded bg-orange-100 text-orange-800 font-mono text-xs border border-orange-200 font-bold">${escapeHtml(a.seg)}</span>
-          </div>
-          <p class="text-slate-500 text-xs">${escapeHtml(a.objetivo)}</p>
-          <div class="p-2.5 bg-slate-50 rounded-lg text-slate-700 text-xs italic border border-slate-200">
-            "${escapeHtml(a.txt)}"
-          </div>
-        </div>
-      `).join('');
+    function recortarFraseLimpia(texto, maxChars) {
+      const limpio = limpiarParaFrase(texto);
+      if (!limpio) return '';
+      if (limpio.length <= maxChars) return limpio.replace(/[.,;:\s]+$/, '') + '.';
+      const corte = limpio.slice(0, maxChars);
+      const ultimoEspacio = corte.lastIndexOf(' ');
+      const base = ultimoEspacio > 40 ? corte.slice(0, ultimoEspacio) : corte;
+      return base.replace(/[.,;:\s]+$/, '') + '.';
+    }
 
-      document.getElementById('teleprompterTextContent').innerHTML = actos.map((a) => `
+    function armarActosDesdeProyecto() {
+      const fondo = getFondoActivo();
+      const pres = calcularPresupuesto();
+      const p = state.perfilNegocio || {};
+      const b = state.borrador || {};
+
+      const nombre = limpiarParaFrase(p.nombre) || 'nuestro emprendimiento';
+      const ubicacion = limpiarParaFrase(p.ubicacion) || 'nuestra región';
+      const rubro = limpiarParaFrase(p.rubro) || 'nuestro rubro';
+      const cliente = limpiarParaFrase(p.cliente) || 'nuestros clientes objetivos';
+
+      const acto1 = limpiarParaFrase(b.problema)
+        ? recortarFraseLimpia(b.problema, 230)
+        : `En ${ubicacion}, ${cliente} enfrentan una necesidad no resuelta en ${rubro}, con alternativas poco adaptadas a sus requerimientos actuales.`;
+
+      const acto2 = limpiarParaFrase(b.propuestaValor)
+        ? `Para resolverlo, con ${nombre} ofrecemos ${recortarFraseLimpia(b.propuestaValor, 220).replace(/^[A-ZÁÉÍÓÚ]/, (m) => m.toLowerCase())}`
+        : `Para resolverlo creamos ${nombre}, una propuesta diferenciada en ${rubro} pensada para ${cliente}.`;
+
+      const mercadoTxt = [limpiarParaFrase(b.clientes), limpiarParaFrase(b.modeloIngresos)].filter(Boolean).join(' ');
+      const acto3 = mercadoTxt
+        ? recortarFraseLimpia(mercadoTxt, 230)
+        : `Atendemos a ${cliente} en ${ubicacion}, con un modelo de ingresos escalable y demanda validada.`;
+
+      const acto4 = limpiarParaFrase(b.equipo)
+        ? recortarFraseLimpia(b.equipo, 200)
+        : `Lideramos este proyecto con dedicación directa y experiencia técnica y comercial en ${rubro}.`;
+
+      const acto5 = `Con el subsidio de ${formatCLP(pres.subsidioSolicitado)} de ${fondo.nombre} y nuestro aporte empresarial de ${formatCLP(pres.aporteEmpresarialTotal)}, ejecutaremos este plan de inversión. Contamos con caja de reserva de ${formatCLP(pres.cajaReservaMinima)} para cubrir el aporte y ${formatCLP(pres.ivaTotal19)} de IVA.`;
+
+      return [
+        { seg: '0 - 15 seg', acto: '1. El Problema / Dolor del Cliente', objetivo: 'Captar la atención planteando una necesidad real insatisfecha.', txt: acto1 },
+        { seg: '15 - 40 seg', acto: '2. Tu Solución y Propuesta de Valor', objetivo: 'Explicar qué hace tu producto y por qué es único.', txt: acto2 },
+        { seg: '40 - 60 seg', acto: '3. Mercado, Clientes y Tracción Comercial', objetivo: 'Demostrar quién paga, margen y tracción validada.', txt: acto3 },
+        { seg: '60 - 75 seg', acto: '4. El Equipo de Trabajo', objetivo: 'Generar confianza en la capacidad de ejecución.', txt: acto4 },
+        { seg: '75 - 90 seg', acto: '5. Uso del Subsidio SERCOTEC, IVA y Cierre', objetivo: 'Precisar subsidio, aporte propio, IVA 19% y caja de reserva.', txt: acto5 }
+      ];
+    }
+
+    function generarPitchDesdeCanvas(conConfirmacion = false) {
+      if (conConfirmacion && state.pitchEditadoManualmente) {
+        const ok = confirm('Tienes ediciones manuales en el guion del Paso 6. ¿Deseas sobrescribirlas con los datos actuales de Perfil, Canvas y Paso 5?');
+        if (!ok) return;
+      }
+      state.guionPitch = armarActosDesdeProyecto();
+      state.pitchEditadoManualmente = false;
+      guardarEstado();
+      renderizarActosPitch();
+      const btn = document.getElementById('btnRegenerarPitch');
+      if (btn && conConfirmacion) {
+        const orig = btn.innerText;
+        btn.innerText = '¡Guion regenerado!';
+        setTimeout(() => { btn.innerText = orig; }, 2000);
+      }
+    }
+
+    function contarPalabras(texto) {
+      const clean = limpiarParaFrase(texto);
+      return clean ? clean.split(/\s+/).length : 0;
+    }
+
+    function getActosPitchActuales() {
+      return Array.isArray(state.guionPitch) && state.guionPitch.length === 5
+        ? state.guionPitch
+        : armarActosDesdeProyecto();
+    }
+
+    function actualizarMetricasPitch() {
+      const actos = getActosPitchActuales();
+      const palabrasTotal = actos.reduce((acc, a) => acc + contarPalabras(a.txt), 0);
+      const segundosEst = Math.round((palabrasTotal / 150) * 90);
+      const badge = document.getElementById('pitchWordMetrics');
+      const notice = document.getElementById('pitchManualNotice');
+
+      if (notice) {
+        if (state.pitchEditadoManualmente) notice.classList.remove('hidden');
+        else notice.classList.add('hidden');
+      }
+
+      if (!badge) return;
+      let estado = 'Duración óptima para 90 s';
+      let colorClass = 'text-emerald-700';
+      if (palabrasTotal < 115) {
+        estado = 'Guion corto (puedes detallar más datos)';
+        colorClass = 'text-amber-700';
+      } else if (palabrasTotal > 165) {
+        estado = 'Guion extenso (conviene sintetizar para no exceder 90 s)';
+        colorClass = 'text-red-700';
+      }
+
+      badge.className = `text-xs font-semibold ${colorClass}`;
+      badge.innerText = `${palabrasTotal} palabras · Duración estimada: ${segundosEst}s (ideal: 130–160 palabras) — ${estado}`;
+    }
+
+    function onEditarActoPitch(idx, valor) {
+      if (!Array.isArray(state.guionPitch) || !state.guionPitch[idx]) return;
+      state.guionPitch[idx].txt = valor;
+      state.pitchEditadoManualmente = true;
+      guardarEstado();
+
+      const wordsEl = document.getElementById(`pitchActoWords_${idx}`);
+      if (wordsEl) wordsEl.innerText = `${contarPalabras(valor)} pal.`;
+
+      renderizarTeleprompterSolo();
+      actualizarMetricasPitch();
+    }
+
+    function renderizarTeleprompterSolo() {
+      const actos = getActosPitchActuales();
+      const tele = document.getElementById('teleprompterTextContent');
+      if (!tele) return;
+      tele.innerHTML = actos.map((a) => `
         <div class="space-y-1.5">
           <div class="text-xs font-bold text-orange-700 font-mono uppercase">[${escapeHtml(a.seg)}] ${escapeHtml(a.acto)}</div>
           <p class="text-base font-medium text-slate-900 leading-relaxed">${escapeHtml(a.txt)}</p>
         </div>
       `).join('');
     }
+
+    function renderizarActosPitch() {
+      const actos = getActosPitchActuales();
+      document.getElementById('pitchActosContainer').innerHTML = actos.map((a, idx) => `
+        <div class="p-3 bg-white rounded-xl border border-slate-200 space-y-1.5 text-xs shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-slate-900">${escapeHtml(a.acto)}</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span id="pitchActoWords_${idx}" class="text-[11px] font-mono text-slate-500">${contarPalabras(a.txt)} pal.</span>
+              <span class="px-2 py-0.5 rounded bg-orange-100 text-orange-800 font-mono text-xs border border-orange-200 font-bold">${escapeHtml(a.seg)}</span>
+            </div>
+          </div>
+          <p class="text-slate-500 text-xs">${escapeHtml(a.objetivo)}</p>
+          <textarea
+            id="inputPitchActo_${idx}"
+            rows="3"
+            oninput="onEditarActoPitch(${idx}, this.value)"
+            class="w-full bg-slate-50 border border-slate-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl p-2.5 text-xs text-slate-800 leading-relaxed outline-none font-sans"
+          >${escapeHtml(a.txt)}</textarea>
+        </div>
+      `).join('');
+
+      renderizarTeleprompterSolo();
+      actualizarMetricasPitch();
+    }
+
+    function actualizarVelocidadPitch(val) {
+      state.pitchSpeed = Math.max(10, Math.min(60, Number(val) || 25));
+      const speedVal = document.getElementById('pitchSpeedValue');
+      if (speedVal) speedVal.innerText = state.pitchSpeed;
+      guardarEstado();
+    }
+
+    let pitchTickCount = 0;
 
     function togglePitch() {
       const iconPlay = document.getElementById('iconPlay');
@@ -2583,23 +3011,27 @@ ${seccionesTxt}`;
         iconPause.classList.add('hidden');
       } else {
         if (pitchSegundos === 0) pitchSegundos = 90;
+        pitchTickCount = 0;
         iconPlay.classList.add('hidden');
         iconPause.classList.remove('hidden');
 
         const box = document.getElementById('teleprompterBox');
         pitchTimerId = setInterval(() => {
-          pitchSegundos--;
-          document.getElementById('pitchTimerDisplay').innerText = `${pitchSegundos}s`;
-          const speed = Number(document.getElementById('pitchSpeedRange').value);
-          box.scrollTop += speed / 4;
+          pitchTickCount++;
+          const speed = Number(document.getElementById('pitchSpeedRange').value) || 25;
+          if (box) box.scrollTop += speed / 20;
 
-          if (pitchSegundos <= 0) {
-            clearInterval(pitchTimerId);
-            pitchTimerId = null;
-            iconPlay.classList.remove('hidden');
-            iconPause.classList.add('hidden');
+          if (pitchTickCount % 5 === 0) {
+            pitchSegundos = Math.max(0, pitchSegundos - 1);
+            document.getElementById('pitchTimerDisplay').innerText = `${pitchSegundos}s`;
+            if (pitchSegundos <= 0) {
+              clearInterval(pitchTimerId);
+              pitchTimerId = null;
+              iconPlay.classList.remove('hidden');
+              iconPause.classList.add('hidden');
+            }
           }
-        }, 1000);
+        }, 200);
       }
     }
 
@@ -2608,6 +3040,7 @@ ${seccionesTxt}`;
         clearInterval(pitchTimerId);
         pitchTimerId = null;
       }
+      pitchTickCount = 0;
       pitchSegundos = 90;
       document.getElementById('pitchTimerDisplay').innerText = '90s';
       document.getElementById('iconPlay').classList.remove('hidden');
@@ -2615,28 +3048,221 @@ ${seccionesTxt}`;
       document.getElementById('teleprompterBox').scrollTop = 0;
     }
 
-    // PASO 7: EXPORTACIÓN REAL
-    function renderizarResumenExportacion() {
+    // BLOQUE 3 - PASO 7 (EXPORTACIÓN FLEXIBLE SIN ROMPER descargarWord)
+    function cambiarFormatoExport(fmt) {
+      state.exportFormat = fmt === 'txt' ? 'txt' : 'md';
+      guardarEstado();
+      renderizarExportacion();
+    }
+
+    function generarExpedienteEstructurado(formato = state.exportFormat) {
       const fondo = getFondoActivo();
       const adm = evaluarAdmisibilidadObjeto();
       const pres = calcularPresupuesto();
       const testScore = calcularPuntajeTest();
+      if (!state.pitchEditadoManualmente) {
+        state.guionPitch = armarActosDesdeProyecto();
+      }
+      const actos = getActosPitchActuales();
+      const p = state.perfilNegocio || {};
+      const esMd = formato !== 'txt';
+      const totalPalabrasPitch = actos.reduce((acc, a) => acc + contarPalabras(a.txt), 0);
 
-      document.getElementById('resumenExportacionLive').innerHTML = `
-        <div><strong>Fondo:</strong> ${escapeHtml(fondo.nombre)}</div>
-        <div><strong>Admisibilidad Paso 2:</strong> ${adm.esAdmisible ? 'Admisible' : `${adm.falta.length} bloqueo(s)`}</div>
-        <div><strong>Documentos listos:</strong> ${fondo.documentosObligatorios.length - adm.docsPendientes.length} / ${fondo.documentosObligatorios.length}</div>
-        <div><strong>Test Caracterización:</strong> ${testScore} / 100 pts</div>
-        <div><strong>Subsidio Solicitado:</strong> ${formatCLP(pres.subsidioSolicitado)}</div>
-        <div><strong>Caja Reserva Pyme (Aporte + IVA):</strong> ${formatCLP(pres.cajaReservaMinima)}</div>
-      `;
+      if (esMd) {
+        const itemsMd = state.presupuestoItems.map((it) => {
+          const iva = it.afectoIva ? Math.round((Number(it.montoNeto) || 0) * 0.19) : 0;
+          const fuente = it.fuente === 'subsidio' ? 'Subsidio SERCOTEC' : 'Aporte Pyme';
+          return `| ${it.categoria.toUpperCase()} | ${fuente} | ${it.descripcion} | ${formatCLP(it.montoNeto)} | ${it.afectoIva ? formatCLP(iva) : 'Exento ($0)'} | ${it.tieneCotizacion ? 'Sí' : 'Pendiente'} |`;
+        }).join('\n');
+
+        const docsMd = fondo.documentosObligatorios.map((doc, idx) => {
+          const ok = Boolean((state.elegibilidad.docsChecked[fondo.id] || {})[idx]);
+          return `- [${ok ? 'x' : ' '}] ${doc}`;
+        }).join('\n');
+
+        return `# Postulación SERCOTEC 2026 — ${p.nombre || 'Mi Proyecto'}
+
+## 1. Ficha del Proyecto y Convocatoria
+- **Programa:** ${fondo.nombre} (${fondo.resolucion})
+- **Rubro:** ${p.rubro || '-'}
+- **Ubicación:** ${p.ubicacion || '-'}
+- **Cliente principal:** ${p.cliente || '-'}
+- **UF utilizada:** ${formatUFCLP(state.valorUF)} (${state.ufMeta?.fuente || 'Referencial'}, fecha ${formatFechaUF(state.ufMeta?.fecha)})
+
+## 2. Admisibilidad (Paso 2) y Test de Selección (Paso 3)
+- **Estado administrativo:** ${adm.esAdmisible ? 'ADMISIBLE' : `CON OBSERVACIONES (${adm.falta.length} bloqueo/s)`}
+${adm.falta.length ? adm.falta.map((f) => `  - **Bloqueo:** ${f.tit} — ${f.det}`).join('\n') : '  - Sin bloqueos tributarios ni laborales.'}
+- **Puntaje simulado Test de Caracterización:** ${testScore} / 100 pts
+- **Documentos obligatorios (${fondo.documentosObligatorios.length - adm.docsPendientes.length}/${fondo.documentosObligatorios.length} listos):**
+${docsMd}
+
+## 3. Modelo Canvas SERCOTEC (Paso 4)
+${CAMPOS_CANVAS.map((c) => `### ${c.label}\n${(state.borrador[c.key] || '').trim() || '(Sin redactar)'}`).join('\n\n')}
+
+## 4. Presupuesto Oficial e IVA No Financiable (Paso 5)
+- **Subsidio solicitado SERCOTEC:** ${formatCLP(pres.subsidioSolicitado)} (Gestión: ${formatCLP(pres.subsidioGestion)} | Inversión: ${formatCLP(pres.subsidioInversion)})
+- **Aporte empresarial Pyme (${pres.aportePctAplicado}%):** ${formatCLP(pres.aporteEmpresarialTotal)}
+- **IVA 19% (solo ítems afectos, NO financiado por SERCOTEC):** ${formatCLP(pres.ivaTotal19)}
+- **Caja / Reserva mínima requerida (Aporte + IVA):** ${formatCLP(pres.cajaReservaMinima)}
+
+| Categoría | Fuente | Descripción | Monto Neto | IVA 19% | Cotización |
+|---|---|---|---|---|---|
+${itemsMd}
+
+## 5. Guion Video Pitch 90 Segundos (${totalPalabrasPitch} palabras)
+${actos.map((a) => `### [${a.seg}] ${a.acto}\n${a.txt}`).join('\n\n')}
+`;
+      }
+
+      const sep = '========================================================================';
+      const itemsTxt = state.presupuestoItems.map((it, idx) => {
+        const iva = it.afectoIva ? Math.round((Number(it.montoNeto) || 0) * 0.19) : 0;
+        const fuente = it.fuente === 'subsidio' ? 'Subsidio' : 'Aporte Pyme';
+        return `${idx + 1}. [${it.categoria.toUpperCase()} | ${fuente}] ${it.descripcion} -> Neto: ${formatCLP(it.montoNeto)} | IVA: ${it.afectoIva ? formatCLP(iva) : 'Exento ($0)'} | Cotización: ${it.tieneCotizacion ? 'Sí' : 'Pendiente'}`;
+      }).join('\n');
+
+      return `${sep}
+EXPEDIENTE DE POSTULACIÓN SERCOTEC 2026
+${sep}
+Proyecto: ${p.nombre || 'Mi Proyecto'}
+Programa: ${fondo.nombre} (${fondo.resolucion})
+Rubro: ${p.rubro || '-'} | Ubicación: ${p.ubicacion || '-'}
+UF utilizada: ${formatUFCLP(state.valorUF)} (${state.ufMeta?.fuente || 'Referencial'}, fecha ${formatFechaUF(state.ufMeta?.fecha)})
+
+--- 1. ADMISIBILIDAD (PASO 2) Y TEST DE SELECCIÓN (PASO 3) ---
+Estado: ${adm.esAdmisible ? 'ADMISIBLE' : `CON OBSERVACIONES (${adm.falta.length} bloqueo/s)`}
+${adm.falta.length ? adm.falta.map((f) => `* BLOQUEO: ${f.tit} -> ${f.det}`).join('\n') : '* Sin bloqueos tributarios ni laborales.'}
+Documentos listos: ${fondo.documentosObligatorios.length - adm.docsPendientes.length} / ${fondo.documentosObligatorios.length}
+Puntaje Test de Caracterización: ${testScore} / 100 pts
+
+--- 2. MODELO CANVAS SERCOTEC (PASO 4) ---
+${CAMPOS_CANVAS.map((c) => `[${c.label}]\n${(state.borrador[c.key] || '').trim() || '(Sin redactar)'}`).join('\n\n')}
+
+--- 3. PRESUPUESTO OFICIAL E IVA 19% NO FINANCIABLE (PASO 5) ---
+- Subsidio solicitado SERCOTEC: ${formatCLP(pres.subsidioSolicitado)} (Gestión: ${formatCLP(pres.subsidioGestion)} | Inversión: ${formatCLP(pres.subsidioInversion)})
+- Aporte empresarial Pyme (${pres.aportePctAplicado}%): ${formatCLP(pres.aporteEmpresarialTotal)}
+- IVA 19% solo ítems afectos (no financiable): ${formatCLP(pres.ivaTotal19)}
+- Caja / Reserva mínima requerida: ${formatCLP(pres.cajaReservaMinima)}
+
+Detalle de ítems:
+${itemsTxt}
+
+--- 4. GUION VIDEO PITCH 90 SEGUNDOS (${totalPalabrasPitch} palabras) ---
+${actos.map((a) => `[${a.seg}] ${a.acto}\n${a.txt}`).join('\n\n')}
+${sep}`;
+    }
+
+    function renderizarExportacion() {
+      const fondo = getFondoActivo();
+      const adm = evaluarAdmisibilidadObjeto();
+      const pres = calcularPresupuesto();
+      const testScore = calcularPuntajeTest();
+      if (!state.pitchEditadoManualmente) {
+        state.guionPitch = armarActosDesdeProyecto();
+      }
+      const actos = getActosPitchActuales();
+      const totalPalabrasPitch = actos.reduce((acc, a) => acc + contarPalabras(a.txt), 0);
+
+      // Tarjetas individuales portal SERCOTEC
+      const bloquesEl = document.getElementById('exportBloquesIndividuales');
+      if (bloquesEl) {
+        bloquesEl.innerHTML = CAMPOS_CANVAS.map((c) => {
+          const texto = (state.borrador[c.key] || '').trim();
+          const palabras = contarPalabras(texto);
+          return `
+            <div class="p-3.5 bg-white rounded-2xl border border-slate-200 space-y-2 shadow-sm flex flex-col justify-between">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-900">${escapeHtml(c.label)}</span>
+                  <span class="text-[11px] font-mono text-slate-500 shrink-0">${texto.length} car. · ${palabras} pal.</span>
+                </div>
+                <p class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-200 max-h-24 overflow-y-auto whitespace-pre-wrap">${escapeHtml(texto || '(Sin contenido)')}</p>
+              </div>
+              <button
+                type="button"
+                id="btnCopyPortal_${c.key}"
+                onclick="copiarBloquePortal('${c.key}')"
+                class="w-full py-1.5 px-3 bg-slate-100 hover:bg-orange-50 hover:text-orange-800 hover:border-orange-300 text-slate-800 border border-slate-300 rounded-xl text-xs font-semibold transition cursor-pointer"
+              >
+                Copiar bloque limpio
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Selector Markdown / Texto estructurado
+      const esMd = state.exportFormat !== 'txt';
+      const btnMd = document.getElementById('btnFormatoMd');
+      const btnTxt = document.getElementById('btnFormatoTxt');
+      const btnDesc = document.getElementById('btnDescargarExpediente');
+      const preview = document.getElementById('previewExpedienteTexto');
+
+      if (btnMd) btnMd.className = esMd ? 'px-3 py-1 rounded-lg text-xs font-bold bg-orange-600 text-white cursor-pointer' : 'px-3 py-1 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer';
+      if (btnTxt) btnTxt.className = !esMd ? 'px-3 py-1 rounded-lg text-xs font-bold bg-orange-600 text-white cursor-pointer' : 'px-3 py-1 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer';
+      if (btnDesc) btnDesc.innerText = esMd ? 'Descargar .MD' : 'Descargar .TXT';
+      if (preview) preview.value = generarExpedienteEstructurado(state.exportFormat);
+
+      const resumenEl = document.getElementById('resumenExportacionLive');
+      if (resumenEl) {
+        resumenEl.innerHTML = `
+          <div><strong>Fondo:</strong> ${escapeHtml(fondo.nombre)}</div>
+          <div><strong>UF aplicada:</strong> ${escapeHtml(formatUFCLP(state.valorUF))} (${escapeHtml(state.ufMeta?.fuente || 'Referencial')})</div>
+          <div><strong>Admisibilidad Paso 2:</strong> ${adm.esAdmisible ? 'Admisible' : `${adm.falta.length} bloqueo(s)`}</div>
+          <div><strong>Documentos listos:</strong> ${fondo.documentosObligatorios.length - adm.docsPendientes.length} / ${fondo.documentosObligatorios.length}</div>
+          <div><strong>Test Caracterización:</strong> ${testScore} / 100 pts</div>
+          <div><strong>Pitch 90 s:</strong> ${totalPalabrasPitch} palabras (~${Math.round((totalPalabrasPitch / 150) * 90)}s)</div>
+          <div><strong>Subsidio Solicitado:</strong> ${formatCLP(pres.subsidioSolicitado)}</div>
+          <div><strong>Caja Reserva Pyme (Aporte + IVA):</strong> ${formatCLP(pres.cajaReservaMinima)}</div>
+        `;
+      }
+    }
+
+    function copiarBloquePortal(key) {
+      const txt = (state.borrador[key] || '').trim();
+      navigator.clipboard.writeText(txt);
+      const btn = document.getElementById(`btnCopyPortal_${key}`);
+      if (btn) {
+        btn.innerText = '¡Copiado al portapapeles!';
+        setTimeout(() => { btn.innerText = 'Copiar bloque limpio'; }, 2000);
+      }
+    }
+
+    function copiarExpedienteEstructurado() {
+      const txt = generarExpedienteEstructurado(state.exportFormat);
+      navigator.clipboard.writeText(txt);
+      const btn = document.getElementById('btnCopiarExpediente');
+      if (btn) {
+        const orig = btn.innerText;
+        btn.innerText = '¡Expediente copiado!';
+        setTimeout(() => { btn.innerText = orig; }, 2000);
+      }
+    }
+
+    function descargarExpedienteEstructurado() {
+      const fondo = getFondoActivo();
+      const esMd = state.exportFormat !== 'txt';
+      const ext = esMd ? 'md' : 'txt';
+      const mime = esMd ? 'text/markdown;charset=utf-8' : 'text/plain;charset=utf-8';
+      const contenido = generarExpedienteEstructurado(state.exportFormat);
+
+      const element = document.createElement('a');
+      const file = new Blob([contenido], { type: mime });
+      element.href = URL.createObjectURL(file);
+      element.download = `Expediente_${fondo.id}_${new Date().toISOString().slice(0, 10)}.${ext}`;
+      document.body.appendChild(element);
+      element.click();
+      document.body.removeChild(element);
     }
 
     function descargarWord() {
       const fondo = getFondoActivo();
       const adm = evaluarAdmisibilidadObjeto();
       const pres = calcularPresupuesto();
-      const actos = state.guionPitch || DEMO_PITCH;
+      if (!state.pitchEditadoManualmente) {
+        state.guionPitch = armarActosDesdeProyecto();
+      }
+      const actos = getActosPitchActuales();
 
       const rowsHtml = state.presupuestoItems.map((it) => {
         const iva = it.afectoIva ? Math.round((Number(it.montoNeto) || 0) * 0.19) : 0;

@@ -106,6 +106,51 @@ async function handleGeminiProxy(req, res) {
   }
 }
 
+async function handleUfProxy(res) {
+  try {
+    const upstream = await fetch('https://mindicador.cl/api/uf', {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(6000)
+    });
+
+    if (!upstream.ok) {
+      sendJson(res, 502, {
+        ok: false,
+        code: 'UF_UPSTREAM_ERROR',
+        error: `mindicador.cl respondió con estado ${upstream.status}`
+      });
+      return;
+    }
+
+    const data = await upstream.json().catch(() => null);
+    const punto = Array.isArray(data?.serie) && data.serie.length > 0 ? data.serie[0] : null;
+    const valor = Number(punto?.valor);
+
+    if (!Number.isFinite(valor) || valor <= 0) {
+      sendJson(res, 502, {
+        ok: false,
+        code: 'UF_INVALID_PAYLOAD',
+        error: 'Respuesta inválida desde mindicador.cl'
+      });
+      return;
+    }
+
+    sendJson(res, 200, {
+      ok: true,
+      valor: Number(valor.toFixed(2)),
+      fecha: punto.fecha || data.fecha || new Date().toISOString(),
+      fuente: 'mindicador.cl'
+    });
+  } catch (err) {
+    sendJson(res, 502, {
+      ok: false,
+      code: 'UF_FETCH_ERROR',
+      error: err?.message || 'No se pudo consultar mindicador.cl'
+    });
+  }
+}
+
 const server = http.createServer((req, res) => {
   const reqUrl = (req.url || '/').split('?')[0];
 
@@ -114,6 +159,11 @@ const server = http.createServer((req, res) => {
       ok: true,
       hasServerGeminiKey: Boolean((process.env.GEMINI_API_KEY || '').trim())
     });
+    return;
+  }
+
+  if (req.method === 'GET' && reqUrl === '/api/uf') {
+    handleUfProxy(res);
     return;
   }
 
